@@ -1756,6 +1756,60 @@ def sincronizar_sequencia_movimentos(conn):
     return ultimo
 
 
+def numeros_de_movimento_em_uso(conn):
+    """Protocolos ja emitidos no banco e o proximo livre acima do maior deles."""
+    from sqlalchemy import text
+
+    usados = {
+        str(valor).strip()
+        for valor in conn.execute(text(
+            "SELECT `number` FROM `movements` "
+            "WHERE `number` IS NOT NULL AND `number` <> ''")).scalars()
+    }
+    maior = int(conn.execute(text(
+        "SELECT COALESCE(MAX(CAST(`number` AS UNSIGNED)), 0) FROM `movements` "
+        "WHERE `number` IS NOT NULL AND `number` <> ''")).scalar() or 0)
+    existe_sequencia = conn.execute(text(
+        "SELECT COUNT(*) FROM information_schema.TABLES "
+        "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'movement_number_sequences'"
+    )).scalar()
+    if existe_sequencia:
+        ultimo = conn.execute(text(
+            "SELECT `last_number` FROM `movement_number_sequences` WHERE `id` = 1")).scalar()
+        maior = max(maior, int(ultimo or 0))
+    return usados, [maior + 1]
+
+
+def renumerar_protocolo(values, usados, proximo):
+    """Troca o protocolo do delta por um livre quando ele ja existe localmente.
+
+    `movements.number` e o protocolo que o cliente recebe. A producao emite na
+    mesma faixa numerica que o legado, entao um movimento novo de la pode trazer
+    um numero que o banco local ja usou para outra entrega. Nesse caso o
+    movimento entra com o proximo protocolo livre e guarda o original em
+    `details`, para nao perder a rastreabilidade.
+
+    Devolve `None` quando o numero estava livre, ou `(original, novo)`.
+    """
+    original = str(values.get("number") or "").strip()
+    if not original:
+        return None
+    if original not in usados:
+        usados.add(original)
+        return None
+    while str(proximo[0]) in usados:
+        proximo[0] += 1
+    novo = str(proximo[0])
+    usados.add(novo)
+    proximo[0] += 1
+    values["number"] = novo
+    detalhe = str(values.get("details") or "").strip()
+    values["details"] = (
+        (detalhe + " | ") if detalhe else ""
+    ) + f"Protocolo producao {original}"
+    return original, novo
+
+
 def movimentos_locais_do_delta(planner):
     """IDs locais dos movimentos que este delta toca (novos ou reconciliados)."""
     locais = set()
@@ -1815,10 +1869,12 @@ def apply_scope(engine, planner, digest, ledger_path, commit=True):
     inserted = {}
     actions = []
     processed = set()
+    renumerados = []
     try:
         with engine.begin() as conn:
             volume_codes = {r[0] for r in conn.execute(text(
                 "SELECT `code` FROM `volumes` WHERE `code` IS NOT NULL"))}
+            numeros_usados, proximo_numero = numeros_de_movimento_em_uso(conn)
             for table in SCOPE_ORDER:
                 rows = list(planner.rows.get(table, [])) + list(planner.extras.get(table, []))
                 for row in rows:
@@ -1844,6 +1900,15 @@ def apply_scope(engine, planner, digest, ledger_path, commit=True):
                     values = resolve_values(planner, inserted, table, row)
                     if table == "equipments":
                         values["status_id"] = status_equipamento_insercao(values)
+                    if table == "movements":
+                        troca = renumerar_protocolo(values, numeros_usados, proximo_numero)
+                        if troca:
+                            renumerados.append({
+                                "source_id": source_id,
+                                "numero_producao": troca[0],
+                                "numero_local": troca[1],
+                                "details": values.get("details"),
+                            })
                     if table == "volumes":
                         code = values.get("code")
                         if code in volume_codes:
@@ -1894,6 +1959,14 @@ def apply_scope(engine, planner, digest, ledger_path, commit=True):
                 print(f"volume_items vinculados pelo item de movimento: {vincular_volume_items}")
                 actions.append({"table": "volume_items", "source_id": "",
                                 "local_id": "", "action": "derive_link"})
+
+            if renumerados:
+                print(f"protocolos da producao renumerados: {len(renumerados)}")
+                write_csv(Path(ledger_path).with_name("movements_renumerados.csv"),
+                          renumerados,
+                          ["source_id", "numero_producao", "numero_local", "details"])
+                actions.append({"table": "movements", "source_id": "",
+                                "local_id": "", "action": "renumber"})
 
             sincronizar_sequencia_movimentos(conn)
 
