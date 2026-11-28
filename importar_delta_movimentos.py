@@ -1855,7 +1855,7 @@ def derivar_volume_items_do_delta(conn, planner):
     return corrigidos
 
 
-def apply_scope(engine, planner, digest, ledger_path, commit=True):
+def apply_scope(engine, planner, digest, ledger_path, commit=True, out_dir=None):
     from sqlalchemy import text
 
     ledger = {}
@@ -1962,7 +1962,8 @@ def apply_scope(engine, planner, digest, ledger_path, commit=True):
 
             if renumerados:
                 print(f"protocolos da producao renumerados: {len(renumerados)}")
-                write_csv(Path(ledger_path).with_name("movements_renumerados.csv"),
+                destino = Path(out_dir) if out_dir else Path(ledger_path).parent
+                write_csv(destino / "movements_renumerados.csv",
                           renumerados,
                           ["source_id", "numero_producao", "numero_local", "details"])
                 actions.append({"table": "movements", "source_id": "",
@@ -2116,7 +2117,8 @@ def main(argv=None):
     if args.apply or args.simular:
         print("\nAplicando delta (IDs novos):")
         actions = apply_scope(engine, planner, hashlib.sha256(raw).hexdigest(),
-                              args.ledger, commit=args.apply and not args.simular)
+                              args.ledger, commit=args.apply and not args.simular,
+                              out_dir=out)
         counts = Counter(a["action"] for a in actions)
         print("Resultado:", dict(counts))
         write_csv(out / ("delta_aplicado.csv" if args.apply and not args.simular
