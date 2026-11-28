@@ -1,6 +1,6 @@
 import unittest
 
-from importar_delta_movimentos import NEW, Planner, equip_sem_tombo_key
+from importar_delta_movimentos import DISCARD, NEW, Planner, equip_sem_tombo_key
 
 
 def equip(id_, number=None, product_item=5014, criado="2026-11-06 18:17:24",
@@ -59,6 +59,12 @@ class EquipamentoSemTomboTests(unittest.TestCase):
     def test_produto_diferente_nao_casa(self):
         p = planner([equip(10)], [equip(901, product_item=7777)], produtos=(5014,))
         self.assertEqual(p.map[("equipments", 901)], NEW)
+
+    def test_equipamento_ja_apagado_na_producao_nao_e_criado(self):
+        p = planner([], [equip(901, criado="2026-11-09 20:01:32",
+                               deleted_at="2026-11-09 20:02:46")])
+        self.assertEqual(p.map[("equipments", 901)], DISCARD)
+        self.assertEqual(p.status[("equipments", 901)], "discarded")
 
 
 if __name__ == "__main__":

@@ -1127,6 +1127,11 @@ class Planner:
                 if par is not None:
                     self.register("equipments", sid, par["id"], "matched",
                                   "sem tombo: produto+criacao+serie")
+                elif row.get("deleted_at"):
+                    # Producao criou e apagou o equipamento dentro da janela:
+                    # trazer a linha so recriaria um registro ja removido.
+                    self.register("equipments", sid, DISCARD, "discarded",
+                                  "equipamento apagado na producao (sem par local)")
                 else:
                     self.register("equipments", sid, NEW, "new", "equipamento sem par por tombo")
 
@@ -1828,7 +1833,8 @@ def apply_scope(engine, planner, digest, ledger_path, commit=True):
                     planned = planner.map.get((table, source_id))
                     if planned in (None, DISCARD):
                         actions.append({"table": table, "source_id": source_id,
-                                        "local_id": "", "action": "blocked"})
+                                        "local_id": "",
+                                        "action": "discarded" if planned == DISCARD else "blocked"})
                         continue
                     if planned != NEW:
                         inserted[(table, source_id)] = planned
