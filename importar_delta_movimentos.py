@@ -1716,6 +1716,51 @@ def sincronizar_sequencia_movimentos(conn):
     return ultimo
 
 
+def movimentos_locais_do_delta(planner):
+    """IDs locais dos movimentos que este delta toca (novos ou reconciliados)."""
+    locais = set()
+    for row in list(planner.rows.get("movements", [])) + list(planner.extras.get("movements", [])):
+        mapped = planner.map.get(("movements", row.get("id")))
+        if mapped in (None, NEW, DISCARD):
+            continue
+        locais.add(int(mapped))
+    return sorted(locais)
+
+
+def derivar_volume_items_do_delta(conn, planner):
+    """Completa equipamento/insumo dos `volume_items` a partir do item de movimento.
+
+    O prod grava `volume_items` recentes sem `equipment_id`/`product_item_id`
+    (ex.: `{"volume_id": 9997, "movement_item_id": 29672, "equipment_id": null}`).
+    Ao copiar esses volumes para o local o vinculo tem que sair do
+    `movement_item` do MOVIMENTO DO VOLUME - nunca de uma re-derivacao pelo
+    equipamento. Valores ja preenchidos nao sao sobrescritos.
+    """
+    from sqlalchemy import text
+
+    movimentos = movimentos_locais_do_delta(planner)
+    if not movimentos:
+        return 0
+    corrigidos = 0
+    for bloco in chunks(movimentos, 500):
+        binds = {f"m{i}": valor for i, valor in enumerate(bloco)}
+        placeholders = ", ".join(f":m{i}" for i in range(len(bloco)))
+        resultado = conn.execute(text(
+            "UPDATE `volume_items` vi "
+            "JOIN `volumes` v ON v.`id` = vi.`volume_id` "
+            "JOIN `movement_items` mi ON mi.`id` = vi.`movement_item_id` "
+            "SET vi.`equipment_id` = COALESCE(vi.`equipment_id`, mi.`equipment_id`), "
+            "    vi.`product_item_id` = COALESCE(vi.`product_item_id`, mi.`product_item_id`) "
+            "WHERE v.`movement_id` IN (" + placeholders + ") "
+            "  AND mi.`movement_id` = v.`movement_id` "
+            "  AND mi.`deleted_at` IS NULL "
+            "  AND ((vi.`equipment_id` IS NULL AND mi.`equipment_id` IS NOT NULL) "
+            "       OR (vi.`product_item_id` IS NULL AND mi.`product_item_id` IS NOT NULL))"
+        ), binds)
+        corrigidos += max(resultado.rowcount or 0, 0)
+    return corrigidos
+
+
 def apply_scope(engine, planner, digest, ledger_path, commit=True):
     from sqlalchemy import text
 
@@ -1802,6 +1847,12 @@ def apply_scope(engine, planner, digest, ledger_path, commit=True):
                 if equipment:
                     conn.execute(text("UPDATE `transaction_items` SET `equipment_id`=:e "
                                       "WHERE `id`=:i"), {"e": equipment, "i": transaction_item})
+
+            vincular_volume_items = derivar_volume_items_do_delta(conn, planner)
+            if vincular_volume_items:
+                print(f"volume_items vinculados pelo item de movimento: {vincular_volume_items}")
+                actions.append({"table": "volume_items", "source_id": "",
+                                "local_id": "", "action": "derive_link"})
 
             sincronizar_sequencia_movimentos(conn)
 
