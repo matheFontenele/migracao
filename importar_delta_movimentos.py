@@ -278,6 +278,24 @@ def stamp_num(value):
     return f"{Decimal(value).normalize():f}"
 
 
+def equip_sem_tombo_key(row, produto_local=None):
+    """Chave de equipamento ainda sem tombo.
+
+    Producao cria varios equipamentos do mesmo produto no mesmo segundo e so
+    depois lhes atribui tombo. Sem esta chave o delta nao reconcilia essas
+    linhas e recria o lote inteiro a cada aplicacao. O produto precisa vir ja
+    traduzido para o id local (`product_items` nao tem ids alinhados).
+    """
+    if produto_local is None:
+        produto_local = row.get("product_item_id")
+    if not isinstance(produto_local, int):
+        return None
+    criado = stamp(row.get("created_at"))
+    if not criado:
+        return None
+    return (produto_local, criado, normalize(row.get("serial_number")))
+
+
 TX_FIELDS = (
     "id", "transaction_type_id", "doc_number", "doc_date", "transaction_date",
     "supplier_id", "buyer_id", "sender_id", "receiver_id", "customer_id",
@@ -526,6 +544,15 @@ class Planner:
             number = normalize_number(row.get("number"))
             if number is not None and not row.get("deleted_at"):
                 idx["equip_by_number"][number].append(row)
+        idx["equip_sem_tombo"] = defaultdict(list)
+        for row in self.lookups.get("equipments", []):
+            if row.get("deleted_at") or normalize_number(row.get("number")) is not None:
+                continue
+            key = equip_sem_tombo_key(row)
+            if key is not None:
+                idx["equip_sem_tombo"][key].append(row)
+        for bucket in idx["equip_sem_tombo"].values():
+            bucket.sort(key=lambda r: r["id"])
         idx["maint_by_equip_day"] = defaultdict(list)
         for row in self.lookups.get("maintenances", []):
             if not row.get("deleted_at"):
@@ -1093,7 +1120,15 @@ class Planner:
             elif len(hits) > 1:
                 self.register("equipments", sid, None, "blocked", "tombo duplicado local")
             else:
-                self.register("equipments", sid, NEW, "new", "equipamento sem par por tombo")
+                produto = (self.translate("product_items", row.get("product_item_id"))
+                           if row.get("product_item_id") is not None else None)
+                chave = equip_sem_tombo_key(row, produto)
+                par = self.local_item("equip_sem_tombo", chave) if chave else None
+                if par is not None:
+                    self.register("equipments", sid, par["id"], "matched",
+                                  "sem tombo: produto+criacao+serie")
+                else:
+                    self.register("equipments", sid, NEW, "new", "equipamento sem par por tombo")
 
     def plan_equipment_rows(self):
         for row in list(self.rows.get("equipments", [])):
