@@ -68,11 +68,23 @@ MARCADOR = "Migração REQUISIÇÃO 2026.csv"
 #     44 -> 32 movimentos e 292 -> 281 itens de movimento;
 #   - departamento pelo tipo do item: 32 itens EXPEDIÇÃO / 136 ELISANGELA
 #     (antes 66/3 por causa do PAT do insumo).
+#
+# Em 2026-11-28 (revisão do status) descobriu-se que `fulfilled_quantity` é o
+# SALDO PENDENTE na aplicação (nasce igual a `quantity` e o movimento
+# decrementa), não a quantidade entregue. O importador gravava o entregue,
+# então a tela mostrava `quantity - fulfilled` = item atendido mesmo sem
+# entrega, enquanto o cabeçalho ficava 1. Agora o item grava o saldo pendente
+# e o status conta também o insumo entregue pela `Qtd Entregue` da planilha
+# (insumo não abre movimento). Requisições que eram 64/6/15 passam a 30/12/43;
+# só insumo com entrega total, como a 34689 (1 de 3 kits), vira parcial.
 ESPERADO = {"requisicoes": 85, "itens": 168, "movimentos": 32, "itens_movimento": 281}
-# Status pelo atendimento real: 1 = NÃO ATENDIDA (nenhum movimento),
+# Status pelo atendimento real: 1 = NÃO ATENDIDA (nada entregue),
 # 2 = PARCIALMENTE ATENDIDA (algum item sem a quantidade pedida) e
-# 3 = TOTALMENTE ATENDIDA (todo item com a quantidade entregue).
-ESPERADO_STATUS = {1: 64, 2: 6, 3: 15}
+# 3 = TOTALMENTE ATENDIDA (todo item com a quantidade entregue). Equipamento
+# conta pelo movimento criado; insumo, pela `Qtd Entregue` da planilha
+# (insumo não abre movimento), gravada como saldo pendente em
+# `fulfilled_quantity`/`fulfilled_quantity_product`.
+ESPERADO_STATUS = {1: 30, 2: 12, 3: 43}
 
 
 def verificar(url: str, contagem_fixa: bool = True) -> int:
@@ -153,24 +165,35 @@ def verificar(url: str, contagem_fixa: bool = True) -> int:
             SELECT status_id, COUNT(*) FROM service_orders
             WHERE details LIKE :m GROUP BY status_id ORDER BY status_id
         """), {"m": f"%{MARCADOR}%"}).fetchall())
-        # Coerência entre status e movimentos/quantidade entregue.
+        # Coerência entre status e atendimento real. Equipamento é atendido
+        # pelo movimento criado; insumo não abre movimento, então o
+        # atendimento é o que está em `fulfilled_quantity` (saldo pendente:
+        # atendido = quantity - fulfilled_quantity).
+        ATENDIDO = """
+            CASE WHEN soi.product_id IS NOT NULL
+                 THEN GREATEST(COALESCE(soi.quantity_product, 0)
+                               - COALESCE(soi.fulfilled_quantity_product, 0), 0)
+                 ELSE GREATEST(COALESCE(soi.quantity, 0)
+                               - COALESCE(soi.fulfilled_quantity, 0), 0)
+            END
+        """
         status1_com_movimento = c.execute(text("""
             SELECT COUNT(*) FROM service_orders so
             WHERE so.details LIKE :m AND so.status_id = 1
               AND EXISTS (SELECT 1 FROM movements m WHERE m.service_order_id = so.id)
         """), {"m": f"%{MARCADOR}%"}).scalar_one()
-        status2_sem_movimento = c.execute(text("""
+        status2_sem_movimento = c.execute(text(f"""
             SELECT COUNT(*) FROM service_orders so
             WHERE so.details LIKE :m AND so.status_id = 2
-              AND NOT EXISTS (SELECT 1 FROM movements m WHERE m.service_order_id = so.id)
+              AND NOT EXISTS (
+                  SELECT 1 FROM service_order_items soi
+                  WHERE soi.service_order_id = so.id AND {ATENDIDO} > 0)
         """), {"m": f"%{MARCADOR}%"}).scalar_one()
-        status3_incompleto = c.execute(text("""
+        status3_incompleto = c.execute(text(f"""
             SELECT COUNT(*) FROM service_order_items soi
             JOIN service_orders so ON so.id = soi.service_order_id
             WHERE so.details LIKE :m AND so.status_id = 3
-              AND LEAST(soi.quantity, (
-                    SELECT COUNT(*) FROM movement_items mi
-                    WHERE mi.service_order_item_id = soi.id)) < soi.quantity
+              AND {ATENDIDO} < COALESCE(soi.quantity, 0)
         """), {"m": f"%{MARCADOR}%"}).scalar_one()
         itens_por_status = dict(c.execute(text("""
             SELECT soi.status_id, COUNT(*) FROM service_order_items soi
@@ -178,19 +201,17 @@ def verificar(url: str, contagem_fixa: bool = True) -> int:
             WHERE so.details LIKE :m GROUP BY soi.status_id ORDER BY soi.status_id
         """), {"m": f"%{MARCADOR}%"}).fetchall())
         item3_incompleto = status3_incompleto
-        item1_com_movimento = c.execute(text("""
+        item1_com_movimento = c.execute(text(f"""
             SELECT COUNT(*) FROM service_order_items soi
             JOIN service_orders so ON so.id = soi.service_order_id
             WHERE so.details LIKE :m AND soi.status_id = 1
-              AND EXISTS (SELECT 1 FROM movement_items mi
-                          WHERE mi.service_order_item_id = soi.id)
+              AND {ATENDIDO} > 0
         """), {"m": f"%{MARCADOR}%"}).scalar_one()
-        item2_sem_movimento = c.execute(text("""
+        item2_sem_movimento = c.execute(text(f"""
             SELECT COUNT(*) FROM service_order_items soi
             JOIN service_orders so ON so.id = soi.service_order_id
             WHERE so.details LIKE :m AND soi.status_id = 2
-              AND NOT EXISTS (SELECT 1 FROM movement_items mi
-                              WHERE mi.service_order_item_id = soi.id)
+              AND {ATENDIDO} = 0
         """), {"m": f"%{MARCADOR}%"}).scalar_one()
 
     print("requisicoes:", {k: f"{v:,}" for k, v in total.items()})

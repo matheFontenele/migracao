@@ -22,8 +22,8 @@ def _linha(alias, req="SEPARADO", tipo="EQUIPAMENTO", pat_id=None,
         motivo_movimento=motivo)
 
 
-def _item(alias, quantidade, tipo="EQUIPAMENTO"):
-    return SimpleNamespace(alias=alias, quantidade=quantidade,
+def _item(alias, quantidade, tipo="EQUIPAMENTO", entregue=0):
+    return SimpleNamespace(alias=alias, quantidade=quantidade, entregue=entregue,
                            classificacao=SimpleNamespace(tipo=tipo))
 
 
@@ -41,6 +41,24 @@ class StatusCabecalhoTests(unittest.TestCase):
             [_linha("TONER", tipo="INSUMO", pat_id=99)],
             [_item("TONER", 3, tipo="INSUMO")])
         self.assertEqual(cab, (1, "approved"))
+
+    def test_insumo_parcialmente_entregue_e_parcial(self):
+        cab = status_do_cabecalho(
+            [_linha("KIT DE TINTA", tipo="INSUMO", pat_id=99)],
+            [_item("KIT DE TINTA", 3, tipo="INSUMO", entregue=1)])
+        self.assertEqual(cab, (2, "approved"))
+
+    def test_so_insumos_totalmente_entregues_e_atendida(self):
+        cab = status_do_cabecalho(
+            [_linha("SSD", tipo="INSUMO", pat_id=99)],
+            [_item("SSD", 2, tipo="INSUMO", entregue=2)])
+        self.assertEqual(cab, (3, "approved"))
+
+    def test_insumo_entregue_alem_do_pedido_nao_estoura(self):
+        cab = status_do_cabecalho(
+            [_linha("SSD", tipo="INSUMO", pat_id=99)],
+            [_item("SSD", 1, tipo="INSUMO", entregue=4)])
+        self.assertEqual(cab, (3, "approved"))
 
     def test_entrega_completa(self):
         cab = status_do_cabecalho(

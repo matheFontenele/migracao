@@ -744,14 +744,27 @@ def entregas_por_item(linhas: list[Linha]) -> dict[str, int]:
     return entregas
 
 
+def entregue_do_item(item: Item, entregas: dict[str, int]) -> int:
+    """Quantidade já atendida do item, limitada ao que foi pedido.
+
+    Equipamento: o atendimento é o movimento criado (par alias/PAT).
+    Insumo: não gera movimento, então vale a `Qtd Entregue` da planilha,
+    que é o que a operação separou/entregou de fato.
+    """
+    pedido = int(item.quantidade or 0)
+    if item.classificacao.tipo == "EQUIPAMENTO":
+        return min(entregas.get(normalizar(item.alias), 0), pedido)
+    return min(int(getattr(item, "entregue", 0) or 0), pedido)
+
+
 def status_do_cabecalho(linhas: list[Linha],
                         itens: list[Item]) -> tuple[int, str]:
-    """Status pelo atendimento real (movimentos), não pela coluna Req.
+    """Status pelo atendimento real, não pela coluna Req.
 
     1 = NÃO ATENDIDA (nenhum item entregue), 2 = PARCIALMENTE ATENDIDA e
     3 = TOTALMENTE ATENDIDA (todo item com a quantidade pedida entregue).
-    Insumo não gera movimento, então conta como não entregue: uma requisição
-    só de insumos fica em 1 até que algo seja efetivamente entregue.
+    Equipamento conta pelo movimento criado; insumo, pela `Qtd Entregue`
+    da planilha (insumo não abre movimento).
     """
     if {linha.req for linha in linhas} == {"CANCELADA"}:
         return 4, "cancelled"
@@ -759,10 +772,10 @@ def status_do_cabecalho(linhas: list[Linha],
     total_entregue = 0
     completos = 0
     for item in itens:
-        entregue = min(entregas.get(normalizar(item.alias), 0),
-                       int(item.quantidade or 0))
+        pedido = int(item.quantidade or 0)
+        entregue = entregue_do_item(item, entregas)
         total_entregue += entregue
-        if entregue >= int(item.quantidade or 0):
+        if pedido and entregue >= pedido:
             completos += 1
     if total_entregue == 0:
         return 1, "approved"
@@ -1255,14 +1268,20 @@ def criar(engine, cabecalhos: list[Cabecalho]) -> tuple[dict, Path]:
                         "Substituição informada: " + ", ".join(textos_substituicao))
                 detalhe_item = " | ".join(p for p in partes_detalhe if p)
                 quantidade_item = int(item.quantidade or 0)
-                entregue_item = min(
-                    entregas.get(normalizar(item.alias), 0), quantidade_item)
+                entregue_item = entregue_do_item(item, entregas)
                 if quantidade_item and entregue_item >= quantidade_item:
                     status_item = 3        # TOTALMENTE ATENDIDA
                 elif entregue_item > 0:
                     status_item = 2        # PARCIALMENTE ATENDIDA
                 else:
                     status_item = 1        # NÃO ATENDIDA
+                # A aplicação guarda em `fulfilled_quantity` o **saldo
+                # pendente**, não o entregue: a requisição nasce com
+                # fulfilled = quantity (OrderItemSeparate/OrderItemRent) e o
+                # movimento decrementa (MovementRent). Gravar o entregue aqui
+                # invertia a leitura da tela (item não entregue aparecia
+                # atendido).
+                pendente_item = max(quantidade_item - entregue_item, 0)
                 criado = conn.execute(text("""
                     INSERT INTO service_order_items
                         (status_id, service_order_id, department_id, movement_type_id,
@@ -1295,9 +1314,9 @@ def criar(engine, cabecalhos: list[Cabecalho]) -> tuple[dict, Path]:
                     "product_id": classificacao.product_id,
                     "is_exchange": int(item.is_exchange),
                     "qtd_produto": item.quantidade if insumo else None,
-                    "entregue_produto": item.entregue if insumo else 0,
+                    "entregue_produto": pendente_item if insumo else 0,
                     "quantity": item.quantidade,
-                    "fulfilled": item.entregue,
+                    "fulfilled": pendente_item,
                     "details": detalhe_item,
                     "stock_status": "awaiting_purchase" if sem_estoque else "in_stock",
                     "created": cabecalho.data,
