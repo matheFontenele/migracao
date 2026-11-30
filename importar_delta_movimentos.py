@@ -898,41 +898,84 @@ class Planner:
         return self._ensure_named("types", row)
 
     def _ensure_products(self, row):
+        """Produto da producao -> id local.
+
+        O catalogo local foi reconstruido na migracao, entao os ids NAO
+        alinham: casar por id liga o registro ao produto errado (os 38 produtos
+        criados na producao depois do corte colidem com ids locais de outro
+        produto). O nome e a chave; o id so confirma quando o nome bate.
+        """
         sid = row.get("id")
         key = ("products", sid)
         if key in self.map:
             return self.map[key]
-        local = self.dim_exists("products", sid) or self.name_match("products", row.get("name"))
-        if local is not None:
-            self.register("products", sid, local, "matched", "produto por id ou nome")
-            return local
+        nome = row.get("name")
+        alvo = normalize(nome)
+        if alvo:
+            local = self.name_match("products", nome)
+            if local is not None:
+                self.register("products", sid, local, "matched", "produto por nome")
+                return local
+            existente = self.local_by_id("products", sid)
+            if existente is not None and normalize(existente.get("name")) == alvo:
+                self.register("products", sid, existente["id"], "matched",
+                              "produto por id e nome")
+                return existente["id"]
         return self.add_extra("products", row, "produto novo")
 
     def _ensure_product_items(self, row):
+        """product_item da producao -> bloco de estoque local.
+
+        O local consolida o saldo por (produto, categoria, condicao, endereco,
+        location, organizacao), entao essa combinacao e a chave. O codigo e
+        gerado de forma independente nos dois bancos e nao serve para casar.
+        """
         sid = row.get("id")
         key = ("product_items", sid)
         if key in self.map:
             return self.map[key]
-        code = row.get("code")
-        hits = [r for r in self.lookups.get("product_items", [])
-                if code is not None and r.get("code") == code and not r.get("deleted_at")]
-        if len(hits) == 1:
-            self.register("product_items", sid, hits[0]["id"], "matched", "codigo do product_item")
-            return hits[0]["id"]
-        if len(hits) > 1:
-            self.register("product_items", sid, None, "blocked", "codigo duplicado local")
-            return None
         address = None
         if row.get("address_id") is not None:
             address = self.translate("addresses", row["address_id"])
         location = None
         if row.get("location_id") is not None:
             location = self.resolve_location(row["location_id"])
-        _, blocking, _ = self.apply_fks("product_items", row, address=address, location=location)
+        valores, blocking, _ = self.apply_fks(
+            "product_items", row, address=address, location=location)
         if blocking:
             self.register("product_items", sid, None, "blocked",
                           "product_item sem mapa: " + ",".join(blocking))
             return None
+
+        colunas = ("product_id", "category_id", "condition_id", "address_id",
+                   "location_id", "organization_id")
+        combinacao = tuple(valores.get(c) for c in colunas)
+        # location_id e organizacao podem ser nulos no legado; so nao da para
+        # casar quando o proprio produto ainda vai ser criado (NEW).
+        if combinacao[0] not in (None, NEW) and NEW not in combinacao:
+            hits = [r for r in self.lookups.get("product_items", [])
+                    if not r.get("deleted_at")
+                    and tuple(r.get(c) for c in colunas) == combinacao]
+            if len(hits) == 1:
+                self.register("product_items", sid, hits[0]["id"], "matched",
+                              "produto+endereco+org+condicao+location")
+                return hits[0]["id"]
+            if len(hits) > 1:
+                self.register("product_items", sid, None, "blocked",
+                              "bloco de estoque duplicado local")
+                return None
+
+        code = row.get("code")
+        hits = [r for r in self.lookups.get("product_items", [])
+                if code is not None and r.get("code") == code and not r.get("deleted_at")]
+        if len(hits) > 1:
+            self.register("product_items", sid, None, "blocked", "codigo duplicado local")
+            return None
+        if (len(hits) == 1 and combinacao[0] not in (None, NEW)
+                and hits[0].get("product_id") == combinacao[0]):
+            self.register("product_items", sid, hits[0]["id"], "matched",
+                          "codigo do product_item")
+            return hits[0]["id"]
         return self.add_extra("product_items", row, "product_item referenciado")
 
     def _ensure_equipments(self, row):
@@ -1874,6 +1917,8 @@ def apply_scope(engine, planner, digest, ledger_path, commit=True, out_dir=None)
         with engine.begin() as conn:
             volume_codes = {r[0] for r in conn.execute(text(
                 "SELECT `code` FROM `volumes` WHERE `code` IS NOT NULL"))}
+            product_item_codes = {r[0] for r in conn.execute(text(
+                "SELECT `code` FROM `product_items` WHERE `code` IS NOT NULL"))}
             numeros_usados, proximo_numero = numeros_de_movimento_em_uso(conn)
             for table in SCOPE_ORDER:
                 rows = list(planner.rows.get(table, [])) + list(planner.extras.get(table, []))
@@ -1898,6 +1943,23 @@ def apply_scope(engine, planner, digest, ledger_path, commit=True, out_dir=None)
                                         "local_id": planned, "action": "matched"})
                         continue
                     values = resolve_values(planner, inserted, table, row)
+                    if table == "product_items":
+                        # O saldo do insumo vem do razao do legado
+                        # (migracao_insumos/ALM). A linha criada pelo delta e
+                        # apenas referencia: copiar a quantidade da producao
+                        # somaria/abateria estoque ja contabilizado.
+                        values["quantity"] = 0
+                        code = values.get("code")
+                        if code is not None and code in product_item_codes:
+                            base = f"MIG-{source_id}"
+                            code = base
+                            contador = 1
+                            while code in product_item_codes:
+                                contador += 1
+                                code = f"{base}-{contador}"
+                            values["code"] = code
+                        if code is not None:
+                            product_item_codes.add(code)
                     if table == "equipments":
                         values["status_id"] = status_equipamento_insercao(values)
                     if table == "movements":

@@ -213,6 +213,16 @@ def verificar(url: str, contagem_fixa: bool = True) -> int:
             WHERE so.details LIKE :m AND soi.status_id = 2
               AND {ATENDIDO} = 0
         """), {"m": f"%{MARCADOR}%"}).scalar_one()
+        # Insumo nao gera movimento: o saldo ja vem do razao do legado
+        # (migracao_insumos). Um movimento aqui faria o app baixar de novo o
+        # estoque quando a requisicao fosse processada.
+        insumo_com_movimento = c.execute(text("""
+            SELECT COUNT(*) FROM service_order_items soi
+            JOIN service_orders so ON so.id = soi.service_order_id
+            WHERE so.details LIKE :m AND soi.product_id IS NOT NULL
+              AND EXISTS (SELECT 1 FROM movement_items mi
+                          WHERE mi.service_order_item_id = soi.id)
+        """), {"m": f"%{MARCADOR}%"}).scalar_one()
 
     print("requisicoes:", {k: f"{v:,}" for k, v in total.items()})
     print("cabecalhos duplicados:", duplicados, "| itens orfaos:", orfaos,
@@ -234,6 +244,7 @@ def verificar(url: str, contagem_fixa: bool = True) -> int:
     print("item 1 com movimento:", item1_com_movimento,
           "| item 2 sem movimento:", item2_sem_movimento,
           "| itens 3 incompletos:", item3_incompleto)
+    print("itens de insumo com movimento (deve ser 0):", insumo_com_movimento)
 
     divergentes = []
     if contagem_fixa:
@@ -247,6 +258,8 @@ def verificar(url: str, contagem_fixa: bool = True) -> int:
         problemas.append("status incoerente com movimentos")
     if item1_com_movimento or item2_sem_movimento or item3_incompleto:
         problemas.append("status do item incoerente com movimentos")
+    if insumo_com_movimento:
+        problemas.append("insumo com movimento (abateria estoque de novo)")
     if duplicados or orfaos or sem_item:
         problemas.append("integridade")
     if sem_protocolo:

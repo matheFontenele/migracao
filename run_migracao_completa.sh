@@ -100,6 +100,12 @@ trap 'echo "❌ FALHA em $(date "+%F %T") (linha $LINENO)"' ERR
       --out-dir "$OUT_DELTA" --ledger "$LEDGER" --apply
   fi
 
+  if etapa 6; then
+    echo "###### BASELINE DE ESTOQUE (consolidado apos o delta) ######"
+    timeout 300 "$VENV" verificar_estoque_intocado.py \
+      --snapshot "$OUT_DELTA/estoque_baseline.json"
+  fi
+
   if etapa 7; then
     echo "###### 7/9 STATUS DOS EQUIPAMENTOS ($INICIO..$FIM) ######"
     timeout 1800 "$VENV" atualizar_status_equipamentos.py \
@@ -114,6 +120,13 @@ trap 'echo "❌ FALHA em $(date "+%F %T") (linha $LINENO)"' ERR
   if etapa 9; then
     echo "###### 9/9 VERIFICAR REQUISICOES 2026 ######"
     timeout 900 "$VENV" verificar_requisicoes_2026.py
+    if [ -f "$OUT_DELTA/estoque_baseline.json" ]; then
+      echo "###### ESTOQUE NAO PODE TER MUDADO NAS REQUISICOES ######"
+      timeout 300 "$VENV" verificar_estoque_intocado.py \
+        --check "$OUT_DELTA/estoque_baseline.json"
+    else
+      echo "estoque: baseline ausente (rodada parcial) -- check ignorado"
+    fi
   fi
 
   if etapa 6; then

@@ -143,6 +143,41 @@ class PlannerTests(unittest.TestCase):
         p._ensure_product_items({"id": 9, "code": "X"})
         self.assertEqual(p.status[("product_items", 9)], "blocked")
 
+    def test_product_matches_by_name_not_by_id(self):
+        """Id igual nao basta: a producao tem produtos que colidem com ids locais."""
+        p = self.make(lookups={"products": [
+            {"id": 4805, "name": "SUPORTE DE MONITOR FIXAR TINY PC", "deleted_at": None},
+        ]})
+        p._ensure_products({"id": 4805, "name": "ADESIVO ADI FITA"})
+        self.assertEqual(p.map[("products", 4805)], NEW)
+
+    def test_product_same_name_different_id_matches(self):
+        p = self.make(lookups={"products": [
+            {"id": 4695, "name": "SUPORTE  DE MONITOR  FIXAR TINY PC", "deleted_at": None},
+        ]})
+        p._ensure_products({"id": 4805, "name": "SUPORTE DE MONITOR FIXAR TINY PC"})
+        self.assertEqual(p.map[("products", 4805)], 4695)
+
+    def test_product_item_matches_stock_block_by_combination(self):
+        p = self.make(
+            lookups={
+                "addresses": [{"id": 1, "deleted_at": None}],
+                "product_items": [
+                    {"id": 100, "product_id": 7, "category_id": 1, "condition_id": 1,
+                     "address_id": 1, "location_id": None, "organization_id": 1115,
+                     "code": "9000001", "deleted_at": None},
+                ],
+            },
+            fks={"product_items": {"product_id": "products", "address_id": "addresses",
+                                   "location_id": "locations"}},
+        )
+        p.map[("products", 7)] = 7
+        p._ensure_product_items({
+            "id": 70434, "product_id": 7, "category_id": 1, "condition_id": 1,
+            "address_id": 1, "location_id": None, "organization_id": 1115,
+            "code": "478328"})
+        self.assertEqual(p.map[("product_items", 70434)], 100)
+
 
 class ShipmentMovementLinkTests(unittest.TestCase):
     """Vinculo envio x movimento importado pelo delta de producao."""
