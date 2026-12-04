@@ -23,6 +23,7 @@ import json
 import re
 import unicodedata
 from decimal import Decimal
+from difflib import SequenceMatcher
 from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
@@ -137,6 +138,27 @@ def normalize_number(value):
         return str(int(float(value)))
     except (TypeError, ValueError):
         return normalize(value) or None
+
+
+# Duplicatas de manutenção: o app pode re-registrar um serviço que o legado
+# já tinha. Ver ajustes/remover_duplicatas_app_manutencao.py para as regras.
+REF_EMBUTIDA = re.compile(r"([A-Za-z0-9_.]{3,})\s+(\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2})")
+MIN_DETALHE_DUP = 40
+MAX_DIAS_DUP = 30
+SIMILARIDADE_DUP = 0.90
+
+
+def as_datetime(value):
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value
+    if isinstance(value, date):
+        return datetime(value.year, value.month, value.day)
+    try:
+        return datetime.fromisoformat(str(value).strip().replace("T", " ")[:26])
+    except (ValueError, TypeError):
+        return None
 
 
 def price_key(value) -> str:
@@ -525,6 +547,9 @@ class Planner:
         self.index = {}
         self.fixed_map = {}             # table -> {id_prod: id_local} por chave natural
         self.prod = None                # engine da origem (prod_14_11)
+        self.dest = None                # engine do destino (controle-interno)
+        self.legacy_dup_items = {}      # id_prod item -> id_local do item legado
+        self._legacy_dups_done = False
         self.tx_rows = {"transactions": [], "transaction_items": []}
 
     # --------------------------------------------------------------- indexes
@@ -544,6 +569,7 @@ class Planner:
             number = normalize_number(row.get("number"))
             if number is not None and not row.get("deleted_at"):
                 idx["equip_by_number"][number].append(row)
+        idx["equip_by_id"] = {row["id"]: row for row in self.lookups.get("equipments", [])}
         idx["equip_sem_tombo"] = defaultdict(list)
         for row in self.lookups.get("equipments", []):
             if row.get("deleted_at") or normalize_number(row.get("number")) is not None:
@@ -1356,6 +1382,114 @@ class Planner:
         for row in list(self.rows.get("volume_items", [])):
             self._plan_child("volume_items", row, "volumes", "volume_id")
 
+    # ------------------------------------------- duplicatas do legado migrado
+    def _carregar_fatos_legado(self):
+        if self._legacy_dups_done or self.dest is None:
+            return
+        self._legacy_dups_done = True
+        from sqlalchemy import text
+        with self.dest.connect() as conn:
+            rows = conn.execute(text("""
+                SELECT lm.new_item_id, mi.maintenance_id, mi.created_at,
+                       mi.details, u.username, e.number, m.details
+                FROM legacy_item_map lm
+                JOIN maintenance_items mi ON mi.id = lm.new_item_id
+                JOIN maintenances m ON m.id = mi.maintenance_id
+                LEFT JOIN equipments e ON e.id = m.equipment_id
+                LEFT JOIN users u ON u.id = mi.technician_id
+                WHERE mi.deleted_at IS NULL
+            """)).all()
+
+        self.dup_ref = {}
+        self.dup_equip = defaultdict(list)
+        self.capa_migrada = {}
+        self.dup_capa_por_item = {}
+        for new_id, capa, created, details, username, number, capa_det in rows:
+            numero = normalize_number(number)
+            if numero is None:
+                continue
+            chave = normalize(details)
+            if username and created is not None:
+                self.dup_ref[(numero, str(username).strip().casefold(),
+                              created.strftime("%d/%m/%Y %H:%M"))] = int(new_id)
+            if len(chave) >= MIN_DETALHE_DUP:
+                self.dup_equip[numero].append((int(new_id), created, chave))
+            if capa is not None:
+                self.dup_capa_por_item[int(new_id)] = int(capa)
+                self.capa_migrada.setdefault(int(capa), (int(new_id), normalize(capa_det)))
+
+    def _numero_equipamento(self, prod_id):
+        local = self._equipment_local(prod_id)
+        if local is None:
+            return None
+        row = self.index.get("equip_by_id", {}).get(local)
+        return normalize_number(row.get("number")) if row else None
+
+    def detectar_duplicatas_legado(self):
+        """Marca itens do delta que repetem um item já migrado do legado."""
+        self._carregar_fatos_legado()
+        if not getattr(self, "dup_ref", None) and not getattr(self, "dup_equip", None):
+            return
+        itens_por_capa = defaultdict(list)
+        for row in self.rows.get("maintenance_items", []):
+            itens_por_capa[row.get("maintenance_id")].append(row)
+        for capa_id, itens in itens_por_capa.items():
+            capa = self.source_row("maintenances", capa_id)
+            if capa is None:
+                continue
+            numero = self._numero_equipamento(capa.get("equipment_id"))
+            if numero is None:
+                continue
+            chave_capa = normalize(capa.get("details"))
+            dups = []
+            for item in itens:
+                interno = int(item.get("id"))
+                detalhe = str(item.get("details") or "")
+                chave = normalize(detalhe)
+                achado = None
+
+                # A. referência embutida (usuário + data/hora do registro antigo)
+                for usuario, marca in REF_EMBUTIDA.findall(detalhe):
+                    achado = self.dup_ref.get((numero, usuario.casefold(), marca))
+                    if achado is not None:
+                        break
+
+                # B. mesmo serviço (texto quase igual) perto da data legada
+                if achado is None and len(chave) >= MIN_DETALHE_DUP:
+                    criado = as_datetime(item.get("created_at"))
+                    melhor, melhor_ratio = None, SIMILARIDADE_DUP
+                    if criado is not None:
+                        for new_id, leg_created, leg_chave in self.dup_equip.get(numero, []):
+                            if leg_created is None:
+                                continue
+                            if abs((criado - leg_created).days) > MAX_DIAS_DUP:
+                                continue
+                            ratio = SequenceMatcher(None, chave, leg_chave).ratio()
+                            if ratio >= melhor_ratio:
+                                melhor, melhor_ratio = new_id, ratio
+                    achado = melhor
+
+                # C. item genérico criado junto com uma capa já migrada
+                if achado is None and len(chave_capa) >= 10 and chave == chave_capa:
+                    local = self._equipment_local(capa.get("equipment_id"))
+                    hits = self.index["maint_by_equip_day"].get(
+                        (local, day(capa.get("maintenance_date"))), [])
+                    if len(hits) == 1:
+                        migrado = self.capa_migrada.get(int(hits[0]["id"]))
+                        if migrado is not None:
+                            achado = migrado[0]
+
+                if achado is not None:
+                    self.legacy_dup_items[interno] = int(achado)
+                    dups.append(item)
+
+            if dups and len(dups) == len(itens):
+                capa_destino = self.dup_capa_por_item.get(
+                    self.legacy_dup_items[int(dups[0].get("id"))])
+                if capa_destino is not None and ("maintenances", capa_id) not in self.map:
+                    self.register("maintenances", capa_id, capa_destino,
+                                  "matched", "duplicata do legado")
+
     def match_maintenances(self):
         for row in list(self.rows.get("maintenances", [])):
             self._ensure_maintenances(row)
@@ -1364,6 +1498,11 @@ class Planner:
         for row in list(self.rows.get("maintenance_items", [])):
             sid = row.get("id")
             if ("maintenance_items", sid) in self.map:
+                continue
+            dup = self.legacy_dup_items.get(int(sid)) if sid is not None else None
+            if dup is not None:
+                self.register("maintenance_items", sid, dup, "matched",
+                              "duplicata do legado migrado")
                 continue
             state = self._parent_state("maintenances", row, "maintenance_id")
             if state == "pending":
@@ -1504,6 +1643,7 @@ class Planner:
         return mark_insertable(self)
 
     def run(self, passes=5):
+        self.detectar_duplicatas_legado()
         for _ in range(passes):
             before = len(self.map)
             self.match_equipments()
@@ -1576,7 +1716,8 @@ def load_lookups(engine, tables):
                 "location_id", "organization_id", "area", "customer_id",
                 "created_at", "updated_at", "status_id", "movement_date",
                 "movement_id", "equipment_id", "service_order_id",
-                "maintenance_date", "maintenance_id", "occurred_at", "reason",
+                "maintenance_date", "maintenance_id", "maintenance_type_id",
+                "technician_id", "occurred_at", "reason",
                 "alias", "shipment_id", "movement_item_id", "volume_id",
                 "product_item_id", "transaction_id", "recipient_customer_id",
                 "movement_type_id", "details", "situation", "is_conversion",
@@ -1898,6 +2039,51 @@ def derivar_volume_items_do_delta(conn, planner):
     return corrigidos
 
 
+def reconciliar_movimentos_pendentes_delta(conn, movement_ids):
+    """Retira itens pendentes recém-importados já entregues por movimento posterior."""
+    from sqlalchemy import text
+
+    retired = []
+    for movement_id in sorted(set(int(value) for value in movement_ids)):
+        candidates = conn.execute(text(
+            "SELECT mi.id, mi.equipment_id, m.movement_date "
+            "FROM movement_items mi JOIN movements m ON m.id=mi.movement_id "
+            "WHERE mi.movement_id=:movement_id AND mi.deleted_at IS NULL "
+            "AND mi.status_id=1 AND m.status_id=1 AND mi.equipment_id IS NOT NULL "
+            "AND NOT EXISTS (SELECT 1 FROM shipment_items si "
+            " WHERE si.movement_item_id=mi.id AND si.deleted_at IS NULL)"),
+            {"movement_id": movement_id}).mappings().all()
+        for candidate in candidates:
+            later = conn.execute(text(
+                "SELECT mi.id FROM movement_items mi "
+                "JOIN movements m ON m.id=mi.movement_id "
+                "JOIN shipment_items si ON si.movement_item_id=mi.id AND si.deleted_at IS NULL "
+                "JOIN shipments s ON s.id=si.shipment_id AND s.deleted_at IS NULL "
+                "WHERE mi.equipment_id=:equipment_id AND mi.deleted_at IS NULL "
+                "AND si.status_id=2 AND s.status_id=2 AND m.deleted_at IS NULL "
+                "AND (m.movement_date > :movement_date OR "
+                "(m.movement_date = :movement_date AND m.id > :movement_id)) "
+                "ORDER BY m.movement_date DESC, m.id DESC, mi.id DESC LIMIT 1"),
+                {"equipment_id": candidate["equipment_id"],
+                 "movement_date": candidate["movement_date"], "movement_id": movement_id}).first()
+            if not later:
+                continue
+            item_id = candidate["id"]
+            conn.execute(text("UPDATE movement_items SET deleted_at=CURRENT_TIMESTAMP "
+                              "WHERE id=:id AND deleted_at IS NULL"), {"id": item_id})
+            conn.execute(text("UPDATE volume_items SET canceled_at=CURRENT_TIMESTAMP "
+                              "WHERE movement_item_id=:id AND canceled_at IS NULL"), {"id": item_id})
+            retired.append((movement_id, item_id, candidate["equipment_id"]))
+    for movement_id in sorted(set(row[0] for row in retired)):
+        conn.execute(text("UPDATE movements SET status_id=4 WHERE id=:id AND status_id=1 "
+                          "AND NOT EXISTS (SELECT 1 FROM movement_items "
+                          "WHERE movement_id=:id AND deleted_at IS NULL)"), {"id": movement_id})
+    print("reconciliacao delta: " + (", ".join(
+        f"movement={movement}, equipment={equipment}" for movement, _, equipment in retired)
+        if retired else "0 itens"))
+    return retired
+
+
 def apply_scope(engine, planner, digest, ledger_path, commit=True, out_dir=None):
     from sqlalchemy import text
 
@@ -2022,6 +2208,12 @@ def apply_scope(engine, planner, digest, ledger_path, commit=True, out_dir=None)
                 actions.append({"table": "volume_items", "source_id": "",
                                 "local_id": "", "action": "derive_link"})
 
+            newly_inserted_movements = [
+                a["local_id"] for a in actions
+                if a.get("table") == "movements" and a.get("action") == "insert"
+            ]
+            reconciliar_movimentos_pendentes_delta(conn, newly_inserted_movements)
+
             if renumerados:
                 print(f"protocolos da producao renumerados: {len(renumerados)}")
                 destino = Path(out_dir) if out_dir else Path(ledger_path).parent
@@ -2094,6 +2286,7 @@ def main(argv=None):
     planner = Planner(lookups, fks, nullables, crosswalk,
                       discard_ids=discard_ids, discard_tombos=discard_tombos)
     planner.prod = engine_prod
+    planner.dest = engine
     planner.tx_rows = load_transactions(engine)
     planner.build_indexes()
     item_ids = set()
