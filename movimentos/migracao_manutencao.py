@@ -12,6 +12,10 @@ TABELAS_MANUTENCAO = [
     'maintenances'
 ]
 
+# Hash bcrypt de "seed" para técnicos históricos importados (login não é usado,
+# mas users.password é NOT NULL).
+SENHA_SEED_USUARIO = "$2y$10$c.UpwP5UYzcDMoruy1HdUOLsXxQU2Sm8d4b9FYRSohqnVsrb5Zzna"
+
 # ==============================================================================
 # DICIONÁRIOS DE MAPEAMENTO (Conforme Documentação Visual)
 # ==============================================================================
@@ -104,10 +108,14 @@ class MigracaoManutencao(BaseMigracaoMovimento):
                 alma.status AS status_legado,
                 alma.created_at AS data_de_entrada,
                 alma.updated_at,
-                alma.deleted_at
+                alma.deleted_at,
+                alma.tipo_id AS tipo_id,
+                t.nome AS tipo_nome,
+                COALESCE(alma.quantidade, 1) AS quantidade
             FROM aluguel_manutencao_movimento alma
             LEFT JOIN aluguel_equipamentos eq ON eq.id = alma.equipamento_id
             LEFT JOIN aluguel_clientes cli ON cli.id = alma.cliente_id
+            LEFT JOIN aluguel_manutencao_tipo t ON t.id = alma.tipo_id
             WHERE alma.deleted_at IS NULL
             ORDER BY alma.created_at, alma.id
         """
@@ -175,12 +183,188 @@ class MigracaoManutencao(BaseMigracaoMovimento):
                     return texto
         return "Migração Automática do Legado"
 
-    def _montar_batches(self, df_capas, df_itens, equipamentos_destino):
+    def _importar_usuarios_legado(self):
+        """Importa os técnicos do legado que ainda não existem em ``users``.
+
+        ``users`` não é truncada pelo reset; num banco novo, porém, os
+        técnicos históricos podem faltar. O id é preservado (USU_ID) e
+        username/e-mail ganham valores sintéticos quando colidem ou são nulos.
+        """
+        with self.engine_legado.connect() as conn:
+            faltantes = pd.read_sql(text("""
+                SELECT u.USU_ID AS id, u.USU_NOME AS username,
+                       u.USU_EMAIL AS email, u.NOME_COMPLETO AS nome_completo
+                FROM USUARIOS u
+                WHERE u.USU_ID IN (
+                    SELECT DISTINCT usuario_id
+                    FROM aluguel_manutencao_movimento_itens
+                    WHERE deleted_at IS NULL
+                )
+            """), conn)
+        with self.engine_new.connect() as conn:
+            existentes = {int(r[0]) for r in conn.execute(text("SELECT id FROM users"))}
+            usernames = {str(r[0]).casefold() for r in conn.execute(text("SELECT username FROM users"))}
+            emails = {str(r[0]).casefold() for r in conn.execute(text("SELECT email FROM users"))}
+
+        inserir = []
+        for row in faltantes.itertuples(index=False):
+            uid = int(row.id)
+            if uid in existentes:
+                continue
+            username = str(row.username or f'usuario{uid}').strip()[:30]
+            if username.casefold() in usernames:
+                sufixo = str(uid)
+                username = (username[:30 - len(sufixo)] + sufixo)[:30]
+            email = str(row.email or '').strip()
+            if '@' not in email or email.casefold() in emails:
+                email = f'{username.casefold()}@seed.invalid'
+            if email.casefold() in emails:
+                email = f'u{uid}@seed.invalid'
+            usernames.add(username.casefold())
+            emails.add(email.casefold())
+            inserir.append({
+                'id': uid, 'username': username,
+                'name': str(row.nome_completo or row.username or username)[:255],
+                'email': email,
+            })
+
+        if inserir:
+            agora = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+            with self.engine_new.begin() as conn:
+                conn.execute(text("""
+                    INSERT INTO users (id, username, name, email, password,
+                                       created_at, updated_at)
+                    VALUES (:id, :username, :name, :email, :senha, :agora, :agora)
+                """), [
+                    {**linha, 'senha': SENHA_SEED_USUARIO, 'agora': agora}
+                    for linha in inserir
+                ])
+            print(f"👤 {len(inserir)} usuário(s) legado(s) importado(s).")
+            self.usuarios_validos |= {linha['id'] for linha in inserir}
+
+    def _garantir_insumos(self, df_capas):
+        """Garante um produto genérico por tipo de insumo legado.
+
+        O relatório lê o nome do insumo por ``products.type_id -> types.name``.
+        Cada tipo (CARTUCHO, TINYPC, FONTE ATX...) ganha um ``products`` e um
+        ``product_items`` próprios, usados em ``maintenances.product_item_id``.
+        """
+        tipos = sorted({
+            str(nome).strip()
+            for nome in df_capas.loc[
+                df_capas['equipamento_id'].isna(), 'tipo_nome'
+            ].dropna()
+            if str(nome).strip()
+        })
+        if not tipos:
+            return {}
+
+        mapa = {}
+        agora = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        with self.engine_new.begin() as conn:
+            for tipo_nome in tipos:
+                row = conn.execute(
+                    text("SELECT id FROM types WHERE name = :nome LIMIT 1"),
+                    {"nome": tipo_nome},
+                ).fetchone()
+                if row:
+                    tipo_id = int(row[0])
+                else:
+                    tipo_id = int(conn.execute(text("""
+                        INSERT INTO types (name, is_kit, created_at, updated_at)
+                        VALUES (:nome, 0, :agora, :agora)
+                    """), {"nome": tipo_nome, "agora": agora}).lastrowid)
+
+                produto_nome = f"INSUMO - {tipo_nome}"
+                row = conn.execute(text("""
+                    SELECT id FROM products
+                    WHERE type_id = :tipo_id AND name = :nome LIMIT 1
+                """), {"tipo_id": tipo_id, "nome": produto_nome}).fetchone()
+                if row:
+                    produto_id = int(row[0])
+                else:
+                    produto_id = int(conn.execute(text("""
+                        INSERT INTO products
+                            (name, type_id, is_asset, length, width, height,
+                             weight, min_quantity, max_quantity,
+                             created_at, updated_at)
+                        VALUES
+                            (:nome, :tipo_id, 0, 0, 0, 0, 0, 1, 1,
+                             :agora, :agora)
+                    """), {"nome": produto_nome, "tipo_id": tipo_id,
+                           "agora": agora}).lastrowid)
+
+                code = f"INSUMO-{tipo_id}"
+                row = conn.execute(
+                    text("SELECT id FROM product_items WHERE code = :code LIMIT 1"),
+                    {"code": code},
+                ).fetchone()
+                if row:
+                    product_item_id = int(row[0])
+                else:
+                    product_item_id = int(conn.execute(text("""
+                        INSERT INTO product_items
+                            (code, product_id, category_id, condition_id,
+                             address_id, location_id, organization_id,
+                             average_cost, quantity, created_at, updated_at)
+                        VALUES
+                            (:code, :produto_id, 1, 1, 1, 1, 1115, 0, 0,
+                             :agora, :agora)
+                    """), {"code": code, "produto_id": produto_id,
+                           "agora": agora}).lastrowid)
+                mapa[tipo_nome] = product_item_id
+        return mapa
+
+    def _persistir_mapas(self, conn, mapa_manutencoes, mapa_itens):
+        conn.execute(text("""
+            CREATE TABLE IF NOT EXISTS legacy_maintenance_map (
+                new_maintenance_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+                legacy_maintenance_id INT UNSIGNED NOT NULL,
+                kind VARCHAR(12) NOT NULL,
+                created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        """))
+        conn.execute(text("""
+            CREATE TABLE IF NOT EXISTS legacy_item_map (
+                new_item_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+                legacy_item_id INT UNSIGNED NOT NULL,
+                matched_by VARCHAR(24) NOT NULL,
+                created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        """))
+        if mapa_manutencoes:
+            conn.execute(text(
+                "DELETE FROM legacy_maintenance_map"
+            ))
+            conn.execute(text("""
+                INSERT INTO legacy_maintenance_map
+                    (new_maintenance_id, legacy_maintenance_id, kind)
+                VALUES (:novo, :legado, 'migracao')
+            """), [
+                {"novo": novo, "legado": legado}
+                for novo, legado in mapa_manutencoes
+            ])
+        if mapa_itens:
+            conn.execute(text("DELETE FROM legacy_item_map"))
+            conn.execute(text("""
+                INSERT INTO legacy_item_map
+                    (new_item_id, legacy_item_id, matched_by)
+                VALUES (:novo, :legado, 'migracao')
+            """), [
+                {"novo": novo, "legado": legado}
+                for novo, legado in mapa_itens
+            ])
+
+    def _montar_batches(self, df_capas, df_itens, equipamentos_destino,
+                        insumo_product_items=None):
         """Monta as capas e itens em memória (sem tocar no banco)."""
         print(f"🧹 Transformando {len(df_capas)} manutenções e {len(df_itens)} itens...")
 
+        insumo_product_items = insumo_product_items or {}
         maintenances_batch = []
         maintenance_items_batch = []
+        mapa_manutencoes = []
+        mapa_itens = []
         equipamentos_para_atualizar = set()
         manutencoes_sem_equipamento = 0
         itens_sem_manutencao = 0
@@ -194,17 +378,29 @@ class MigracaoManutencao(BaseMigracaoMovimento):
         # ------------------------------------------------------------------
         for _, row in tqdm(df_capas.iterrows(), total=df_capas.shape[0], desc="Processando Manutenções"):
             legacy_id = row['manutencao_id']
+            tem_equipamento = pd.notna(row['equipamento_id'])
             equip_id = self._resolver_equipamento(
                 row['equipamento_id'], row.get('tombo'), equipamentos_destino
             )
 
-            # Só cria a manutenção se o equipamento correspondente existir no destino.
-            if equip_id is None:
+            # Capa sem equipamento = manutenção de insumo. Entra com
+            # equipment_id NULL, product_item_id do tipo e product_quantity.
+            insumo_product_item_id = None
+            if equip_id is None and not tem_equipamento:
+                tipo_nome = str(row.get('tipo_nome') or '').strip()
+                insumo_product_item_id = insumo_product_items.get(tipo_nome)
+                if insumo_product_item_id is None:
+                    manutencoes_sem_equipamento += 1
+                    continue
+
+            # Capa com equipamento que não existe no destino continua fora.
+            if equip_id is None and tem_equipamento:
                 manutencoes_sem_equipamento += 1
                 continue
 
             # O status do equipamento só é alterado para os que estão em manutenção hoje.
-            if pd.notna(row['situacao_equipamento']) and int(row['situacao_equipamento']) == 3:
+            if (equip_id is not None and pd.notna(row['situacao_equipamento'])
+                    and int(row['situacao_equipamento']) == 3):
                 equipamentos_para_atualizar.add(equip_id)
 
             tech_id = row['usuario']
@@ -235,10 +431,13 @@ class MigracaoManutencao(BaseMigracaoMovimento):
                 "maintenance_date": pd.Timestamp(dt_maintenance).date(),
                 "created_by": tech_id,
                 "equipment_id": equip_id,
-                # Manutenção de equipamento não implica consumo de insumo.
-                "product_item_id": None,
+                # Insumo: product_item_id do tipo legado + quantidade da capa.
+                "product_item_id": insumo_product_item_id,
                 "organization_id": organization_id,
-                "product_quantity": None,
+                "product_quantity": (
+                    int(row['quantidade'])
+                    if insumo_product_item_id is not None else None
+                ),
                 "is_closed": is_closed,
                 "details": details_text,
                 "created_at": dt_created,
@@ -246,6 +445,7 @@ class MigracaoManutencao(BaseMigracaoMovimento):
                 "deleted_at": dt_deleted
             })
             mapa_capas[legacy_id] = id_maintenance_counter
+            mapa_manutencoes.append((id_maintenance_counter, int(legacy_id)))
             id_maintenance_counter += 1
 
         # ------------------------------------------------------------------
@@ -301,24 +501,32 @@ class MigracaoManutencao(BaseMigracaoMovimento):
                 "updated_at": dt_updated,
                 "deleted_at": dt_deleted
             })
+            mapa_itens.append((id_item_counter, int(row['item_manutencao_id'])))
             id_item_counter += 1
 
         return (
             maintenances_batch,
             maintenance_items_batch,
+            mapa_manutencoes,
+            mapa_itens,
             equipamentos_para_atualizar,
             manutencoes_sem_equipamento,
             itens_sem_manutencao,
         )
 
     def _transformar_e_carregar(self, df_capas, df_itens, equipamentos_destino):
+        insumo_product_items = self._garantir_insumos(df_capas)
         (
             maintenances_batch,
             maintenance_items_batch,
+            mapa_manutencoes,
+            mapa_itens,
             equipamentos_para_atualizar,
             manutencoes_sem_equipamento,
             itens_sem_manutencao,
-        ) = self._montar_batches(df_capas, df_itens, equipamentos_destino)
+        ) = self._montar_batches(
+            df_capas, df_itens, equipamentos_destino, insumo_product_items
+        )
 
         # ------------------------------------------------------------------
         # PERSISTÊNCIA NO BANCO
@@ -345,6 +553,8 @@ class MigracaoManutencao(BaseMigracaoMovimento):
                 ids_sql = "(" + ", ".join(map(str, sorted(equipamentos_para_atualizar))) + ")"
                 conn.execute(text(f"UPDATE equipments SET status_id = 6 WHERE id IN {ids_sql}"))
 
+            self._persistir_mapas(conn, mapa_manutencoes, mapa_itens)
+
     # ==============================================================================
     # ORQUESTRAÇÃO
     # ==============================================================================
@@ -353,6 +563,8 @@ class MigracaoManutencao(BaseMigracaoMovimento):
         print("🔧 MÓDULO: MIGRAÇÃO DE MANUTENÇÕES")
         print("="*70)
         
+        self._importar_usuarios_legado()
+
         print("\n🧹 Limpando tabelas de manutenção no destino...")
         executar_truncate_tabelas(self.engine_new, TABELAS_MANUTENCAO)
         

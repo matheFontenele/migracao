@@ -615,6 +615,7 @@ class MigracaoEquipamentos:
                 "marca":         marca_final,
                 "brand_id":      None,
                 "tipo":          tipo_final if tipo_final else "OUTROS",
+                "tipo_legado":   dados_db.get('tipo_legado'),
                 "type_id":       None,
                 "status_id":     status_id_destino,
                 "org_destino":   org_destino,
@@ -963,6 +964,7 @@ class MigracaoEquipamentos:
                             "transaction_item_id": ti_id_gerado,
                             "number": linha_equip['TOMBO'],
                             "name": linha_equip['NOME_AJUSTADO'],
+                            "legacy_type_name": self._nula(linha_equip['tipo_legado']),
                             "serial_number": self._nula(linha_equip['NUMERO_SERIE']),
                             "serial_required": 0,
                             # O DataFrame converte coluna só de None em NaN;
@@ -996,8 +998,8 @@ class MigracaoEquipamentos:
             if lista_equipamentos_global:
                 print(f"💾 Inserindo {len(lista_equipamentos_global)} máquinas físicas no MySQL...")
                 conn.execute(text("""
-                    INSERT INTO equipments (id, product_item_id, transaction_item_id, number, name, serial_number, serial_required, details, current_organization_id, status_id, address_id, location_id, is_completed, created_at, updated_at, deleted_at) 
-                    VALUES (:id, :product_item_id, :transaction_item_id, :number, :name, :serial_number, :serial_required, :details, :current_organization_id, :status_id, :address_id, :location_id, :is_completed, :created_at, :updated_at, :deleted_at)
+                    INSERT INTO equipments (id, product_item_id, transaction_item_id, number, name, legacy_type_name, serial_number, serial_required, details, current_organization_id, status_id, address_id, location_id, is_completed, created_at, updated_at, deleted_at) 
+                    VALUES (:id, :product_item_id, :transaction_item_id, :number, :name, :legacy_type_name, :serial_number, :serial_required, :details, :current_organization_id, :status_id, :address_id, :location_id, :is_completed, :created_at, :updated_at, :deleted_at)
                 """), lista_equipamentos_global)
                 self.stats["equipments"] += len(lista_equipamentos_global)
 
@@ -1019,6 +1021,23 @@ class MigracaoEquipamentos:
     # ==============================================================================
     # ORQUESTRADOR PRINCIPAL DA CLASSE
     # ==============================================================================
+    def _garantir_coluna_tipo_legado(self):
+        """Garante ``equipments.legacy_type_name`` (tipo curto do legado).
+
+        O relatório de produção usa essa coluna como prioridade; sem ela o
+        schema do banco novo fica incompleto depois de um reset limpo.
+        """
+        with self.engine_new.begin() as conn:
+            existe = conn.execute(text("""
+                SELECT COUNT(*) FROM information_schema.COLUMNS
+                WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'equipments'
+                  AND COLUMN_NAME = 'legacy_type_name'
+            """)).scalar()
+            if not existe:
+                conn.execute(text(
+                    "ALTER TABLE equipments ADD COLUMN legacy_type_name VARCHAR(255) NULL"
+                ))
+
     def executar(self):
         print("\n" + "=" * 80)
         print("🚀 INICIANDO MIGRAÇÃO: EQUIPAMENTOS E INVENTÁRIO (COM AGRUPAMENTO)")
@@ -1026,6 +1045,7 @@ class MigracaoEquipamentos:
         
         try:
             executar_truncate_tabelas(self.engine_new, TABELAS)
+            self._garantir_coluna_tipo_legado()
 
             df_master = self._extrair_e_transformar()
             self._salvar_relatorio_tombos_repetidos(df_master)
