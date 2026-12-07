@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2021.11.23.01|GABINETE DO PREFEITO",
+    "source_contract_id": null,
+    "number": "2021.11.23.01",
+    "name": "GABINETE DO PREFEITO",
+    "customer_alias": "PREFEITURA MUNICIPAL DE ACOPIARA",
+    "recipient_aliases": [
+      "GABINETE DO PREFEITO"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "CONTRATACÃO DE EMPRESA PARA PRESTAÇÃO DOS SERVIÇOS DE LOCAÇÃO DE EQUIPAMENTOS DE INFORMÁTICA, INCLUINDO A INSTALAÇÃO, ASSISTÊNCIA TÉCNICA, MANUTENÇÃO PREVENTIVA E CORRETIVA E FORNECIMENTO DE SUPRIMENTOS (EXCETO PAPEL) IN LOCO, DE INTERESSE DAS DIVERSAS SECRETARIAS DO MUNICÍPIO DE ACOPIARA/CE",
+    "original_start_date": "2021-11-23",
+    "created_at": "2021-11-23T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - ACOPIARA (DR) - GAB. PREFEITO.xlsx",
+        "sheet": "GAB PREF ABR23",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2021-11-23",
+              "end_date": "2022-11-22",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2022-11-22",
+              "total_amount": 103956.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "Microcomputador Tipo 1 ESPECIFICAÇÕES MÍNIMAS",
+                "description": "Microcomputador Tipo 1 ESPECIFICAÇÕES MÍNIMAS: Processador com tecnologia de 2 núcleos (TIPO CORE I3® ou equivalente) com frequência operacional de 1,2 GHz, 4 GB de RAM, SSD de 240GB; Placa mãe on-board com conexão Wifi integrada ou adaptada; Monitor de 18’’ LCD/LED, Teclado e Mouse; Sistema Operacional Windows 10 PRO de 64 Bits. Quando necessário, acompanha estabilizador com potência nominal de 300VA. Aumento de capacidade de velocidade de processamento, armazenamento, memória RAM e quantidade e tamanho do monitor de vídeo para atender às necessidades dos softwares sem ônus para o contratante.",
+                "quantity": 10,
+                "price": 196.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-1-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - ACOPIARA (DR) - GAB. PREFEITO.xlsx",
+                  "sheet": "GAB PREF ABR23",
+                  "row": 11
+                }
+              },
+              {
+                "alias": "Microcomputador Tipo 2 ESPECIFICAÇÕES MÍNIMAS",
+                "description": "Microcomputador Tipo 2 ESPECIFICAÇÕES MÍNIMAS: Processador com tecnologia de 2 núcleos (TIPO CORE I7 ou equivalente) com frequência operacional mínima de 2.0 GHz, 8 GB de RAM, SSD de 240 GB; Placa mãe on-board com conexão Wifi integrada ou adaptada; Monitor de 18\" LCD/LED, Teclado e Mouse; Sistema Operacional Windows 10 PRO de 64 Bits. Quando necessário, acompanha estabilizador com potência nominal de 300VA. Aumento de capacidade de velocidade de processamento, armazenamento, memória RAM e quantidade e tamanho do monitor de vídeo para atender às necessidades dos softwares sem ônus para o contratante",
+                "quantity": 4,
+                "price": 304.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-2-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - ACOPIARA (DR) - GAB. PREFEITO.xlsx",
+                  "sheet": "GAB PREF ABR23",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "Notebook Tipo 1 ESPECIFICAÇÕES MÍNIMAS",
+                "description": "Notebook Tipo 1 ESPECIFICAÇÕES MÍNIMAS: Processador com tecnologia de 2 núcleos (TIPO CORE I3® ou equivalente) com frequência operacional de 1,2 GHz, 4 GB de RAM, SSD de 120GB e Tela de 14\" LCD/LED; Sistema Operacional Windows 10 PRO de 64 Bits, Aumento de capacidade de velocidade de processamento, armazenamento, memória RAM para atender às necessidades dos softwares sem ônus para o contratante.",
+                "quantity": 3,
+                "price": 324.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notebook-tipo-1-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - ACOPIARA (DR) - GAB. PREFEITO.xlsx",
+                  "sheet": "GAB PREF ABR23",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "Impressora Multifuncional Jato-deTinta ESPECIFICAÇÕES MÍNIMA",
+                "description": "Impressora Multifuncional Jato-deTinta ESPECIFICAÇÕES MÍNIMA: Colorida, com a função de impressora, scanner e copiadora; Velocidade de impressão de 20 ppm em preto, 12 ppm colorido, Resolução de 1200x1440 dpi, Equipada com sistema de alimentação contínua de tinta (Bulk Ink) de fábrica e com capacidade de armazenamento de 100ml de tinta para cada cor com fornecimento de uma recarga por mês para cada equipamento. Aumento da capacidade de impressão e/ou qualidade de impressão sem ônus para o contratante",
+                "quantity": 8,
+                "price": 150.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-multifuncional-jato-detinta-especificacoes-minima#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - ACOPIARA (DR) - GAB. PREFEITO.xlsx",
+                  "sheet": "GAB PREF ABR23",
+                  "row": 14
+                }
+              },
+              {
+                "alias": "Impressora Multifuncional Laser ESPECIFICAÇÕES MÍNIMAS",
+                "description": "Impressora Multifuncional Laser ESPECIFICAÇÕES MÍNIMAS: Monocromática com tecnologia de impressão à Laser; Função de copiadora, impressora e scanner, velocidade de impressão de 25 ppm e Resolução de 600x600 dpi, capacidade padrão de 150 folhas e conectividade USB 2.0. Aumento da capacidade de impressão e/ou qualidade de impressão sem ônus para o contratante",
+                "quantity": 2,
+                "price": 250.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-multifuncional-laser-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - ACOPIARA (DR) - GAB. PREFEITO.xlsx",
+                  "sheet": "GAB PREF ABR23",
+                  "row": 15
+                }
+              },
+              {
+                "alias": "Copiadora Laser ESPECIFICAÇÕES MÍNIMAS",
+                "description": "Copiadora Laser ESPECIFICAÇÕES MÍNIMAS: Monocromática com tecnologia de impressão à Laser; Função de copiadora, impressora e scanner, velocidade de impressão de 30 ppm e Resolução de 600x600 dpi, capacidade padrão de 250 folhas, conectividade USB 2.0 com uma franquia mensal de 5.000 impressões/páginas. Aumento da capacidade de impressão e/ou qualidade de impressão sem ônus para o contratante.",
+                "quantity": 4,
+                "price": 250.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "copiadora-laser-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - ACOPIARA (DR) - GAB. PREFEITO.xlsx",
+                  "sheet": "GAB PREF ABR23",
+                  "row": 16
+                }
+              },
+              {
+                "alias": "Ipad ESPECIFICAÇÕES MÍNIMAS",
+                "description": "Ipad ESPECIFICAÇÕES MÍNIMAS: Memória de 4GB de RAM e 64GB ROM e tela de 10”. O equipamento deverá ser novo de primeiro uso.",
+                "quantity": 1,
+                "price": 489.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "ipad-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - ACOPIARA (DR) - GAB. PREFEITO.xlsx",
+                  "sheet": "GAB PREF ABR23",
+                  "row": 17
+                }
+              },
+              {
+                "alias": "Tablet ESPECIFICAÇÕES MÍNIMAS",
+                "description": "Tablet ESPECIFICAÇÕES MÍNIMAS: Memória de 3GB de RAM e 64GB de ROM; Sistema Operacional Android 10.0 ou superior e tela de 8”.",
+                "quantity": 2,
+                "price": 163.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "tablet-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - ACOPIARA (DR) - GAB. PREFEITO.xlsx",
+                  "sheet": "GAB PREF ABR23",
+                  "row": 18
+                }
+              },
+              {
+                "alias": "Televisão ESPECIFICAÇÕES MÍNIMAS",
+                "description": "Televisão ESPECIFICAÇÕES MÍNIMAS: Tela de 42” com suporte para entradas USB, HDMI e VGA. Conexão de rede cabeada ou Wifi com Acompanha suporte (tripé) de sustentação para montagem em pátio aberto.",
+                "quantity": 3,
+                "price": 200.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "televisao-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - ACOPIARA (DR) - GAB. PREFEITO.xlsx",
+                  "sheet": "GAB PREF ABR23",
+                  "row": 19
+                }
+              },
+              {
+                "alias": "TV \"39\" LED",
+                "description": "TV \"39\" LED",
+                "quantity": 2,
+                "price": 200.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "tv-39-led#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - ACOPIARA (DR) - GAB. PREFEITO.xlsx",
+                  "sheet": "GAB PREF ABR23",
+                  "row": 29
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

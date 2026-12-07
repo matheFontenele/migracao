@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2022.04.05.002-03|SECRETARIA DE CONSERVAÇÃO E SERVIÇOS PUBLICOS",
+    "source_contract_id": null,
+    "number": "2022.04.05.002-03",
+    "name": "SECRETARIA DE CONSERVAÇÃO E SERVIÇOS PUBLICOS",
+    "customer_alias": "PREFEITURA MUNICIPAL DE CAMOCIM",
+    "recipient_aliases": [
+      "SECRETARIA DE CONSERVAÇÃO E SERVIÇOS PUBLICOS"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "CONTRATAÇÕES DE SERVIÇOS DE LOCAÇÕES DE EQUIPAMENTOS DE INFORMÁTICA, COM SUPORTE, ASSISTÊNCIA TÉCNICA E MANUTENÇÃO PREVENTIVA E CORRETIVA IN-LOCO, BEM COMO ATUAÇÃO NOS PROCESSOS DE GERENCIAMENTO DE SERVIÇOS, COM BASE EM MELHORES PRÁTICAS DEFINIDAS PELA ITIL – INFORMATION TECHNOLOGY INFRASTRUCTURE LIBRARY®, CUJOS SERVIÇOS SERÃO AVALIADOS ATRAVÉS DE ACORDOS DE NÍVEL DE SERVIÇO, PARA ATENDER AS NECESSIDADES DA SECRETARIA DE CONSERVAÇÃO E SERVIÇOS PUBLICOS DO MUNICÍPIO DE CAMOCIM-CE.",
+    "original_start_date": "2022-06-01",
+    "created_at": "2022-06-01T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - CAMOCIM - SAÚDE (DR).xlsx",
+        "sheet": "CONS E SERV PÚBLICOS- JAN23",
+        "row": 8
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2022-06-01",
+              "end_date": "2022-12-31",
+              "duration": 7,
+              "max_duration": 7,
+              "max_end_date": "2022-12-31",
+              "total_amount": 28252.28,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "Notebook I5 ou AMD Ryzen5 mínimo 6° geração",
+                "description": "Notebook I5 ou AMD Ryzen5 mínimo 6° geração, memória 4GB HD 1TB monitor 14\", Windows 10 ou superior. Aumento da capacidade do processamento (geração do processador), monitor, memória, HD ou tipo de HD, qualidade da Webcam sem ônus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Serviços integrados na locação do equipamento: Instalação/desinstalação de antivírus e softwares do contratante ou de terceiros, instalação e/ou configuração de redes/intranet/internet incluindo cabos (de rede ou fibra ótica) e conectores, impressoras, acessórios, estabilizador, placas, filtros de linha, extensões de energia sem ônus para o contratante.",
+                "quantity": 1,
+                "price": 344.75,
+                "months": 7,
+                "occurrence": 0,
+                "lineage_key": "notebook-i5-ou-amd-ryzen5-minimo-6-geracao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CAMOCIM - SAÚDE (DR).xlsx",
+                  "sheet": "CONS E SERV PÚBLICOS- JAN23",
+                  "row": 14
+                }
+              },
+              {
+                "alias": "Micro Desktop I7 ou AMD Ryzen7 mínimo 3° geração",
+                "description": "Micro Desktop I7 ou AMD Ryzen7 mínimo 3° geração, Memória 8GB HD 1TB monitor 19\", Windows 10 ou superior. Aumento da capacidade do processamento (geração do processador), monitor, memória, HD ou tipo de HD, inclusão de Webcam sem ônus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Serviços integrados na locação do equipamento: Instalação/desinstalação de antivírus e softwares do contratante ou de terceiros, instalação e/ou configuração de redes/intranet/internet incluindo cabos (de rede ou fibra ótica) e conectores, impressoras, acessórios, estabilizador, placas, filtros de linha, extensões de energia sem ônus para o contratante.",
+                "quantity": 1,
+                "price": 387.36,
+                "months": 7,
+                "occurrence": 0,
+                "lineage_key": "micro-desktop-i7-ou-amd-ryzen7-minimo-3-geracao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CAMOCIM - SAÚDE (DR).xlsx",
+                  "sheet": "CONS E SERV PÚBLICOS- JAN23",
+                  "row": 15
+                }
+              },
+              {
+                "alias": "Micro Desktop I5 ou AMD Ryzen5 mínimo 3° geração",
+                "description": "Micro Desktop I5 ou AMD Ryzen5 mínimo 3° geração, memória 4GB HD 500GB monitor 19\", Windows 10 ou superior. Aumento da capacidade do processamento (geração do processador), monitor, memória, HD ou tipo de HD, inclusão Webcam sem ônus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Serviços integrados na locação do equipamento: Instalação/desinstalação de antivírus e softwares do contratante ou de terceiros, instalação e/ou configuração de redes/intranet/internet incluindo cabos (de rede ou fibra ótica) e conectores, impressoras, acessórios, estabilizador, placas, filtros de linha, extensões de energia sem ônus para o contratante.",
+                "quantity": 6,
+                "price": 221.78,
+                "months": 7,
+                "occurrence": 0,
+                "lineage_key": "micro-desktop-i5-ou-amd-ryzen5-minimo-3-geracao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CAMOCIM - SAÚDE (DR).xlsx",
+                  "sheet": "CONS E SERV PÚBLICOS- JAN23",
+                  "row": 16
+                }
+              },
+              {
+                "alias": "Micro Desktop I3 ou AMD Ryzen3 mínimo 2° geração",
+                "description": "Micro Desktop I3 ou AMD Ryzen3 mínimo 2° geração, memória 4GB HD 500GB monitor 15\", Windows 10 ou superior. Aumento da capacidade do processamento (geração do processador), monitor, memória, HD ou tipo de HD, inclusão de Webcam sem ônus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Serviços integrados na locação do equipamento: Instalação/desinstalação de antivírus e softwares do contratante ou de terceiros, instalação e/ou configuração de redes/intranet/internet incluindo cabos (de rede ou fibra ótica) e conectores, impressoras, acessórios, estabilizador, placas, filtros de linha, extensões de energia sem ônus para o contratante.",
+                "quantity": 3,
+                "price": 173.93,
+                "months": 7,
+                "occurrence": 0,
+                "lineage_key": "micro-desktop-i3-ou-amd-ryzen3-minimo-2-geracao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CAMOCIM - SAÚDE (DR).xlsx",
+                  "sheet": "CONS E SERV PÚBLICOS- JAN23",
+                  "row": 17
+                }
+              },
+              {
+                "alias": "Multifuncional laser monocromática A4 mínimo 30ppm 600x600dpi WiFi duplex automático",
+                "description": "Multifuncional laser monocromática A4 mínimo 30ppm 600x600dpi WiFi duplex automático - Franquia de impressão ou cópia de 7000 páginas mês. Serviços integrados na locação do equipamento: Instalação, desinstalação, transformador de energia quando necessário, cabeamento de rede, configuração (em máquinas do contratado, de terceiros ou de propriedade da contratante), recarga de toner - fusores - tinta - cabeças de impressão - pulseiras - Ribbon - etiquetas adesivas - reveladores - master e demais insumos exceto papel sem ônus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Aumento da velocidade de impressão, tipo de conexão e qualidade sem ônus para o contratante.",
+                "quantity": 3,
+                "price": 286.34,
+                "months": 7,
+                "occurrence": 0,
+                "lineage_key": "multifuncional-laser-monocromatica-a4-minimo-30ppm-600x600dpi-wifi-duplex-automatico#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CAMOCIM - SAÚDE (DR).xlsx",
+                  "sheet": "CONS E SERV PÚBLICOS- JAN23",
+                  "row": 18
+                }
+              },
+              {
+                "alias": "Multifuncional jato de tinta A4 com Bulk Ink resolução mínima 4800x1200dpi WiFi",
+                "description": "Multifuncional jato de tinta A4 com Bulk Ink resolução mínima 4800x1200dpi WiFi - Franquia de duas recargas de tinta mês. Serviços integrados na locação do equipamento: Instalação, desinstalação, transformador de energia quando necessário, cabeamento de rede, configuração (em máquinas do contratado, de terceiros ou de propriedade da contratante), recarga de toner - fusores - tinta - cabeças de impressão - pulseiras - Ribbon - etiquetas adesivas - reveladores - master e demais insumos exceto papel sem ônus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Aumento da velocidade de impressão, tipo de conexão e qualidade sem ônus para o contratante.",
+                "quantity": 4,
+                "price": 148.11,
+                "months": 7,
+                "occurrence": 0,
+                "lineage_key": "multifuncional-jato-de-tinta-a4-com-bulk-ink-resolucao-minima-4800x1200dpi-wifi#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CAMOCIM - SAÚDE (DR).xlsx",
+                  "sheet": "CONS E SERV PÚBLICOS- JAN23",
+                  "row": 19
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

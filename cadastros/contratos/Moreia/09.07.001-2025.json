@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|09.07.001/2025|SECRETARIA DE EDUCAÇÃO",
+    "source_contract_id": null,
+    "number": "09.07.001/2025",
+    "name": "SECRETARIA DE EDUCAÇÃO",
+    "customer_alias": "PREFEITURA MUNICIPAL DE TAUÁ",
+    "recipient_aliases": [
+      "SECRETARIA DE EDUCAÇÃO"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "Contratação de serviço de locação de equipamentos de informática, com suporte e assistência técnica, fornecimento de insumos e consumíveis necessários a não interrupção dos serviços (exceto papel), para atender as necessidades da Secretaria da Educação do município de Tauá-CE.",
+    "original_start_date": "2025-07-10",
+    "created_at": "2025-07-10T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - EDUCAÇÃO (AD CATUNDA).xlsx",
+        "sheet": "EDUC (AD CATUNDA)- SET25",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2025-07-10",
+              "end_date": "2026-07-09",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2026-07-09",
+              "total_amount": 108859.92,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "LOCAÇÃO DE 30 (TRINTA) IMPRESSORAS MULTIFUNCIONAIS LASER MONOCROMÁTICA",
+                "description": "LOCAÇÃO DE 30 (TRINTA) IMPRESSORAS MULTIFUNCIONAIS LASER MONOCROMÁTICA - Especificação Mínima: Tamanho máximo do papel: ofício (21.6 x 35,6 cm), velocidade de impressão 30ppm. Resolução: 1.200 x 1.200dpi. Capacidade de impressão duplex: automático, bandeja de entrada de papel 250 folhas, bandeja de saída de papel: 100 folhas. Alimentador automático de documentos (ardf): 50 folhas. Interface padrão USB 2.0 e ethernet fax: 20 números de discagem com um toque, 200 discagens rápidas, internet, fax sem papel. Resolução de cópia 600 x 600dpi. Redução/ampliação das cópias: 50%/400%. Resolução do scanner: 1200 x 1200dpi. Compatibilidade: Windows®, Windows/Mac. Estimativa de páginas impressas por mês por impressora: de 01 (um) a 5.000 (cinco mil), com fornecimento de insumos e consumíveis necessário a não interrupção dos serviços (exceto papel)",
+                "quantity": 30,
+                "price": 169.9,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-30-trinta-impressoras-multifuncionais-laser-monocromatica#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - EDUCAÇÃO (AD CATUNDA).xlsx",
+                  "sheet": "EDUC (AD CATUNDA)- SET25",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE 20 (VINTE) IMPRESSORAS MULTIFUNCIONAIS JATO DE TINTA- Especificação Mínima",
+                "description": "LOCAÇÃO DE 20 (VINTE) IMPRESSORAS MULTIFUNCIONAIS JATO DE TINTA- Especificação Mínima - Multifuncional jato de tinta colorida com sistema de alimentação continua de tinta através de bulk ink, velocidade de impressão 10ppm em colorido e 15ppm em preto. Aumento da capacidade de impressão ou qualidade sem ônus para o contratante. Transformador de tensão quando necessário – Todos os serviços de fornecimento de cabos de rede - configuração de rede - extensões de energia (exceto aterramento) e filtros de linha deverão ser fornecidos pela contratada. A contratada deverá oferecer seguro contra incêndio e inundação oriundas ou não de goteiras e vazamentos. Franquia: Uma recarga/mês.",
+                "quantity": 20,
+                "price": 90.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-20-vinte-impressoras-multifuncionais-jato-de-tinta-especificacao-minima#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - EDUCAÇÃO (AD CATUNDA).xlsx",
+                  "sheet": "EDUC (AD CATUNDA)- SET25",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE 20 (VINTE) NO BREAK 1200 VA. Atenção",
+                "description": "LOCAÇÃO DE 20 (VINTE) NO BREAK 1200 VA. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas, 7 (sete) dias por semana 24 (vinte e quatro) horas por dia. O CONTRATANTE definirá o tipo de entrada e saída de acordo com sua necessidade. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Instalação, desinstalação, filtro de linha quando necessário, configuração (em máquinas do contratado, de terceiros ou de propriedade da contratante) sem ônus para o contratante.",
+                "quantity": 20,
+                "price": 59.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-20-vinte-no-break-1200-va-atencao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - EDUCAÇÃO (AD CATUNDA).xlsx",
+                  "sheet": "EDUC (AD CATUNDA)- SET25",
+                  "row": 14
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE 1 (UM) SCANNER DE MESA A4 MÍNIMO 40PPM DUPLEX. Instalação, desinstalação, fornecimento de estabilizador de energia quando necessário, cabeamento de rede, configuração (em máquinas do contratado, de terceiros ou de propriedade da contratante) e ",
+                "description": "LOCAÇÃO DE 1 (UM) SCANNER DE MESA A4 MÍNIMO 40PPM DUPLEX. Instalação, desinstalação, fornecimento de estabilizador de energia quando necessário, cabeamento de rede, configuração (em máquinas do contratado, de terceiros ou de propriedade da contratante) e aumento da capacidade de digitalização sem ônus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas.",
+                "quantity": 1,
+                "price": 100.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-1-um-scanner-de-mesa-a4-minimo-40ppm-duplex-instalacao-desinstalacao-fornecimento-de-estabilizador-de-energia-quando-necessario-cabeamento-de-rede-configuracao-em-maquinas-do-contratado-de-terceiros-ou-de-propriedade-da-contratante-e#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - EDUCAÇÃO (AD CATUNDA).xlsx",
+                  "sheet": "EDUC (AD CATUNDA)- SET25",
+                  "row": 15
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE 01 (UM) DUPLICADOR MONOCROMÁTICO DIGITAL MÍNIMO 90PPM RESOLUÇÃO 300X300DPI- Franquia de impressão de 300.000 páginas mês. Instalação, desinstalação, transformador de energia quando necessário, cabeamento de rede, configuração (em máquinas do co",
+                "description": "LOCAÇÃO DE 01 (UM) DUPLICADOR MONOCROMÁTICO DIGITAL MÍNIMO 90PPM RESOLUÇÃO 300X300DPI- Franquia de impressão de 300.000 páginas mês. Instalação, desinstalação, transformador de energia quando necessário, cabeamento de rede, configuração (em máquinas do contratado, de terceiros ou de propriedade da contratante), recarga de toner - fusores - tinta - cabeças de impressão - pulseiras - Ribbon - etiquetas adesivas - reveladores - master e demais insumos exceto papel sem ônus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Aumento da velocidade de impressão, tipo de conexão e qualidade sem ônus para o contratante.",
+                "quantity": 1,
+                "price": 894.66,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-01-um-duplicador-monocromatico-digital-minimo-90ppm-resolucao-300x300dpi-franquia-de-impressao-de-300-000-paginas-mes-instalacao-desinstalacao-transformador-de-energia-quando-necessario-cabeamento-de-rede-configuracao-em-maquinas-do-co#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - EDUCAÇÃO (AD CATUNDA).xlsx",
+                  "sheet": "EDUC (AD CATUNDA)- SET25",
+                  "row": 16
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

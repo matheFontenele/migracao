@@ -103,7 +103,7 @@ class MontarBatchesTests(unittest.TestCase):
             _item(item_manutencao_id=1, manutencao_id=1),
             _item(item_manutencao_id=2, manutencao_id=2),
         ]
-        batch, itens_batch, _, sem_equip, sem_manut = self._montar(
+        batch, itens_batch, _, _, _, sem_equip, sem_manut = self._montar(
             capas, itens, {100}
         )
         self.assertEqual(sem_equip, 0)
@@ -115,7 +115,7 @@ class MontarBatchesTests(unittest.TestCase):
 
     def test_equipamento_por_id_mesmo_com_tombo_ambiguo(self):
         capas = [_capa(equipamento_id=555, tombo="999")]
-        batch, _, _, sem_equip, _ = self._montar(
+        batch, _, _, _, _, sem_equip, _ = self._montar(
             capas, [], {555}, equip_por_numero={"999": 777}
         )
         self.assertEqual(sem_equip, 0)
@@ -123,7 +123,7 @@ class MontarBatchesTests(unittest.TestCase):
 
     def test_fallback_por_tombo_quando_id_nao_existe(self):
         capas = [_capa(equipamento_id=555, tombo="999")]
-        batch, _, _, sem_equip, _ = self._montar(
+        batch, _, _, _, _, sem_equip, _ = self._montar(
             capas, [], {777}, equip_por_numero={"999": 777}
         )
         self.assertEqual(sem_equip, 0)
@@ -132,7 +132,7 @@ class MontarBatchesTests(unittest.TestCase):
     def test_manutencao_e_item_sem_equipamento_sao_pulados(self):
         capas = [_capa(equipamento_id=555, tombo="999")]
         itens = [_item(manutencao_id=1)]
-        batch, itens_batch, _, sem_equip, sem_manut = self._montar(
+        batch, itens_batch, _, _, _, sem_equip, sem_manut = self._montar(
             capas, itens, set()
         )
         self.assertEqual(batch, [])
@@ -146,7 +146,7 @@ class MontarBatchesTests(unittest.TestCase):
             _capa(manutencao_id=2, equipamento_id=101, situacao_equipamento=1),
             _capa(manutencao_id=3, equipamento_id=102, situacao_equipamento=7),
         ]
-        _, _, equipamentos, _, _ = self._montar(capas, [], {100, 101, 102})
+        _, _, _, _, equipamentos, _, _ = self._montar(capas, [], {100, 101, 102})
         self.assertEqual(equipamentos, {100})
 
     def test_tecnico_do_item_tem_precedencia(self):
@@ -156,7 +156,7 @@ class MontarBatchesTests(unittest.TestCase):
             _item(item_manutencao_id=2, usuario=999),  # inválido -> capa
             _item(item_manutencao_id=3, usuario=None),  # vazio -> capa
         ]
-        _, itens_batch, _, _, _ = self._montar(capas, itens, {100})
+        _, itens_batch, _, _, _, _, _ = self._montar(capas, itens, {100})
         self.assertEqual([i["technician_id"] for i in itens_batch], [3, 2, 2])
 
     def test_capa_fechada_sempre_concluida(self):
@@ -165,7 +165,7 @@ class MontarBatchesTests(unittest.TestCase):
             _item(item_manutencao_id=1, manutencao_id=1, technician_status=4),
             _item(item_manutencao_id=2, manutencao_id=1, technician_status=2),
         ]
-        _, itens_batch, _, _, _ = self._montar(capas, itens, {100})
+        _, itens_batch, _, _, _, _, _ = self._montar(capas, itens, {100})
         self.assertEqual([i["maintenance_status_id"] for i in itens_batch], [2, 2])
 
     def test_capa_aberta_mantem_regra_por_situacao(self):
@@ -174,7 +174,7 @@ class MontarBatchesTests(unittest.TestCase):
             _item(item_manutencao_id=1, manutencao_id=1, technician_status=2),
             _item(item_manutencao_id=2, manutencao_id=1, technician_status=4),
         ]
-        _, itens_batch, _, _, _ = self._montar(capas, itens, {100})
+        _, itens_batch, _, _, _, _, _ = self._montar(capas, itens, {100})
         self.assertEqual([i["maintenance_status_id"] for i in itens_batch], [2, 1])
 
     def test_servico_desconhecido_cai_em_manutencao(self):
@@ -184,14 +184,14 @@ class MontarBatchesTests(unittest.TestCase):
             _item(item_manutencao_id=2, maintenance_types=999),
             _item(item_manutencao_id=3, maintenance_types=18),
         ]
-        _, itens_batch, _, _, _ = self._montar(capas, itens, {100})
+        _, itens_batch, _, _, _, _, _ = self._montar(capas, itens, {100})
         self.assertEqual(
             [i["maintenance_type_id"] for i in itens_batch], [5, 5, 3]
         )
 
     def test_data_da_manutencao_e_date(self):
         capas = [_capa(data_de_entrada=pd.Timestamp("2024-12-31 23:59:59"))]
-        batch, _, _, _, _ = self._montar(capas, [], {100})
+        batch, _, _, _, _, _, _ = self._montar(capas, [], {100})
         self.assertEqual(str(batch[0]["maintenance_date"]), "2024-12-31")
 
     def test_item_sem_observacao_herda_motivo_da_capa(self):
@@ -200,7 +200,7 @@ class MontarBatchesTests(unittest.TestCase):
             _item(item_manutencao_id=1, descricao_item_manutencao=None),
             _item(item_manutencao_id=2, descricao_item_manutencao="Troca de SSD"),
         ]
-        _, itens_batch, _, _, _ = self._montar(capas, itens, {100})
+        _, itens_batch, _, _, _, _, _ = self._montar(capas, itens, {100})
         self.assertEqual(itens_batch[0]["details"], "Placa queimada")
         self.assertEqual(itens_batch[1]["details"], "Troca de SSD")
 

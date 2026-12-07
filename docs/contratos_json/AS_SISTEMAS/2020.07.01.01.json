@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "63320667000191",
+    "alias": "AS_SISTEMAS"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "AS_SISTEMAS|2020.07.01.01|P.M. ARACOIABA – SEC. DE EDUCAÇÃO",
+    "source_contract_id": null,
+    "number": "2020.07.01.01",
+    "name": "P.M. ARACOIABA – SEC. DE EDUCAÇÃO",
+    "customer_alias": "P.M. ARACOIABA – SEC. DE EDUCAÇÃO",
+    "recipient_aliases": [
+      "P.M. ARACOIABA – SEC. DE EDUCAÇÃO"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "CONTRATAÇÃO PARA PRESTAÇÃO DE SERVIÇO DE LOCAÇÃO DE EQUIPAMENTOS DE INFORMÁTICA, INCLUINDO INSTALAÇÃO, SUPORTE TÉCNICO E MANUTENSÃO PREVENTIVA E CORRETIVA ON SITE, TROCA DE PEÇAS E COMPONENTES NECESSÁRIOS A MANUTENSÃO, BEM COM O FORNECIMENTO DE INSUMOS NECESSÁRIOS A NÃO INTERRUPÇÃO DOS SERVIÇOS (EXCETO PAPEL E GRAMPO), VISANDO ATENDER DE FORMA SATISFATÓRIA A DEMANDA NECESSÁRIA DAS DIVERSAS SECRETARIAS DO MUNICÍPIO DE ARACOIABA/CE.",
+    "original_start_date": "2020-07-01",
+    "created_at": "2020-07-01T00:00:00",
+    "source": [
+      {
+        "file": "AS/PLANILHA PM ARACOIABA - ((AS).xlsx",
+        "sheet": "EDUCAÇÃO - DR 19-07-23",
+        "row": 3
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2020-07-01",
+              "end_date": "2020-12-31",
+              "duration": 6,
+              "max_duration": 6,
+              "max_end_date": "2020-12-31",
+              "total_amount": 31997.64,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "MICROCOMPUTADOR",
+                "description": "MICROCOMPUTADOR – Especificação Mínima: Processador com tecnologia Core I5, com frequência de operação 32hz, cache I36mb, gabinete tipo torre com fonte 400w, placa mãe on-board com som/vídeo/rede, memória ram 4gb ddr3 13333mhz, hd 500gb, monitor 18.5 LCD/LED, teclado USB, mouse USB, sistema operacional Windows 10 em portugês,(fornecimento de estabilizador de tensão 300va) Inclui manutensão on-site e reposição de peças, com substituição imediata do equipamento em caso de defeito sem ônus adicional para a contratante. Todos os casos devem ter atualização de hardware (aumento de capacidade da velocidade de processamento, armazenamento, memória e tamanho do monitor e vídeo) para atender as necessidades dos software da contratante sem ônus adicional.",
+                "quantity": 29,
+                "price": 141.86,
+                "months": 6,
+                "occurrence": 0,
+                "lineage_key": "microcomputador#0",
+                "source": {
+                  "file": "AS/PLANILHA PM ARACOIABA - ((AS).xlsx",
+                  "sheet": "EDUCAÇÃO - DR 19-07-23",
+                  "row": 8
+                }
+              },
+              {
+                "alias": "NOTEBOOK",
+                "description": "NOTEBOOK: Especificação mínima: Processador com tecnologia Core I5, freqência 3.2ghz , memória cache L3 3mb, memória Ram 4gb ddr3 133mgz HD 500gb, tela LCD 14 LED, leitor de cartões drive DVD, pl de rede 10/100/1 OOOmbps, conectividade rede sem fio IEEE 802.11 b/g/ntm, teclado portugês ABNT, mouse touch pad, bateria Li-ion 3 células, 2.200mah integrada. Inclui manutensão on-site e reposição de peças com substituição imediata do equipamento em caso de defeito sem ônus adicional para a contratante Todos os equipamentos devem ter atualização de hadware (aumento de capacidade da velocidade de processamento, armazenamento e memória) para atender as necessidades dos softwares da contratante sem ônus adicional.",
+                "quantity": 1,
+                "price": 190.0,
+                "months": 6,
+                "occurrence": 0,
+                "lineage_key": "notebook#0",
+                "source": {
+                  "file": "AS/PLANILHA PM ARACOIABA - ((AS).xlsx",
+                  "sheet": "EDUCAÇÃO - DR 19-07-23",
+                  "row": 9
+                }
+              },
+              {
+                "alias": "DUPLICADOR",
+                "description": "DUPLICADOR: Especificação mínima: Velocidade impressão ajustável (60 e 90 ppm) capacidade para alimentação e saída de papéis: 500folhas (80m2) formatos de originais: 275x395 mm, gramatura de papéis 35 a 128gm2, resolução de imagem: 300x300 dpi, impressão em cores: através da substituição pelo cilindro de cor. Franquia mensal: 30.000 impressões por equipamento. Inclui manutensão on-site e reposição de peças, com substituição imediata do equipamento em caso de defeito sem ônus adicional para a contratante, todos os equipamentos devem ter atualização de hardware ( aumento de capacidade de impressão) para atender as necesssidades da contratante sem ônus adicional.",
+                "quantity": 1,
+                "price": 1029.0,
+                "months": 6,
+                "occurrence": 0,
+                "lineage_key": "duplicador#0",
+                "source": {
+                  "file": "AS/PLANILHA PM ARACOIABA - ((AS).xlsx",
+                  "sheet": "EDUCAÇÃO - DR 19-07-23",
+                  "row": 10
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

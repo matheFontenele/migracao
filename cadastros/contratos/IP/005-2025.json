@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "31810764000176",
+    "alias": "IP"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "IP|005-2025|MUNICÍPIO DE GRANJA - CÂMARA MUNICIPAL",
+    "source_contract_id": null,
+    "number": "005-2025",
+    "name": "MUNICÍPIO DE GRANJA - CÂMARA MUNICIPAL",
+    "customer_alias": "PREFEITURA MUNICIPAL DE GRANJA",
+    "recipient_aliases": [
+      "MUNICÍPIO DE GRANJA - CÂMARA MUNICIPAL"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "SERVIÇO DE LOCAÇÃO DE EQUIPAMENTOS DE INFORMÁTICA, COM SUPORTE, ASSISTÊNCIA TÉCNICA E MANUTENÇÃO PREVENTIVA E CORRETIVA, VISANDO ATENDER SATISFATORIAMENTE A DEMANDA DA MUNICÍPIO DE GRANJA - CÂMARA MUNICIPAL, NA QUANTIDADE E ESPECIFICAÇÕES DESCRITAS ABAIXO, EM BOAS CONDIÇÕES DE USO E CONSERVAÇÃO.",
+    "original_start_date": "2025-05-07",
+    "created_at": "2025-05-07T00:00:00",
+    "source": [
+      {
+        "file": "IP/PLANILHA - GRANJA (IP) CÂMARA .xlsx",
+        "sheet": " MAI25",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2025-05-07",
+              "end_date": "2025-11-07",
+              "duration": 6,
+              "max_duration": 6,
+              "max_end_date": "2025-11-07",
+              "total_amount": 6720.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "IMPRESSORA MULTIFUNCIONAL LASER MONOCROMATICA",
+                "description": "IMPRESSORA MULTIFUNCIONAL LASER MONOCROMATICA",
+                "quantity": 2,
+                "price": 280.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-multifuncional-laser-monocromatica#0",
+                "source": {
+                  "file": "IP/PLANILHA - GRANJA (IP) CÂMARA .xlsx",
+                  "sheet": " MAI25",
+                  "row": 11
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

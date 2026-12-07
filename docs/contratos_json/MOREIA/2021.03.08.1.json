@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2021.03.08.1|FINANÇAS E PLANEJAMENTO",
+    "source_contract_id": null,
+    "number": "2021.03.08.1",
+    "name": "FINANÇAS E PLANEJAMENTO",
+    "customer_alias": "PREFEITURA MUNICIPAL DO CRATO",
+    "recipient_aliases": [
+      "FINANÇAS E PLANEJAMENTO"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "LOCAÇÃO DE EQUIPAMENTOS DE INFORMÁTICA",
+    "original_start_date": "2021-03-08",
+    "created_at": "2021-03-08T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+        "sheet": "2021.06.01.1 FINAN E PLAN",
+        "row": 6
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2021-03-08",
+              "end_date": "2022-03-08",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2022-03-08",
+              "total_amount": 544672.56,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "MICROCOMPUTADOR All IN ONE COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS • COMPUTADOR ALL IN ONE; PROCESSADOR INTEL CORE I3-8145U;RAM 4GB;HD 1TB;PLACA DE REDE WIRELESS 10/100/1000 MBPS;MOUSE ÓPTICO SEM FIO;TECLADO SEM FIO; •MONITOR MINIMO 21\";WINDOWS 10 PRÓ 64 ",
+                "description": "MICROCOMPUTADOR All IN ONE COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS • COMPUTADOR ALL IN ONE; PROCESSADOR INTEL CORE I3-8145U;RAM 4GB;HD 1TB;PLACA DE REDE WIRELESS 10/100/1000 MBPS;MOUSE ÓPTICO SEM FIO;TECLADO SEM FIO; •MONITOR MINIMO 21\";WINDOWS 10 PRÓ 64 BIT – EM PORTUGUÊS (BRASIL) DEVIDAMENTE LICENCIADO EM CARÁTER PERPÉTUO COM TODOS OS RECURSOS, PARA GARANTIR ATUALIZAÇÕES DE SEGURANÇA GRATUITAS DURANTE TODO O PRAZO DE GARANTIA ESTABELECIDOS PELO FORNECEDOR DO EQUIPAMENTO;MICROSOFT® OFFICE PROFESSIONAL 2019, LICENCIADO EM CARÁTER PERPÉTUO. AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES SEM ONUS PARA CONTRATANTE). MARCA/MODELO: RICOH MP 3554",
+                "quantity": 14,
+                "price": 266.3,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-all-in-one-com-as-seguintes-especificacoes-minimas-computador-all-in-one-processador-intel-core-i3-8145u-ram-4gb-hd-1tb-placa-de-rede-wireless-10-100-1000-mbps-mouse-optico-sem-fio-teclado-sem-fio-monitor-minimo-21-windows-10-pro-64#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 10
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR All IN ONE COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: •COMPUTADOR ALL IN ONE;PROCESSADOR INTEL CORE I3-8145U;RAM 4GB;HD 1TB;PLACA DE REDE WIRELESS 10/100/1000 MBPS;MOUSE ÓPTICO SEM FIO;TECLADO SEM FIO; • MONITOR MINIMO 21\";WINDOWS 10 PRÓ 64 ",
+                "description": "MICROCOMPUTADOR All IN ONE COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: •COMPUTADOR ALL IN ONE;PROCESSADOR INTEL CORE I3-8145U;RAM 4GB;HD 1TB;PLACA DE REDE WIRELESS 10/100/1000 MBPS;MOUSE ÓPTICO SEM FIO;TECLADO SEM FIO; • MONITOR MINIMO 21\";WINDOWS 10 PRÓ 64 BIT – EM PORTUGUÊS (BRASIL) DEVIDAMENTE LICENCIADO EM CARÁTER PERPÉTUO COM TODOS OS RECURSOS, PARA GARANTIR ATUALIZAÇÕES DE SEGURANÇA GRATUITAS DURANTE TODO O PRAZO DE GARANTIA ESTABELECIDOS PELO FORNECEDOR DO EQUIPAMENTO; (AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES SEM ONUS PARA CONTRATANTE). MARCA/MODELO: RICOH MP C2004",
+                "quantity": 65,
+                "price": 203.94,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-all-in-one-com-as-seguintes-especificacoes-minimas-computador-all-in-one-processador-intel-core-i3-8145u-ram-4gb-hd-1tb-placa-de-rede-wireless-10-100-1000-mbps-mouse-optico-sem-fio-teclado-sem-fio-monitor-minimo-21-windows-10-pro-64#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 11
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR ESTAÇÃO",
+                "description": "MICROCOMPUTADOR ESTAÇÃO, COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: COMPUTADOR COM PROCESSADOR MINIMO INTEL CORE I5 ou AMD FX MINIMO 3.20GHZ; MEMÓRIA 4GB; HD 500GB; LEITOR DE CARTÃO DE MEMÓRIA; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUÊS; MONITOR MINIMO 18,5”; TECLADO PORTUGUÊS-BRASIL, MOUSE ÓPTICO; REGULADOR DE TENSÃO 1.000W BIVOLT;COR DO GABINETE, MONITOR, MOUSE E TECLADO: PRETO. MICROSOFT® OFFICE HOME & BUSINESS 2019; AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA CONTRATANTE).",
+                "quantity": 5,
+                "price": 150.48,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-estacao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR ESTAÇÃO",
+                "description": "MICROCOMPUTADOR ESTAÇÃO, COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: COMPUTADOR COM PROCESSADOR MINIMO INTEL CORE I5 ou AMD FX MINIMO 3.20GHZ; MEMÓRIA 4GB; HD 500GB; LEITOR DE CARTÃO DE MEMÓRIA; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUÊS; MONITOR MINIMO 18,5”; TECLADO PORTUGUÊS-BRASIL, MOUSE ÓPTICO; REGULADOR DE TENSÃO 1.000W BIVOLT;COR DO GABINETE, MONITOR, MOUSE E TECLADO: PRETO;(AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA CONTRATANTE).",
+                "quantity": 20,
+                "price": 150.48,
+                "months": 12,
+                "occurrence": 1,
+                "lineage_key": "microcomputador-estacao#1",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "NOTEBOOK CORE™ I7 COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS",
+                "description": "NOTEBOOK CORE™ I7 COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: NOTEBOOK COM PROCESSADOR INTEL CORE I7 ou AMD FX MINIMO 3.40GHZ; MEMÓRIA 8GB; HD 1TB; LEITOR DE CARTÃO DE MEMÓRIA; CONEXÃO HDMI;PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUÊS; TELA MINIMO 14,6” WIDESCREEN, TECLADO PORTUGUÊS-BRASIL E TOUCHPAD INTEGRADOS, BATERIA RECARREGÁVEL, FONTE BIVOLT. MICROSOFT® OFFICE HOME & BUSINESS 2019 ; (AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA CONTRATANTE).",
+                "quantity": 2,
+                "price": 310.86,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notebook-coretm-i7-com-as-seguintes-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 14
+                }
+              },
+              {
+                "alias": "NOTEBOOK CORE™ I7 COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS • NOTEBOOK COM PROCESSADOR INTEL CORE I7 ou AMD FX MINIMO 3.40GHZ; MEMÓRIA 8GB; HD 1TB; LEITOR DE CARTÃO DE MEMÓRIA; CONEXÃO HDMI; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WI",
+                "description": "NOTEBOOK CORE™ I7 COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS • NOTEBOOK COM PROCESSADOR INTEL CORE I7 ou AMD FX MINIMO 3.40GHZ; MEMÓRIA 8GB; HD 1TB; LEITOR DE CARTÃO DE MEMÓRIA; CONEXÃO HDMI; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N;SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUÊS;TELA MINIMO 14,6” WIDESCREEN, TECLADO PORTUGUÊS-BRASIL E TOUCHPAD INTEGRADOS, BATERIA RECARREGÁVEL, FONTE BIVOLT;(AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA CONTRATANTE).",
+                "quantity": 8,
+                "price": 310.86,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notebook-coretm-i7-com-as-seguintes-especificacoes-minimas-notebook-com-processador-intel-core-i7-ou-amd-fx-minimo-3-40ghz-memoria-8gb-hd-1tb-leitor-de-cartao-de-memoria-conexao-hdmi-placa-de-video-integrada-placa-de-som-integrada-placa-de-rede-wi#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 15
+                }
+              },
+              {
+                "alias": "NOTEBOOK CORE™ I5 COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS",
+                "description": "NOTEBOOK CORE™ I5 COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: NOTEBOOK COM PROCESSADOR INTEL CORE I5 ou AMD FX MINIMO 3.20GHZ; MEMÓRIA 4GB; HD 1TB; LEITOR DE CARTÃO DE MEMÓRIA;CONEXÃO HDMI PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N;SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUÊS; TELA MINIMO 14” WIDESCREEN; TECLADO PORTUGUÊS-BRASIL E TOUCHPAD INTEGRADOS; BATERIA RECARREGÁVEL; FONTE BIVOLT. MICROSOFT® OFFICE PROFESSIONAL 2019, •(AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES SEM ONUS PARA CONTRATANTE).",
+                "quantity": 1,
+                "price": 257.4,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notebook-coretm-i5-com-as-seguintes-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 16
+                }
+              },
+              {
+                "alias": "NOTEBOOK CORE™ I5 COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS",
+                "description": "NOTEBOOK CORE™ I5 COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: • NOTEBOOK COM PROCESSADOR INTEL CORE I5 ou AMD FX MINIMO 3.20GHZ; MEMÓRIA 4GB; HD 1TB; LEITOR DE CARTÃO DE MEMÓRIA;CONEXÃO HDMI, PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N;SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUÊS; TELA MINIMO 14” WIDESCREEN; TECLADO PORTUGUÊS-BRASIL E TOUCHPAD INTEGRADOS; BATERIA RECARREGÁVEL; FONTE BIVOLT. AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES SEM ONUS PARA CONTRATANTE).",
+                "quantity": 5,
+                "price": 239.58,
+                "months": 12,
+                "occurrence": 1,
+                "lineage_key": "notebook-coretm-i5-com-as-seguintes-especificacoes-minimas#1",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 17
+                }
+              },
+              {
+                "alias": "SWITCHES COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS",
+                "description": "SWITCHES COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: •SWITCH GERENCIAVEL DE 48 PORTAS FAST ETHERNET E 2 PORTAS MINIGBIC. (ATENÇÃO: O CONTRATADO DEVERA ADEQUAR E CAPACIDADE PARA A NECESSIDADE DO CONTRATANTE SEM ÔNUS PARA O CONTRATANTE).",
+                "quantity": 30,
+                "price": 253.44,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "switches-com-as-seguintes-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 18
+                }
+              },
+              {
+                "alias": "DRIVE EXTERNO PARA BACKUP COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS",
+                "description": "DRIVE EXTERNO PARA BACKUP COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: •DRIVE EXTERNO PARA BACKUP CONEXAO SAS MINIMO 6GB E CAPACIDADE 12TB; (AUMENTO DE CAPACIDADE DO ARMAZENAMENTO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES SEM ONUS PARA CONTRATANTE).",
+                "quantity": 1,
+                "price": 70.29,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "drive-externo-para-backup-com-as-seguintes-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 19
+                }
+              },
+              {
+                "alias": "MONITOR COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: • MONITOR LCD COM RETROILUMINAÇÃO LED",
+                "description": "MONITOR COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: • MONITOR LCD COM RETROILUMINAÇÃO LED - 24\"; TIPO DE PAINEL: IPS;RESOLUÇÃO NATIVA: 1920 x 1200 a 60 Hz; AJUSTES DA POSIÇÃO DO VISOR: ALTURA, PIVÔ (ROTAÇÃO), PLATAFORMA GIRATÓRIA, INCLINAÇÃO; RESOLUÇÃO NATIVA: FULL HD (1080P) 1920 x 1080 A 60 HZ; PADRÃO PLUG AND PLAY; • TAMANHO MÍNIMO VISUALIZÁVEL DE 21.5\" BASE DO MONITOR COM REGULAGEM DE INCLINAÇÃO; ROTAÇÃO EM PIVOT: 90C.",
+                "quantity": 3,
+                "price": 79.2,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "monitor-com-as-seguintes-especificacoes-minimas-monitor-lcd-com-retroiluminacao-led#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 20
+                }
+              },
+              {
+                "alias": "NOBREAK DE 1.2 KVA COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS",
+                "description": "NOBREAK DE 1.2 KVA COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: • NO-BREAK 1.200VA, ENTRADA BI-VOLT E SAÍDA 115V; AUTONOMIA MÍNIMA (COMPUTADOR) 55 (CINQÜENTA E CINCO) MINUTOS;MÍNIMO 8 TOMADAS NBR 14136 COM PROTEÇÃO DE SOBRECARGA.",
+                "quantity": 8,
+                "price": 79.2,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "nobreak-de-1-2-kva-com-as-seguintes-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 21
+                }
+              },
+              {
+                "alias": "COMPUTADOR ALL IN ONE CORE I7 COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: • COMPUTADOR ALL IN ONE CORE I7;PROCESSADOR INTEL CORE I7 OU AMD RADEON; RAM 8GB; HD 1TB; PLACA DE REDE WIRELESS; MONITOR MINIMO 21\"; MOUSE ÓPTICO SEM FIO; TECLADO SEM FIO;WINDOWS 10 P",
+                "description": "COMPUTADOR ALL IN ONE CORE I7 COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: • COMPUTADOR ALL IN ONE CORE I7;PROCESSADOR INTEL CORE I7 OU AMD RADEON; RAM 8GB; HD 1TB; PLACA DE REDE WIRELESS; MONITOR MINIMO 21\"; MOUSE ÓPTICO SEM FIO; TECLADO SEM FIO;WINDOWS 10 PRÓ 64 BIT – EM PORTUGUÊS (BRASIL) DEVIDAMENTE LICENCIADO OU OUTRO SISTEMA OPERACIONAL SOLICITADO PELO CONTRATANTE; ICROSOFT® OFFICE PROFESSIONAL 2019, LICENCIADO EM CARÁTER PERPÉTUO; (AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES SEM ONUS PARA CONTRATANTE).",
+                "quantity": 1,
+                "price": 310.86,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "computador-all-in-one-core-i7-com-as-seguintes-especificacoes-minimas-computador-all-in-one-core-i7-processador-intel-core-i7-ou-amd-radeon-ram-8gb-hd-1tb-placa-de-rede-wireless-monitor-minimo-21-mouse-optico-sem-fio-teclado-sem-fio-windows-10-p#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 22
+                }
+              },
+              {
+                "alias": "IMPRESSORA MULTIFUNCIONAL COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS",
+                "description": "IMPRESSORA MULTIFUNCIONAL COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: MULTIFUNCIONAL LASER MONOCROMÁTICA ESPECIFICAÇÕES: TAMANHO MÁXIMO DO PAPEL: OFÍCIO (21.6 X 35,6 CM); VELOCIDADE DE IMPRESSÃO MÍNIMO 30PPM (PÁGINA POR MINUTO);RESOLUÇÃO: MÍNIMO 1 200 X 1.200 DPI DE RESOLUÇÃO;CAPACIDADE DE IMPRESSÃO DUPLEX: AUTOMÁTICO;BANDEJA DE ENTRADA DE PAPEL 250 FOLHAS; BANDEJA DE SAÍDA DE PAPEL MÍNIMO: 50 FOLHAS; ALIMENTADOR AUTOMÁTICO DE DOCUMENTOS (ARDF): MÍNIMO 50 FOLHAS; INTERFACE PADRÃO USB 2.0;RESOLUÇÃO DE CÓPIA MÍNIMO ATÉ 600 X 600 DPI DE RESOLUÇÃO DO SCANNER MÍNIMO: ATÉ 600 X 600 DPI;COMPATIBILIDADE WINDOWS; COM O FORNECIMENTO DE INSUMOS E CONSUMÍVEIS EXCETO PAPEL. ESTIMATIVA DE PAGINAS IMPRESSAS POR MÊS POR IMPRESSORA: DE 01 (UM) A 6.000 (SEIS MIL); (ATUALIZACAO DO AUMENTO DA CAPACIDADE DE IMPRESSAO OU QUALIDADE DE IMPRESSAO SEM ONUS PARA O CONTRATANTE).",
+                "quantity": 40,
+                "price": 230.67,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-multifuncional-com-as-seguintes-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 23
+                }
+              },
+              {
+                "alias": "MULTIFUNCIONAL JATO DE TINTA COLORIDA ESPECIFICAÇÃO",
+                "description": "MULTIFUNCIONAL JATO DE TINTA COLORIDA ESPECIFICAÇÃO: TAMANHO MÁXIMO DO PAPEL: OFÍCIO (21.6 X 35,6 CM);RESOLUÇÃO DA IMPRESSÃO MÍNIMO: 4800 X 1200 DPI; VELOCIDADE DE IMPRESSÃO MINIMO 8IPM;BANDEJA DE ENTRADA DE PAPEL MÍNIMO 50 FOLHAS; INTERFACE PADRÃO: USB E WIFI; COMPATIBILIDADE WINDOWS;EQUIPADA COM SISTEMA DE ALIMENTAÇÃO CONTINUA DE TINTA BULKINK ORIGINAL DO FABRICANTE COM CAPACIDADE PARA ARMAZENAMENTO MINIMO DE 100ML PARA CADA COR COM FORNECIMENTO DE UMA RECARGA COMPLETA POR MÊS; (ATUALIZACAO DO AUMENTO DA CAPACIDADE DE IMPRESSAO OU QUALIDADE DE IMPRESSAO SEM ONUS PARA O CONTRATANTE).",
+                "quantity": 5,
+                "price": 114.84,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "multifuncional-jato-de-tinta-colorida-especificacao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 24
+                }
+              },
+              {
+                "alias": "SERVIDOR SSD 1TB OU SUPERIOR",
+                "description": "SERVIDOR SSD 1TB OU SUPERIOR - •SERVIDOR TORRE, COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: • PROCESSADOR: INTEL XEON SERVER W-2123; 4 NÚCLEOS, 8 SEGMENTOS, CACHE DE 8,25MB; FREQUÊNCIA DO PROCESSADOR 3.60 GHZ, TECNOLOGIA INTEL® TURBO BOOST 2.0; RAM 16 GB DDR4, 2666 MHZ; SSD: 960GB OU SUPERIOR; SUPORTE PARA RAID 0,1, 10; SUPORTE PARA RAID VIRTUAL (VROC); CONEXÕES, DUAS CONEXÕES M.2 SOCKET 3; MÍNIMO DUAS CONEXÕES USB 3.1 TIPO A/C; UMA CONEXÃO U.2; • SEIS CONEXÕES SATA 6GBS PORTS;TRES CONEXÕES PCI-E GERAÇAO 3 x 16;SEIS CONEXÕES USB GERAÇAO 3.1;SEIS CONEXÕES USB GERAÇAO 2.0;MICROSOFT WINDOWS SERVER 2016 STANDARD (X64); PLACA DE VIDEO GEFORCE 8400 GS OU SUPERIOR;MÍNIMO DOIS DAPTADOR DE REDE: INTEL I210AT COPPER NETWORK ADAPTER PCI-e;PLACA DE VÍDEO NVIDIA GEFORCE 8400 GS 1GB OU SUPERIOR",
+                "quantity": 2,
+                "price": 489.06,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "servidor-ssd-1tb-ou-superior#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 25
+                }
+              },
+              {
+                "alias": "SERVIDOR INTEL ® XEON® GOLD 6148",
+                "description": "SERVIDOR INTEL ® XEON® GOLD 6148 - •SERVIDOR TORRE, COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: • PROCESSADOR INTEL® XEON® GOLD 6148, 20 NÚCLEOS, (2.40 GHz ATÉ 3.70 GHz, 27.5 MB L3 CACHE); RAM 32GB DDR4; 2 (DOIS) HD’S 3TB EM RAID 1; SSD 120GB; SISTEMA OPERACIONAL: UBUNTU 18.04; PLACA DE REDE WIRELESS 10/100/1000 MBPS; GRÁFICOS MÍNIMOS - AMD RADEON 530 2GB GDDR5.MOUSE ÓPTICO SEM FIO; TECLADO SEM FIO.",
+                "quantity": 1,
+                "price": 444.51,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "servidor-intel-xeon-gold-6148#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.03.08.1 FINANÇAS E PLANEJAMENTO.xlsx",
+                  "sheet": "2021.06.01.1 FINAN E PLAN",
+                  "row": 26
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

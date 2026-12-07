@@ -77,14 +77,38 @@ MARCADOR = "Migração REQUISIÇÃO 2026.csv"
 # e o status conta também o insumo entregue pela `Qtd Entregue` da planilha
 # (insumo não abre movimento). Requisições que eram 64/6/15 passam a 30/12/43;
 # só insumo com entrega total, como a 34689 (1 de 3 kits), vira parcial.
-ESPERADO = {"requisicoes": 85, "itens": 168, "movimentos": 32, "itens_movimento": 281}
+# Em 2026-12-02 a planilha de entrada foi atualizada (2.951 linhas, +240 em
+# relação à carga de 28/11) e a esteira rodou com o parquet novo
+# (MIGRACAO_20261202_1256, 62.714 linhas). O resultado estabilizou em
+# 96/228/46/351; os status 29/16/51 somam as 96 requisições.
+#
+# Em 2026-12-03 a esteira rodou com um parquet mais novo
+# (MIGRACAO_20261203_1126, 62.755 linhas, snapshot de 11:20). O snapshot
+# passou a alocar 10 grupos que antes estavam disponíveis — 7 de BASE
+# CAUCAIA - ANTONIO VIEIRA - ROTA LITORAL NORTE e 3 de DETRAN/CE. A migração
+# de movimentos os recria como locação (status 2), então as linhas Parciais
+# que os pediam são bloqueadas por "equipamento indisponível para locação":
+# -10 movimentos, -26 itens de movimento, -13 itens e -1 requisição. O
+# resultado estabilizou em 95/215/36/325; os status 31/14/50 somam as 95.
+# (Os 52 itens bloqueados por indisponibilidade são 28 status 2, 21 status 11,
+# 1 status 10, 1 status 3 e 1 status 6 — coerente com o snapshot + delta.)
+#
+# Em 2026-12-04 a esteira rodou com a planilha de requisições atualizada
+# (3.017 linhas lidas, antes 2.951) e um parquet novo
+# (MIGRACAO_20261204_1153, 62.757 linhas, snapshot de 11:53). O novo snapshot
+# e a planilha mudaram o agrupamento e a disponibilidade: as linhas Parciais
+# bloqueadas por "equipamento indisponível para locação" caíram de 52 para 26
+# (21 transformadores do INSTITUTO ICÓ em status 11, 1 status 10, 3 status 2 e
+# 1 status 3). O resultado estabilizou em 92/220/39/306; os status 28/18/46
+# somam as 92.
+ESPERADO = {"requisicoes": 92, "itens": 220, "movimentos": 39, "itens_movimento": 306}
 # Status pelo atendimento real: 1 = NÃO ATENDIDA (nada entregue),
 # 2 = PARCIALMENTE ATENDIDA (algum item sem a quantidade pedida) e
 # 3 = TOTALMENTE ATENDIDA (todo item com a quantidade entregue). Equipamento
 # conta pelo movimento criado; insumo, pela `Qtd Entregue` da planilha
 # (insumo não abre movimento), gravada como saldo pendente em
 # `fulfilled_quantity`/`fulfilled_quantity_product`.
-ESPERADO_STATUS = {1: 30, 2: 12, 3: 43}
+ESPERADO_STATUS = {1: 28, 2: 18, 3: 46}
 
 
 def verificar(url: str, contagem_fixa: bool = True) -> int:

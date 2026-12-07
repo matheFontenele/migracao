@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2024.01.03.05|SAAE - SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTO DO MUNICÍPIO DE GRANJA",
+    "source_contract_id": null,
+    "number": "2024.01.03.05",
+    "name": "SAAE - SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTO DO MUNICÍPIO DE GRANJA",
+    "customer_alias": "PREFEITURA MUNICIPAL DE GRANJA",
+    "recipient_aliases": [
+      "SAAE - SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTO DO MUNICÍPIO DE GRANJA"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "CONTRATAÇÃO PARA PRESTAÇÃO DOS SERVIÇOS DE LOCAÇÃO DE IMPRESSORAS PARA ATENDER AS NECESSIDADES DO SAAE DE GRANJA/CE",
+    "original_start_date": "2024-01-03",
+    "created_at": "2024-01-03T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - GRANJA (DR ) SAAE.xlsx",
+        "sheet": "SAAE JAN24",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2024-01-03",
+              "end_date": "2024-12-31",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2024-12-31",
+              "total_amount": 15840.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "IMPRESSORA MULTIFUNCIONAL LASER MONOCROMATICA",
+                "description": "IMPRESSORA MULTIFUNCIONAL LASER MONOCROMATICA: ESPECIFICAÇÃO MINIMA: TAMANHO A4, 30 PPM, 600 X 600 DPI, DUPLEX AUTOMATICO, FRANQUIA MENSAL: 7000 PAGINAS",
+                "quantity": 3,
+                "price": 280.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-multifuncional-laser-monocromatica#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - GRANJA (DR ) SAAE.xlsx",
+                  "sheet": "SAAE JAN24",
+                  "row": 11
+                }
+              },
+              {
+                "alias": "IMPRESSORA MULTIFUNCIONAL JATO DE TINTA COLORIDA",
+                "description": "IMPRESSORA MULTIFUNCIONAL JATO DE TINTA COLORIDA: ESPECIFICAÇÃO MINIMA: TAMANHO A4, COM KIT BILK INK RESOLUÇÃO 4800 X 1200 DPI, WI-FI; FRANQUIA MENSAL: DUAS RECARGAS DE TINTAS",
+                "quantity": 3,
+                "price": 160.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-multifuncional-jato-de-tinta-colorida#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - GRANJA (DR ) SAAE.xlsx",
+                  "sheet": "SAAE JAN24",
+                  "row": 12
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

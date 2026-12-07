@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2026.04.17.01|Secretaria Municipal de Assistência Social (Conselho Tutelar) de Barbalha",
+    "source_contract_id": null,
+    "number": "2026.04.17.01",
+    "name": "Secretaria Municipal de Assistência Social (Conselho Tutelar) de Barbalha",
+    "customer_alias": "PREFEITURA MUNICIPAL DE BARBALHA",
+    "recipient_aliases": [
+      "Secretaria Municipal de Assistência Social (Conselho Tutelar) de Barbalha"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "EM_ANDAMENTO",
+    "object": "O objeto do presente instrumento é contratação de prestação de serviços de locação de aparelhos de telefonia móvel pessoal, com franquia mensal de dados móveis e software para gestão e administração dos aparelhos, visando atender as demandas da Secretaria Municipal de Assistência Social (Conselho Tutelar) de Barbalha/CE",
+    "original_start_date": "2026-04-20",
+    "created_at": "2026-04-20T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - BARBALHA  (DR) -  ASSISTÊNCIA SOCIAL - CELULARES.xlsx",
+        "sheet": "JUL26",
+        "row": 8
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2026-04-20",
+              "end_date": "2027-04-20",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2027-04-20",
+              "total_amount": 4388.64,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "Locação de Smartphones",
+                "description": "Locação de Smartphones – Descrição Mínima: 128GB de armazenamento interno, 4GB de memória RAM, tela com display infinito PLS LCD de 6,7\" (171,3 mm), câmera traseira dupla de 50MP + 2MP, câmera frontal de 8MP, bateria de 5000mAh. Plano de voz e dados de 5GB mensal. A contratada deve garantir, por meio de seguro próprio ou de terceiros, cobertura contra danos, inundação, quedas, quebra acidental, ataque de pragas, vazamentos ou goteiras, de forma que a contratante não arque com qualquer ônus adicional decorrente desses danos aos smartphones. Deverá ser fornecido software de gestão e administração dos aparelhos, permitindo o monitoramento, controle de uso, localização, bloqueio remoto, instalação e desinstalação de aplicativos, dentre outras funcionalidades compatíveis com a finalidade institucional. A contratada deverá assegurar a possibilidade de aumento da capacidade e atualização de versão do hardware sem ônus para a contratante. Todos os equipamentos deverão ser entregues com capas protetoras e películas de proteção, adequadas e fabricadas especificamente para o modelo ofertado, não sendo aceitas adaptações ou ajustes de qualquer natureza.",
+                "quantity": 4,
+                "price": 91.43,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-smartphones#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - BARBALHA  (DR) -  ASSISTÊNCIA SOCIAL - CELULARES.xlsx",
+                  "sheet": "JUL26",
+                  "row": 13
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

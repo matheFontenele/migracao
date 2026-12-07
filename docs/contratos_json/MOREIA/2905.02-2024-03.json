@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2905.02/2024-03|MUNICÍPIO DE CEDRO - GABINETE DO PREFEITO",
+    "source_contract_id": null,
+    "number": "2905.02/2024-03",
+    "name": "MUNICÍPIO DE CEDRO - GABINETE DO PREFEITO",
+    "customer_alias": "MUNICÍPIO DE CEDRO",
+    "recipient_aliases": [
+      "GABINETE DO PREFEITO"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "EM_ANDAMENTO",
+    "object": "CONTRATAÇÃO DE PESSOA JURÍDICA PARA PRESTAÇÃO DOS SERVIÇOS DE LOCAÇÃO DE EQUIPAMENTOS DE INFORMÁTICA COM MANUTENÇÃO PREVENTIVA E CORRETIVA IN-LOCO, VISANDO ATENDER AS NECESSIDADES DO GABINETE DO PREFEITO DO MUNICÍPIO DE CEDRO/CE",
+    "original_start_date": "2024-05-29",
+    "created_at": "2024-05-29T00:00:00",
+    "source": [
+      {
+        "file": "CEDRO/PLANILHA - GAB PREF (DR).xlsx",
+        "sheet": "GAB NOV26",
+        "row": 6
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2024-05-29",
+              "end_date": "2025-01-30",
+              "duration": 8,
+              "max_duration": 16,
+              "max_end_date": "2025-09-28",
+              "total_amount": 9839.68,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "MICROCOMPUTADOR: ESPECIFICAÇÕES MÍNIMAS DESKTOP I5 OU AMD RYZEN 5, MEMÓRIA 4GB, HD 500GB OU 240 SSD, MONITOR DE 17”, WINDOWS 10 OU SUPERIOR, ACOMPANHADO DE TECLADO USB/PS2, MOUSE USB/PS2.",
+                "description": "MICROCOMPUTADOR: ESPECIFICAÇÕES MÍNIMAS DESKTOP I5 OU AMD RYZEN 5, MEMÓRIA 4GB, HD 500GB OU 240 SSD, MONITOR DE 17”, WINDOWS 10 OU SUPERIOR, ACOMPANHADO DE TECLADO USB/PS2, MOUSE USB/PS2.",
+                "quantity": 2,
+                "price": 245.41,
+                "months": 8,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-especificacoes-minimas-desktop-i5-ou-amd-ryzen-5-memoria-4gb-hd-500gb-ou-240-ssd-monitor-de-17-windows-10-ou-superior-acompanhado-de-teclado-usb-ps2-mouse-usb-ps2#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - GAB PREF (DR).xlsx",
+                  "sheet": "GAB NOV26",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "NOTEBOOK",
+                "description": "NOTEBOOK – ESPECIFICAÇÕES MÍNIMAS - I5 OU AMD RYZEN 5, MEMÓRIA 4GB, HD 1TB, TELA DE 14”, WINDOWS 10 OU SUPERIOR.",
+                "quantity": 2,
+                "price": 369.57,
+                "months": 8,
+                "occurrence": 0,
+                "lineage_key": "notebook#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - GAB PREF (DR).xlsx",
+                  "sheet": "GAB NOV26",
+                  "row": 13
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

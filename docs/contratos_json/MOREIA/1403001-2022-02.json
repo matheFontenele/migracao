@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|1403001/2022-02|SECRETARIA DE ORÇAMENTO E FINANÇAS",
+    "source_contract_id": null,
+    "number": "1403001/2022-02",
+    "name": "SECRETARIA DE ORÇAMENTO E FINANÇAS",
+    "customer_alias": "PREFEITURA MUNICIPAL DE TAUÁ",
+    "recipient_aliases": [
+      "SECRETARIA DE ORÇAMENTO E FINANÇAS"
+    ],
+    "contract_type": "PESSOA_JURIDICA",
+    "contract_status": "ENCERRADO",
+    "object": "Contratação de serviços de locações de equipamentos de informática com suporte assistência técnica e manutenção preventiva e corretiva IN-LOCO, destinados ao atendimento das necessidades da Secretaria de Orçamento e Finanças do Município de Tauá/CE.",
+    "original_start_date": "2022-03-15",
+    "created_at": "2022-03-15T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - CULTURA (AD IGUATU) 01.xlsx",
+        "sheet": "ORÇAMENTO E FINANÇAS 04-08",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2022-03-15",
+              "end_date": "2023-03-15",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2023-03-15",
+              "total_amount": 104559.24,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "Micro Desktop I5 ou AMD Ryzen 5 mínimo 3° geração",
+                "description": "Micro Desktop I5 ou AMD Ryzen 5 mínimo 3° geração, memória 4GB HD 500GB monitor 19\", Windows 10 ou superior. Aumento da capacidade do processamento (geração do processador), monitor, memória, HD ou tipo de HD, inclusão Webcam sem ônus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Serviços integrados na locação do equipamento: Instalação/desinstalação de antivírus e softwares do contratante ou de terceiros, instalação e/ou configuração de redes/intranet/internet incluindo cabos (de rede ou fibra ótica) e conectores, impressoras, acessórios, estabilizador, placas, filtros de linha, extensões de energia sem ônus para o contratante.",
+                "quantity": 12,
+                "price": 237.35,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "micro-desktop-i5-ou-amd-ryzen-5-minimo-3-geracao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - CULTURA (AD IGUATU) 01.xlsx",
+                  "sheet": "ORÇAMENTO E FINANÇAS 04-08",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "Micro Desktop 17 ou AMD Ryzen 7 mínimo 3° geração",
+                "description": "Micro Desktop 17 ou AMD Ryzen 7 mínimo 3° geração, Memória 8GB HD 1TB monitor 19\", Windows 10 ou superior. Aumento da capacidade do processamento (geração do processador), monitor, memória, HD ou tipo de HD,inclusão de Webcam sem 6nus para o contratante. Atenção: o CONTRATADO devera dispor de equipamento de backup em estoque para troca em caso de pane em no Máximo 4 (quatro) horas. Serviços integrados na locação do equipamento: Instalação/desinstalação de antivirus e softwares do contratante ou de terceiros, instalação e/ou configuração de redes/intranet/internet incluindo cabos (de rede ou fibra ótica) e conectores, impressoras, acessórios, estabilizador, placas, filtros de linha, extensões de í enerqia sem 6nus para o contratante.",
+                "quantity": 16,
+                "price": 278.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "micro-desktop-17-ou-amd-ryzen-7-minimo-3-geracao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - CULTURA (AD IGUATU) 01.xlsx",
+                  "sheet": "ORÇAMENTO E FINANÇAS 04-08",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "Micro All In One 17 ou AMD Ryzen 7 mínimo 6° geração",
+                "description": "Micro All In One 17 ou AMD Ryzen 7 mínimo 6° geração, memória 8GB HD 1TB monitor mí nimo 21\" Teclado e mouse sem fio, Windows 10 ou superior. Aumento da capacidade do processamento (geração do processador), monitor, memória, HD ou tipo de HD, qualidade da Webcam sem ónus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no Maximo 4 (quatro) horas. Serviços integrados na locação do equipamento: Instalação/desinstaiação de antivirus e softwares do contratante ou de terceiros, instalação e/ou configuração de redes/íntranet/internet incluindo cabos (de rede ou fibra ótica) e conectores, impressoras, acessórios, estabili7ador, placas, filtros de linha, extensões de energia sem ônus para o contratante.",
+                "quantity": 1,
+                "price": 460.01,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "micro-all-in-one-17-ou-amd-ryzen-7-minimo-6-geracao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - CULTURA (AD IGUATU) 01.xlsx",
+                  "sheet": "ORÇAMENTO E FINANÇAS 04-08",
+                  "row": 14
+                }
+              },
+              {
+                "alias": "Notebook I5 ou AMD Ryzen 5 mínimo 6° geração",
+                "description": "Notebook I5 ou AMD Ryzen 5 mínimo 6° geração, memória 4GB HD 1TB monitor 14\", Windows 10 ou superior. Aumento da capacidade do processamento (geração do processador), monitor, memória, HD ou tipo de HD, qualidade da Webcam sem ônus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Serviços integrados na locação do equipamento: Instalação/desinstalação de antivírus e softwares do contratante ou de terceiros, instalação e/ou configuração de redes/intranet/internet incluindo cabos (de rede ou fibra ótica) e conectores, impressoras, acessórios, estabilizador, placas, filtros de linha, extensões de energia sem ônus para o contratante.",
+                "quantity": 3,
+                "price": 319.02,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notebook-i5-ou-amd-ryzen-5-minimo-6-geracao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - CULTURA (AD IGUATU) 01.xlsx",
+                  "sheet": "ORÇAMENTO E FINANÇAS 04-08",
+                  "row": 15
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

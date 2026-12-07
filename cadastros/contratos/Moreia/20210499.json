@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|20210499|SECRETARIA MUNICIPAL DE DESENVOLVIMENTO AGRÁRIO",
+    "source_contract_id": null,
+    "number": "20210499",
+    "name": "SECRETARIA MUNICIPAL DE DESENVOLVIMENTO AGRÁRIO",
+    "customer_alias": "PREFEITURA MUNICIPAL DE BARBALHA",
+    "recipient_aliases": [
+      "SECRETARIA MUNICIPAL DE DESENVOLVIMENTO AGRÁRIO"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA LOCAÇÃO DE COMPUTADORES E NOTEBOOKS, DESTINADOS AO ATENDIMENTO DAS NECESSIDADES DA SECRETARIA MUNICIPAL DE DESENVOLVIMENTO AGRÁRIO.",
+    "original_start_date": "2021-10-14",
+    "created_at": "2021-10-14T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - BARBALHA  (DR) - DES. AGRÁRIO.xlsx",
+        "sheet": "DESENV AGRÁRIO MAR23",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2021-10-14",
+              "end_date": "2022-10-14",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2022-10-14",
+              "total_amount": 6765.24,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "LOCAÇÃO DE 2 (DOIS) COMPUTADORES COMPLETOS",
+                "description": "LOCAÇÃO DE 2 (DOIS) COMPUTADORES COMPLETOS - COM MOUSE, TECLADO, MONITOR LED, CPU E ESTABILIZADOR. + PROCESSADOR DUAL CORE 2.41 GHZ + DISCO RÍGIDO DE 2TB + MEMÓRIA RAM: 8GB DDR3 1333MHZ + ENTRADA USB 2.0 + CONEXÕES FRONTAIS DE USB E ÁUDIO + CACHE: 4MB SMARTCACHE.",
+                "quantity": 2,
+                "price": 175.59,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-2-dois-computadores-completos#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - BARBALHA  (DR) - DES. AGRÁRIO.xlsx",
+                  "sheet": "DESENV AGRÁRIO MAR23",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE 1 (UM) NOTEBOOKS",
+                "description": "LOCAÇÃO DE 1 (UM) NOTEBOOKS - SISTEMA OPERACIONAL WINDOWS + SSD 256GB + PROCESSADOR INTEL CORE I5 + CACHE 4MB CPU MODEL Í5-1035G1.",
+                "quantity": 1,
+                "price": 212.59,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-1-um-notebooks#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - BARBALHA  (DR) - DES. AGRÁRIO.xlsx",
+                  "sheet": "DESENV AGRÁRIO MAR23",
+                  "row": 17
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

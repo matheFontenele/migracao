@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "63320667000191",
+    "alias": "AS_SISTEMAS"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "AS_SISTEMAS|2020.09.01.04|P.M. ARACOIABA – SEC. DE EDUCAÇÃO",
+    "source_contract_id": null,
+    "number": "2020.09.01.04",
+    "name": "P.M. ARACOIABA – SEC. DE EDUCAÇÃO",
+    "customer_alias": "P.M. ARACOIABA – SEC. DE EDUCAÇÃO",
+    "recipient_aliases": [
+      "P.M. ARACOIABA – SEC. DE EDUCAÇÃO"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "CONTRATAÇÃO PARA PRESTAÇÃO DE SERVIÇO DE LOCAÇÃO DE EQUIPAMENTOS DE INFORMÁTICA, INCLUINDO INSTALAÇÃO, SUPORTE TÉCNICO E MANUTENSÃO PREVENTIVA E CORRETIVA ON SITE, TROCA DE PEÇAS E COMPONENTES NECESSÁRIOS A MANUTENSÃO, BEM COM O FORNECIMENTO DE INSUMOS NECESSÁRIOS A NÃO INTERRUPÇÃO DOS SERVIÇOS (EXCETO PAPEL E GRAMPO), VISANDO ATENDER DE FORMA SATISFATÓRIA A DEMANDA NECESSÁRIA DAS DIVERSAS SECRETARIAS DO MUNICÍPIO DE ARACOIABA/CE.",
+    "original_start_date": "2020-09-01",
+    "created_at": "2020-09-01T00:00:00",
+    "source": [
+      {
+        "file": "AS/PLANILHA PM ARACOIABA - ((AS).xlsx",
+        "sheet": " EDUCAÇÃO-AS",
+        "row": 3
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2020-09-01",
+              "end_date": "2020-12-31",
+              "duration": 4,
+              "max_duration": 4,
+              "max_end_date": "2020-12-31",
+              "total_amount": 8800.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "CONTRATAÇAO DE EMPRESA PARA PRESTAÇAO DE SERVIÇOS TÉCNICOS ESPECIALIZADOS DE CONSULTORIA AO CONTROLE INTERNO MUNICIPAL, COMPREENDENDO ORIENTAÇAO, | ACOMPANHAMENTO DA EXECUÇAO, ELABORAÇAO DE ORIENTAÇOES TÉCNICAS E ATENDIMENTO j A CONSULTAS JUNTO A SECRETAR",
+                "description": "CONTRATAÇAO DE EMPRESA PARA PRESTAÇAO DE SERVIÇOS TÉCNICOS ESPECIALIZADOS DE CONSULTORIA AO CONTROLE INTERNO MUNICIPAL, COMPREENDENDO ORIENTAÇAO, | ACOMPANHAMENTO DA EXECUÇAO, ELABORAÇAO DE ORIENTAÇOES TÉCNICAS E ATENDIMENTO j A CONSULTAS JUNTO A SECRETARIA DE EDUCAÇÃO DO MUNICÍPIO DE ARACOIABA-CE",
+                "quantity": 1,
+                "price": 2200.0,
+                "months": 4,
+                "occurrence": 0,
+                "lineage_key": "contratacao-de-empresa-para-prestacao-de-servicos-tecnicos-especializados-de-consultoria-ao-controle-interno-municipal-compreendendo-orientacao-acompanhamento-da-execucao-elaboracao-de-orientacoes-tecnicas-e-atendimento-j-a-consultas-junto-a-secretar#0",
+                "source": {
+                  "file": "AS/PLANILHA PM ARACOIABA - ((AS).xlsx",
+                  "sheet": " EDUCAÇÃO-AS",
+                  "row": 8
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

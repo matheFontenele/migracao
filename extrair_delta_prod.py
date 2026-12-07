@@ -15,6 +15,9 @@ Regras:
 - Tabelas "filho" entram por vinculo com um pai da janela, nunca por
   `created_at`: volumes/itens foram recarregados em bloco e carregam a data
   da carga, nao a da operacao.
+- `shipment_movements` e a excecao: entra pela janela de `created_at` **e**
+  pelos envios da janela. O vinculo costuma vir com `created_at` nulo/antigo,
+  entao so a janela deixaria o carregamento sem movimento no destino.
 - `maintenances` entram por criacao; as antigas referenciadas por itens novos
   sao buscadas pelo proprio importador (closure na origem).
 
@@ -132,10 +135,11 @@ def extrair(prod_url, inicio, fim, saida, relatorio):
         shipment_items = _by_ids(
             conn, "shipment_items", "movement_item_id", _ids(itens_mov))
         shipments = _by_ids(conn, "shipments", "id", shipment_ids_of(shipment_items))
-        # `shipment_movements` entra por criacao: o vinculo com o envio nao
-        # delimita a janela (o envio pode ser antigo e receber movimento novo).
-        shipment_movements = _window(
-            conn, "shipment_movements", "created_at", start, end)
+        # `shipment_movements` entra pela janela e tambem pelos envios da
+        # janela: o vinculo costuma ter `created_at` nulo/antigo na producao,
+        # e sem ele o carregamento chega ao destino sem movimento associado.
+        shipment_movements = shipment_movements_of(
+            conn, start, end, shipment_ids_of(shipment_items))
 
         # Itens de transacao citados pelos equipamentos/movimentos e a transacao
         # pai. Sem `transaction_items` no JSON o importador nao descobre a FK do
@@ -203,6 +207,19 @@ def extrair(prod_url, inicio, fim, saida, relatorio):
 def shipment_ids_of(shipment_items):
     return {r.get("shipment_id") for r in shipment_items
             if r.get("shipment_id") is not None}
+
+
+def shipment_movements_of(conn, start, end, shipment_ids):
+    """Vinculos envio x movimento da janela.
+
+    A producao grava o vinculo com `created_at` nulo ou com a data do envio
+    (que pode ser anterior a janela), entao a busca so por `created_at` perde
+    quase todos. Combinamos a janela com os vinculos dos envios da janela;
+    `_dedup` remove o que aparecer nas duas buscas.
+    """
+    return _dedup(
+        _window(conn, "shipment_movements", "created_at", start, end)
+        + _by_ids(conn, "shipment_movements", "shipment_id", shipment_ids))
 
 
 def main(argv=None):

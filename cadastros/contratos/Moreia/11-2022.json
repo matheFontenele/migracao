@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|11/2022|SECRETARIA DA INFRAESTRUTURA",
+    "source_contract_id": null,
+    "number": "11/2022",
+    "name": "SECRETARIA DA INFRAESTRUTURA",
+    "customer_alias": "PREFEITURA MUNICIPAL DE SOBRAL",
+    "recipient_aliases": [
+      "SECRETARIA DA INFRAESTRUTURA"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "contrato a prestação de serviços de contratação de empresa especializada para locação de impressoras multifuncionais para uso da Secretaría da Infraestrutura.",
+    "original_start_date": "2022-01-31",
+    "created_at": "2022-01-31T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - SOBRAL (DR).xlsx",
+        "sheet": "SEINFRA MARÇO23",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2022-01-31",
+              "end_date": "2023-01-30",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2023-01-30",
+              "total_amount": 15800.4,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "LOCAÇÃO DE IMPRESSORA MULTIFUNCIONAL MONOCROMÁTICA. DESCRIÇÃO COMPLEMENTAR",
+                "description": "LOCAÇÃO DE IMPRESSORA MULTIFUNCIONAL MONOCROMÁTICA. DESCRIÇÃO COMPLEMENTAR: LOCAÇÃO DE 03 (TRÊS) IMPRESSORAS, INCLUINDO ASSISTÊNCIA TÉCNICA, MANUTENÇÕES PREVENTIVAS E CORRETIVAS, DESPESAS COM PEÇA, SUPRIMENTOS ORIGINAIS E DEMAIS SERVIÇOS TÉCNICOS ESPECIALIZADOS. FRANQUIA MENSAL MÍNIMA DE 30.000 PÁGINAS MENSAIS. MARCA/MODELO: RICOH 3710",
+                "quantity": 3,
+                "price": 202.3,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-impressora-multifuncional-monocromatica-descricao-complementar#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - SOBRAL (DR).xlsx",
+                  "sheet": "SEINFRA MARÇO23",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE IMPRESSORA COLORIDA A JATO DE TINTA. DESCRIÇÃO COMPLEMENTAR",
+                "description": "LOCAÇÃO DE IMPRESSORA COLORIDA A JATO DE TINTA. DESCRIÇÃO COMPLEMENTAR: LOCAÇÃO DE 06 (SEIS) IMPRESSORAS, DIGITALIZAÇÃO PRETA E COLORIDA. SUPRIMENTO MENSAL MÍNIMO 30.000 PÁGINAS. IMPRESSÃO EM FORMATO A4. MARCA/MODELO: CANON G3110",
+                "quantity": 6,
+                "price": 118.3,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-impressora-colorida-a-jato-de-tinta-descricao-complementar#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - SOBRAL (DR).xlsx",
+                  "sheet": "SEINFRA MARÇO23",
+                  "row": 13
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

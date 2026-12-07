@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2022.10.07.1|SECRETARIA MUNICIPAL DE SAÚDE",
+    "source_contract_id": null,
+    "number": "2022.10.07.1",
+    "name": "SECRETARIA MUNICIPAL DE SAÚDE",
+    "customer_alias": "PREFEITURA MUNICIPAL DO CRATO",
+    "recipient_aliases": [
+      "SECRETARIA MUNICIPAL DE SAÚDE"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "LOCAÇÃO DE TELEFONE MÓVEL (CELULAR) PARA ATENDER AS NECESSIDADES DA SECRETARIA DE SAÚDE DO MUNICÍPIO DE CRATO-CE.",
+    "original_start_date": "2022-07-10",
+    "created_at": "2022-07-10T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - CRATO (DR) - 2022.10.07.1 SAÚDE - CELULAR.xlsx",
+        "sheet": "SAÚDE - CELULAR",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2022-07-10",
+              "end_date": "2023-07-10",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2023-07-10",
+              "total_amount": 1125000.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "LOCAÇÃO DE APARELHO TELEFONICO CELULAR EM PRIMEIRO USO",
+                "description": "LOCAÇÃO DE APARELHO TELEFONICO CELULAR EM PRIMEIRO USO, TIPO SMARTPHONE, COM PROCESSADOR MÍNIMO QUAD-CORE, NO MÍNIMO 1.3GHZ, COM ENTRADA PARA SIM CARD, SISTEMA OPERACIONAL ANDROID, MÍNIMO VERSÃO 10, TELA DE NO MÍNIMO 5.3 POLEGADAS, LOCALIZAÇÃO DE GPS, BATERIA MÍNIMA DE 3.000 mAH, MEMÓRIA MÍNIMA RAM 2GB, MEMÓRIA INTERNA MÍNIMA 16GB, CONEECTIVIDADE WI-FI, 3G/4G E BLUETOOTH, COM CARREGADOR PADRÃO BRASILEIRO COM CABO. O APARELHO DEVE SER ENTREGUE NA COR PRETA OU CINZA, COM CAPA DE PROTEÇÃO NA COR PRETA COM LOGOMARCA DA CONTRATANTE, COM SUPORTE VEICULAR E CARREGADOR VEICULAR COM CABO (PLUG E CABO USB), INCLUINDO O FORNECIMENTO DE SIM CARDS 3G/4G, PARA CADA SMARTPHONE, COM PACOTE MENSAL DE INTERNET MÓVEL 3G/4G, DE NO MÍNIMO 12GB, QUE ATENDA NO US NA ZONA URBANA E RURAL NO MUNICÍPIO DE CRATO-CE.",
+                "quantity": 750,
+                "price": 125.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-aparelho-telefonico-celular-em-primeiro-uso#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.10.07.1 SAÚDE - CELULAR.xlsx",
+                  "sheet": "SAÚDE - CELULAR",
+                  "row": 11
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

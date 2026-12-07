@@ -259,6 +259,61 @@ class ContratosJsonTest(unittest.TestCase):
         )
         self.assertEqual(cj.nome_arquivo('07-2024'), cj.nome_arquivo('07/2024'))
 
+    def test_nome_contrato_soma_recipient_aliases(self):
+        contrato = {
+            'name': 'PREFEITURA TESTE - SECRETARIA DE SAUDE',
+            'recipient_aliases': [
+                'PREFEITURA TESTE',        # já contido no name
+                'SECRETARIA DE SAUDE',     # já contido no name
+                'SECRETARIA DE EDUCACAO',
+                'SECRETARIA DE EDUCACAO',  # repetido
+            ],
+        }
+        nome, omitidos = importer.nome_contrato(contrato)
+        self.assertEqual(
+            nome,
+            'PREFEITURA TESTE - SECRETARIA DE SAUDE | SECRETARIA DE EDUCACAO',
+        )
+        self.assertEqual(omitidos, [])
+
+    def test_nome_contrato_usa_customer_alias_quando_name_nao_tem_municipio(self):
+        contrato = {
+            'customer_alias': 'PREFEITURA MUNICIPAL DE QUIXADÁ',
+            'name': 'Gabinete do Prefeito',
+            'recipient_aliases': ['Gabinete do Prefeito'],
+        }
+        nome, omitidos = importer.nome_contrato(contrato)
+        self.assertEqual(
+            nome,
+            'PREFEITURA MUNICIPAL DE QUIXADÁ | Gabinete do Prefeito',
+        )
+        self.assertEqual(omitidos, [])
+
+    def test_nome_contrato_nao_repete_customer_alias_contido_no_name(self):
+        contrato = {
+            'customer_alias': 'PREFEITURA MUNICIPAL DE URUOCA',
+            'name': 'PREFEITURA MUNICIPAL DE URUOCA - GESTÃO DE CONTRATO',
+            'recipient_aliases': [
+                'PREFEITURA MUNICIPAL DE URUOCA',
+                'SECRETARIA DE SAUDE',
+            ],
+        }
+        nome, omitidos = importer.nome_contrato(contrato)
+        self.assertEqual(
+            nome,
+            'PREFEITURA MUNICIPAL DE URUOCA - GESTÃO DE CONTRATO '
+            '| SECRETARIA DE SAUDE',
+        )
+        self.assertEqual(omitidos, [])
+
+    def test_nome_contrato_respeita_limite_de_255(self):
+        nome_longo = 'X' * 250
+        contrato = {'name': nome_longo, 'recipient_aliases': ['ALIAS GRANDE']}
+        nome, omitidos = importer.nome_contrato(contrato)
+        self.assertLessEqual(len(nome), 255)
+        self.assertEqual(nome, nome_longo)
+        self.assertEqual(omitidos, ['ALIAS GRANDE'])
+
     def test_somente_validar_resolve_clientes_sem_truncar(self):
         self._gravar(_documento())
         with self.engine.begin() as conn:
@@ -290,6 +345,40 @@ class ContratosJsonTest(unittest.TestCase):
                 sa.text('SELECT customer_id FROM contracts')
             ).scalar()
         self.assertEqual(cliente, 10)
+
+    def test_pastas_com_nome_de_entrega_sao_reconhecidas(self):
+        raiz = Path(self.tmp.name) / 'entrega'
+        for nome in ('Alucom', 'AS', 'Ip', 'Moreia'):
+            (raiz / nome).mkdir(parents=True)
+        (raiz / 'Alucom' / '001-2025.json').write_text(
+            json.dumps(_documento()), encoding='utf-8')
+
+        contratos, _ = importer.carregar(raiz)
+
+        self.assertEqual(len(contratos), 1)
+        self.assertEqual(contratos[0]['org_alias'], 'ALUCOM')
+        self.assertEqual(contratos[0]['org_id'], 1115)
+
+    def test_duas_pastas_para_a_mesma_organizacao_abortam(self):
+        raiz = Path(self.tmp.name) / 'entrega'
+        for nome in ('Alucom', 'ALUCOM', 'AS', 'Ip', 'Moreia'):
+            (raiz / nome).mkdir(parents=True)
+        (raiz / 'Alucom' / '001-2025.json').write_text(
+            json.dumps(_documento()), encoding='utf-8')
+
+        with self.assertRaises(cj.ContratoJsonInvalido) as ctx:
+            importer.carregar(raiz)
+
+        self.assertTrue(any('duplicada' in erro for erro in ctx.exception.erros))
+
+    def test_organizacao_da_pasta_aceita_alias_de_entrega(self):
+        self.assertEqual(cj.organizacao_da_pasta('Alucom'), 'ALUCOM')
+        self.assertEqual(cj.organizacao_da_pasta('AS'), 'AS_SISTEMAS')
+        self.assertEqual(cj.organizacao_da_pasta('as_sistemas'), 'AS_SISTEMAS')
+        self.assertEqual(cj.organizacao_da_pasta('Moreia'), 'MOREIA')
+        self.assertEqual(cj.organizacao_da_pasta('IP'), 'IP')
+        self.assertIsNone(cj.organizacao_da_pasta('_novos'))
+        self.assertIsNone(cj.organizacao_da_pasta('relatorios'))
 
 
 class SelecaoClienteTest(unittest.TestCase):
@@ -381,6 +470,28 @@ class SelecaoClienteTest(unittest.TestCase):
         self.assertEqual((linha['id'], origem), (277, 'org_ambiguo'))
         self.assertEqual(erros, [])
         self.assertEqual(len(avisos), 1)
+
+    def test_mesmo_alias_resolve_por_contratante(self):
+        # "SECRETARIA MUNICIPAL DE SAÚDE" é de Crato, Granja e Barbalha; a
+        # raiz do contrato desambigua o destino.
+        mapa = self._mapa(
+            (2854, 'SECRETARIA DE SAÚDE MUNICIPIO DE CRATO', None, 1122),
+            (2481, 'SECRETARIA DE SAÚDE DO MUNICÍPIO DE BARBALHA', None, 1122),
+        )
+
+        crato = importer._selecionar_cliente(
+            mapa[0], 'SECRETARIA MUNICIPAL DE SAÚDE', 1122, 'campo', [], [],
+            contratante='PREFEITURA MUNICIPAL DO CRATO',
+        )
+        barbalha = importer._selecionar_cliente(
+            mapa[0], 'SECRETARIA MUNICIPAL DE SAÚDE', 1122, 'campo', [], [],
+            contratante='PREFEITURA MUNICIPAL DE BARBALHA',
+        )
+
+        self.assertEqual((crato[0]['id'], crato[1]), (2854, 'de_para_contratante'))
+        self.assertEqual(
+            (barbalha[0]['id'], barbalha[1]), (2481, 'de_para_contratante')
+        )
 
     def test_de_para_geral_resolve_alias_inexistente(self):
         mapa = self._mapa(

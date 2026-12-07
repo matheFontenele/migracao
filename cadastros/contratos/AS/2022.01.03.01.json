@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "63320667000191",
+    "alias": "AS_SISTEMAS"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "AS_SISTEMAS|2022.01.03.01|SECRETARIA DE ADMINISTRAÇÃO",
+    "source_contract_id": null,
+    "number": "2022.01.03.01",
+    "name": "SECRETARIA DE ADMINISTRAÇÃO",
+    "customer_alias": "PREFEITURA MUNICIPAL DE GRANJA",
+    "recipient_aliases": [
+      "SECRETARIA DE ADMINISTRAÇÃO"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "CONTRATAÇÃO PARA PRESTAÇÃO DOS SERVIÇOS DE ARRENDAMENTO DE PROGRAMAS E SISTEMAS DE INFORMATICA PARA CONTROLE INTERNO COM DISPONIBILIDADE DOS SISTEMA VIA WEB JUNTO A SECRETARIA DE ADMINISTRAÇÃO DO MUNICIPIO DE GRANJA/CE",
+    "original_start_date": "2022-01-03",
+    "created_at": "2022-01-03T00:00:00",
+    "source": [
+      {
+        "file": "AS/PLANILHA - GRANJA (AS) ADM.xlsx",
+        "sheet": "ADM - JAN23",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2022-01-03",
+              "end_date": "2022-12-31",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2022-12-31",
+              "total_amount": 24000.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "CONTRATAÇÃO PARA PRESTAÇÃO DOS SERVIÇOS DE ARRENDAMENTO DE PROGRAMAS E SISTEMAS DE INFORMATICA PARA CONTROLE INTERNO COM DISPONIBILIDADE DOS SISTEMA VIA WEB JUNTO A SECRETARIA DE ADMINISTRAÇÃO DO MUNICIPIO DE GRANJA/CE",
+                "description": "CONTRATAÇÃO PARA PRESTAÇÃO DOS SERVIÇOS DE ARRENDAMENTO DE PROGRAMAS E SISTEMAS DE INFORMATICA PARA CONTROLE INTERNO COM DISPONIBILIDADE DOS SISTEMA VIA WEB JUNTO A SECRETARIA DE ADMINISTRAÇÃO DO MUNICIPIO DE GRANJA/CE",
+                "quantity": 1,
+                "price": 2000.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "contratacao-para-prestacao-dos-servicos-de-arrendamento-de-programas-e-sistemas-de-informatica-para-controle-interno-com-disponibilidade-dos-sistema-via-web-junto-a-secretaria-de-administracao-do-municipio-de-granja-ce#0",
+                "source": {
+                  "file": "AS/PLANILHA - GRANJA (AS) ADM.xlsx",
+                  "sheet": "ADM - JAN23",
+                  "row": 11
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

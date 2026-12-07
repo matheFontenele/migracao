@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2022.09.19.3|SECRETARIA DE SEGURANÇA PÚBLICA",
+    "source_contract_id": null,
+    "number": "2022.09.19.3",
+    "name": "SECRETARIA DE SEGURANÇA PÚBLICA",
+    "customer_alias": "PREFEITURA MUNICIPAL DO CRATO",
+    "recipient_aliases": [
+      "SECRETARIA DE SEGURANÇA PÚBLICA"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "SELEÇÃO DE MELHOR PROPOSTA PARA REGISTRO DE PREÇOS VISANDO FUTURA E EVENTUAL CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM SERVIÇOS DE LOCAÇÃO DE EQUIPAMENTOS DE INFORMÁTICA, INCLUINDO DISTRIBUIÇÃO E INSTALAÇÃO, SUPORTE, ASSISTÊNCIA TÉCNICA E MANUTENÇÃO PREVENTIVA E CORRETIVA IN-LOCO NA SEDE E ZONA RURAL, REPOSIÇÃO DE PEÇAS E INSUMOS (EXCETO PAPEL), PARA ATENDER O ANDAMENTO DOS SERVIÇOS ADMINISTRATIVOS, BEM COMO A MANUTENÇÃO DAS ATIVIDADES EXERCIDAS PELOS SERVIDORES DA SECRETARIA DE SEGURAÇA PÚBLICA D",
+    "original_start_date": "2022-09-19",
+    "created_at": "2022-09-19T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - CRATO (DR) - 2022.09.21.3 SEGURANÇA PÚBLICA.xlsx",
+        "sheet": "SEG.PÚB.2022.09.19.3 DEMUTRAN",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2022-09-19",
+              "end_date": "2023-09-19",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2023-09-19",
+              "total_amount": 78516.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "LOCAÇÃO DE IMPRESSORA MF1 MULTIFUNCIONAL COLORIDA ESPECIFICAÇÃO",
+                "description": "LOCAÇÃO DE IMPRESSORA MF1 MULTIFUNCIONAL COLORIDA ESPECIFICAÇÃO: TAMANHO MÁXIMO DO PAPEL: 8.5\" X 44“ RESOLUÇÃO DA IMPRESSÃO MÍNIMO: 5760 X 1440 DPI VELOCIDADE DE IMPRESSÃO MODO RÁPIDO PRETO MÍNIMO: 26PPM (PÁGINAS POR MINUTO) VELOCIDADE DE IMPRESSÃO MODO RÁPIDO COLORIDO MÍNIMO: 13PPM (PÁGINAS POR MINUTO) BANDEJA DE ENTRADA DE PAPEL MÍNIMO 50 FOLHAS. INTERFACE PADRÃO: USB E WIFI. COMPATIBILIDADE WINDOWS MAC.EQUIPADA COM SISTEMA DE ALIMENTAÇÃO CONTINUA DE TINTA BULKLNK COM CAPACIDADE PARA ARMAZENAMENTO L00ML PARA CADA COR COM FORNECIMENTO DE UMA RECARGA COMPLETA POR MÊS.",
+                "quantity": 2,
+                "price": 140.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-impressora-mf1-multifuncional-colorida-especificacao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.09.21.3 SEGURANÇA PÚBLICA.xlsx",
+                  "sheet": "SEG.PÚB.2022.09.19.3 DEMUTRAN",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE IMPRESSORA MF-3 MULTIFUNCIONAL LASER MONOCROMÁTICA MP ESPECIFICAÇÕES",
+                "description": "LOCAÇÃO DE IMPRESSORA MF-3 MULTIFUNCIONAL LASER MONOCROMÁTICA MP ESPECIFICAÇÕES: TAMANHO MÁXIMO DO PAPEL: OFÍCIO (21.6 X 35,6 CM) VELOCIDADE DE IMPRESSÃO MÍNIMO 30PPM (PÁGINA POR MINUTO). RESOLUÇÃO: MÍNIMO 1 200 X 1.200 DPI DE RESOLUÇÃO. CAPACIDADE DE IMPRESSÃO DUPLEX: AUTOMÁTICO, BANDEJA DE ENTRADA DE PAPEL 250 FOLHAS BANDEJA DE SAÍDA DE PAPEL MÍNIMO: 100 FOLHAS. ALIMENTADOR AUTOMÁTICO DE DOCUMENTOS (ARDF): MÍNIMO 50 FOLHAS. INTERFACE PADRÃO USB 2.0 E ETHERNET FAX: 20 NÚMEROS DE DISCAGEM COM UM TOQUE, 200 DISCAGENS RÁPIDAS, INTERNET, FAX SEM PAPEL RESOLUÇÃO DE CÓPIA MÍNIMO ATÉ 600 X 600 DPI DE RESOLUÇÃO REDUÇÃO/AMPLIAÇÃO DAS CÓPIAS MÍNIMO 50%/400%. RESOLUÇÃO DO SCANNER MÍNIMO: ATÉ 1200 X 1200 DPI. COMPATIBILIDADE WINDOWS® WINDOWS/MAC. COM O FORNECIMENTO DE INSUMOS E CONSUMÍVEIS EXCETO PAPEL. ESTIMATIVA DE PAGINAS IMPRESSAS POR MÊS POR IMPRESSORA: DE 01 (UM) A 5.000 (CINCO MIL)",
+                "quantity": 3,
+                "price": 254.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-impressora-mf-3-multifuncional-laser-monocromatica-mp-especificacoes#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.09.21.3 SEGURANÇA PÚBLICA.xlsx",
+                  "sheet": "SEG.PÚB.2022.09.19.3 DEMUTRAN",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE NOTEBOOK; PROCESSADOR 8ª GERAÇÃO INTEL® CORE™ I7-8550U (1.8 GHZ EXPANSÍVEL ATÉ 4 GHZ, CACHE DE 8 MB); RAM DE 8 GB, DDR4, 2400 MHZ; DISCO RÍGIDO DE 1 TB (5400 RPM); TELA FULL HD (1920 X 1080) DE 15,6\"; PLACA DE REDE WIRELESS 10/100/1000 MBPS, 80",
+                "description": "LOCAÇÃO DE NOTEBOOK; PROCESSADOR 8ª GERAÇÃO INTEL® CORE™ I7-8550U (1.8 GHZ EXPANSÍVEL ATÉ 4 GHZ, CACHE DE 8 MB); RAM DE 8 GB, DDR4, 2400 MHZ; DISCO RÍGIDO DE 1 TB (5400 RPM); TELA FULL HD (1920 X 1080) DE 15,6\"; PLACA DE REDE WIRELESS 10/100/1000 MBPS, 802.11AC + BLUETOOTH 4.1, BANDA DUPLA (2.4 GHZ/5 GHZ, 2X2); LEITOR DE CARTÃO DE MEMÓRIA, WINDOWS 10 PRÓ 64 BIT – EM PORTUGUÊS (BRASIL), TECLADO PORTUGUÊS-BRASIL E TOUCHPAD INTEGRADOS, BATERIA RECARREGÁVEL, FONTE BIVOLT.",
+                "quantity": 2,
+                "price": 420.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-notebook-processador-8a-geracao-intel-coretm-i7-8550u-1-8-ghz-expansivel-ate-4-ghz-cache-de-8-mb-ram-de-8-gb-ddr4-2400-mhz-disco-rigido-de-1-tb-5400-rpm-tela-full-hd-1920-x-1080-de-15-6-placa-de-rede-wireless-10-100-1000-mbps-80#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.09.21.3 SEGURANÇA PÚBLICA.xlsx",
+                  "sheet": "SEG.PÚB.2022.09.19.3 DEMUTRAN",
+                  "row": 14
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE NOBREAK DE 1.2 KVA COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS",
+                "description": "LOCAÇÃO DE NOBREAK DE 1.2 KVA COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: NO-BREAK 1.200VA, ENTRADA BI-VOLT E SAÍDA 115V; AUTONOMIA MÍNIMA (COMPUTADOR) 55 (CINQÜENTA E CINCO) MINUTOS; MÍNIMO 8 TOMADAS NBR 14136 COM PROTEÇÃO DE SOBRECARGA.",
+                "quantity": 11,
+                "price": 156.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-nobreak-de-1-2-kva-com-as-seguintes-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.09.21.3 SEGURANÇA PÚBLICA.xlsx",
+                  "sheet": "SEG.PÚB.2022.09.19.3 DEMUTRAN",
+                  "row": 15
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE SWITCHES COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS",
+                "description": "LOCAÇÃO DE SWITCHES COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: SWITCH GERENCIAVEL DE NO MINIMO 24 PORTAS FAST ETHERNET E 2 PORTAS MINIGBIC; (ATENÇÃO: O CONTRATADO DEVERA ADEQUAR E CAPACIDADE PARA A NECESSIDADE DO CONTRATANTE",
+                "quantity": 2,
+                "price": 130.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-switches-com-as-seguintes-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.09.21.3 SEGURANÇA PÚBLICA.xlsx",
+                  "sheet": "SEG.PÚB.2022.09.19.3 DEMUTRAN",
+                  "row": 16
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE COMPUTADOR COM PROCESSADOR MINIMO INTEL CORE I7 ou AMD FX MINIMO 3.40GHZ; MEMÓRIA 8GB; HD1 TB; LEITOR DE CARTÃO DE MEMÓRIA; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM",
+                "description": "LOCAÇÃO DE COMPUTADOR COM PROCESSADOR MINIMO INTEL CORE I7 ou AMD FX MINIMO 3.40GHZ; MEMÓRIA 8GB; HD1 TB; LEITOR DE CARTÃO DE MEMÓRIA; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUÊS; MONITOR MINIMO 21”; TECLADO SEM FIO PORTUGUÊS-BRASIL, MOUSE ÓPTICO SEM FIO; REGULADOR DE TENSÃO 1.000W BIVOLT; COR DO GABINETE, MONITOR, MOUSE E TECLADO: PRETO; (AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA CONTRATANTE)",
+                "quantity": 8,
+                "price": 306.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-computador-com-processador-minimo-intel-core-i7-ou-amd-fx-minimo-3-40ghz-memoria-8gb-hd1-tb-leitor-de-cartao-de-memoria-placa-de-video-integrada-placa-de-som-integrada-placa-de-rede-wireless-802-11-b-g-n-sistema-operacional-windows-10-em#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.09.21.3 SEGURANÇA PÚBLICA.xlsx",
+                  "sheet": "SEG.PÚB.2022.09.19.3 DEMUTRAN",
+                  "row": 17
+                }
+              },
+              {
+                "alias": "WEBCAM",
+                "description": "WEBCAM, VIDEOCHAMADA FULL HD DE 1080P, VIDEOCHAMADA HD DE 720P, GRAVAÇÃO DE VÍDEO FULL HD, RESOLUÇÃO 1920X1080 PIXEL, COMPACTAÇÃO DE VÍDEO H.264, MICROFONES ESTÉREO DUPLO, FOCO AUTOMÁTICO, CORREÇÃO AUTOMÁTICA DE POUCA LUZ, CAPTURA DE VÍDEO E FOTO, RASTREIO DE ROSTO, DETECÇÃO DE MOVIMENTO, USB 2.0, COMPATÍVEL COM WINDOWS VISTA, 7, 8 E 10, GARANTIA 12 MESES",
+                "quantity": 2,
+                "price": 15.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "webcam#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.09.21.3 SEGURANÇA PÚBLICA.xlsx",
+                  "sheet": "SEG.PÚB.2022.09.19.3 DEMUTRAN",
+                  "row": 18
+                }
+              },
+              {
+                "alias": "PLOTTER DE RECORTE. ESPECIFICAÇÕES MÍNIMAS",
+                "description": "PLOTTER DE RECORTE. ESPECIFICAÇÕES MÍNIMAS: LARGURA ÚTIL DE ATÉ 630MM, FORÇA DE CORTE DE ATÉ 510 GRAMAS, VELOCIDADE DE CORTE DE ATÉ 600 MM/S, RECORTE DE VINIL; DISPOSITIVO SENSOR DE CONTORNO, COMPOSTO POR UM SENSOR ÓPTICO QUE PERMITA DETECTAR AS MARCAS DE REGISTRO EM IMAGENS PRÉ-IMPRESSAS; PAINEL DE FUNÇÕES E DISPLAY LCD; APTO PARA RECORTE DOS SEGUINTES MATERIAIS: VINIL ADESIVO, VINIL ADESIVO REFLETIVO, FILMES RUBI OU ÂMBAR, FLOCK TÉRMICO, SAND BLAST, ALÉM DE OUTROS; COM PEDESTAL DE PISO INCLUSO, CONEXÃO USB/SERIAL E/OU SUPERIOR; VOLTAGEM: 110/220V AUTOMÁTICO; PESO BRUTO APROXIMADO DO PRODUTO: 30KG; MEMÓRIA (BUFFER): 4 MD OU SUPERIOR, PRODUTO COM FACILIDADE DE OPERAÇÃO; PRODUTO COM CERTIFICADO DE GARANTIA DE NO MÍNIMO 12 (DOZE) MESES CONTRA DEFEITO DE FABRICAÇÃO.",
+                "quantity": 1,
+                "price": 207.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "plotter-de-recorte-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.09.21.3 SEGURANÇA PÚBLICA.xlsx",
+                  "sheet": "SEG.PÚB.2022.09.19.3 DEMUTRAN",
+                  "row": 19
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

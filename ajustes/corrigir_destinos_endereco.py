@@ -6,8 +6,8 @@ da carga de clientes e:
 1. deriva a UF do município quando a resolução é única (base do IBGE em
    ``config/municipios_uf.json``), e
 2. troca os placeholders inválidos (`'0'`, `''`, `'NÃO INFORMADO'`, homônimos,
-   municípios fora da base) por `'NÃO INFORMADO'`, que é o valor que o restante
-   da migração já usa.
+   municípios fora da base) por vazio (NULL), que é o valor que o restante da
+   migração já usa.
 
 Nada de município é alterado: se a cidade também não veio do legado, o
 endereço continua sem cidade e sem UF — não há de onde recuperar.
@@ -109,7 +109,7 @@ def main():
 
         print(f"🛠️  endereços a corrigir: {len(mudancas)}")
         print(f"   UF derivada do município: {contagem['derivada_do_municipio']}")
-        print(f"   normalizados p/ '{SEM_UF}': {contagem['sem_uf']}")
+        print(f"   normalizados p/ vazio: {contagem['sem_uf']}")
         print("   valores de origem:")
         for chave, valor in sorted(contagem.items()):
             if chave.startswith("de:"):

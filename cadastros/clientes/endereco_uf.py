@@ -28,7 +28,9 @@ UFS_VALIDAS = frozenset({
     "SE", "SP", "TO",
 })
 
-SEM_UF = "NÃO INFORMADO"
+# "Sem UF" é gravado como vazio (NULL) em addresses.state; não usamos mais o
+# placeholder textual "NÃO INFORMADO".
+SEM_UF = None
 
 _municipios = None
 
@@ -61,7 +63,8 @@ def normalizar_uf(estado, cidade=None):
 
     Mantém a UF quando o valor já é válido (comparação sem caixa), deriva do
     município quando o valor é ausente/placeholder (`'0'`, `'NÃO INFORMADO'`,
-    `''`) e, se não houver como resolver, devolve ``SEM_UF``.
+    `''`) e, se não houver como resolver, devolve ``SEM_UF`` (``None``,
+    gravado como vazio em ``addresses.state``).
     """
     uf = str(estado).strip().upper() if estado is not None else ""
     if uf in UFS_VALIDAS:

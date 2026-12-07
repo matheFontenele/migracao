@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2025.08.08.001|SECRETARIA DE SAÚDE",
+    "source_contract_id": null,
+    "number": "2025.08.08.001",
+    "name": "SECRETARIA DE SAÚDE",
+    "customer_alias": "PREFEITURA MUNICIPAL DE CAMOCIM",
+    "recipient_aliases": [
+      "SECRETARIA DE SAÚDE"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "O objeto do presente instrumento é a Prestação de serviços de locação de aparelhos de telefonia móvel pessoal, com franquia mensal mínima de 5gb de dados móveis por linha, serviços de manutenção, bem como fornecimento de software para gestão e administração dos aparelhos, visando atender as demandas da Secretaria Municipal de Saúde de Camocim/CE, nas condições estabelecidas no Termo de Referência.",
+    "original_start_date": "2025-09-01",
+    "created_at": "2025-09-01T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - CAMOCIM - SAÚDE (DR).xlsx",
+        "sheet": "SAÚDE-SET25",
+        "row": 8
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2025-09-01",
+              "end_date": "2026-09-01",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2026-09-01",
+              "total_amount": 160185.36,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "Locação de Smartphones",
+                "description": "Locação de Smartphones — Descrição Mínima: 128GB de armazenamento interno, 4GB de memória RAM, tela com display infinito PLS LCD de 6,7\" (171,3 mm), câmera traseira dupla de 50MP + 2MP, câmera frontal de 8MP, bateria de 5000mAh. Plano de voz e dados de 5GB mensal. A contratada deve garantir, por meio de seguro próprio ou de terceiros, cobertura contra danos, inundação, quedas, quebra acidental, ataque de pragas, vazamentos ou goteiras, de forma que a contratante não arque com qualquer ônus adicional decorrente desses danos aos smartphones. Deverá ser fornecido software de gestão e administração dos aparelhos, permitindo o monitoramento, controle de uso, localização, bloqueio remoto, instalação e desinstalação de aplicativos, dentre outras funcionalidades compatíveis com a finalidade institucional. A contratada deverá assegurar a possibilidade de aumento da capacidade e atualização de versão do hardware sem ônus para a contratante. Todos os equipamentos deverão ser entregues com capas protetoras e películas de proteção, adequadas e fabricadas especificamente para o modelo ofertado, não sendo aceitas adaptações ou ajustes de qualquer natureza.",
+                "quantity": 146,
+                "price": 91.43,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-smartphones#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CAMOCIM - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE-SET25",
+                  "row": 14
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

@@ -83,6 +83,31 @@ class UnificarClientesRepetidosTests(unittest.TestCase):
         self.assertNotIn(11455, resultado['ID_CLIENTE'].tolist())
         self.assertIn(9999, resultado['ID_CLIENTE'].tolist())
 
+    def test_override_mescla_copia_que_colide_com_id_de_setor(self):
+        # 1505 é a cópia de ANTÔNIA ELIANE e também é ID de setor no legado.
+        df = self._df([
+            {'ID_CLIENTE': 1176, 'CLIENTE': 'ANTONIA ELIANE GOMES BONFIM',
+             'ID_PREFEITURA': None, 'ID_SECRETARIA': None},
+            {'ID_CLIENTE': 1505, 'CLIENTE': 'ANTONIA ELIANE GOMES BONFIM',
+             'ID_PREFEITURA': None, 'ID_SECRETARIA': None},
+            {'ID_CLIENTE': 9999, 'CLIENTE': 'FILHO DO SETOR',
+             'ID_PREFEITURA': 392, 'ID_SECRETARIA': 1505},
+        ])
+
+        resultado = self.obj._unificar_clientes_repetidos(df)
+
+        self.assertNotIn(1505, resultado['ID_CLIENTE'].tolist())
+        self.assertIn(1176, resultado['ID_CLIENTE'].tolist())
+        self.assertIn(9999, resultado['ID_CLIENTE'].tolist())
+
+    def test_clientes_p_m_do_legado_ficam_bloqueados(self):
+        from config.config import CLIENTES_BLOQUEADOS
+
+        self.assertIn(10453, CLIENTES_BLOQUEADOS)
+        self.assertIn(10454, CLIENTES_BLOQUEADOS)
+        self.assertNotIn(10453, depara_mesclagens_cliente())
+        self.assertNotIn(10454, depara_mesclagens_cliente())
+
 
 class DeparaMesclagemClienteTests(unittest.TestCase):
     def test_depara_aponta_copias_para_o_principal(self):

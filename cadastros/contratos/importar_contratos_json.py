@@ -84,9 +84,28 @@ def _listar_arquivos(raiz: Path):
     if not raiz.is_dir():
         return [], [f'{raiz}: diretório de contratos JSON não existe']
 
+    # A pasta pode vir com nomes de entrega (Alucom, AS, Ip, Moreia). Resolve
+    # cada uma para a chave canônica e recusa duas pastas para a mesma
+    # organização. Pastas auxiliares (_novos, _pendentes, _referencia,
+    # relatorios) e arquivos soltos na raiz são ignorados.
+    encontradas = {}
+    for caminho in sorted(raiz.iterdir()):
+        if not caminho.is_dir():
+            continue
+        organizacao = cj.organizacao_da_pasta(caminho.name)
+        if organizacao is None:
+            continue
+        if organizacao in encontradas:
+            erros.append(
+                f'{caminho}: organização {organizacao} duplicada '
+                f'(já encontrada em {encontradas[organizacao]})'
+            )
+            continue
+        encontradas[organizacao] = caminho
+
     for pasta in cj.PASTAS:
-        diretorio = raiz / pasta
-        if not diretorio.is_dir():
+        diretorio = encontradas.get(pasta)
+        if diretorio is None:
             erros.append(f'{pasta}/: pasta ausente em {raiz}')
             continue
         for caminho in sorted(diretorio.iterdir()):
@@ -158,6 +177,53 @@ def _validar_linhas(linhas, prefixo, erros, avisos):
             avisos.append(f'{campo}: item sem preço ({alias!r})')
 
 
+LIMITE_NOME_CONTRATO = 255
+SEPARADOR_NOME_CONTRATO = ' | '
+
+
+def nome_contrato(contrato):
+    """Nome visível do contrato: ``customer_alias`` + ``name`` + ``recipient_aliases``.
+
+    ``customer_alias`` é a raiz (município/prefeitura), ``name`` o órgão que usa
+    o contrato e ``recipient_aliases`` os destinatários. Nos JSONs da Moreia
+    ``name`` e o alias costumam coincidir e o município só aparece no
+    ``customer_alias``; por isso ele entra primeiro. Componentes já contidos em
+    outro (comparação por ``chave_alias``) não são repetidos — ex.: o
+    ``customer_alias`` some quando o ``name`` já começa com a prefeitura. Como
+    ``contracts.name`` é varchar(255), o que não couber é omitido e devolvido
+    para virar aviso na validação.
+    """
+    valores = [contrato.get('customer_alias'), contrato.get('name')]
+    valores += list(contrato.get('recipient_aliases') or [])
+    valores = [' '.join(str(valor or '').split()) for valor in valores]
+    valores = [valor for valor in valores if valor]
+
+    vistos, base = set(), []
+    for valor in valores:
+        chave = cj.chave_alias(valor)
+        if chave not in vistos:
+            vistos.add(chave)
+            base.append(valor)
+
+    chaves = [cj.chave_alias(valor) for valor in base]
+    final = [
+        valor for indice, valor in enumerate(base)
+        if not any(
+            chaves[indice] != chaves[outro] and chaves[indice] in chaves[outro]
+            for outro in range(len(base))
+        )
+    ]
+
+    partes, omitidos = [], []
+    for valor in final:
+        candidato = SEPARADOR_NOME_CONTRATO.join(partes + [valor])
+        if partes and len(candidato) > LIMITE_NOME_CONTRATO:
+            omitidos.append(valor)
+            continue
+        partes.append(valor)
+    return SEPARADOR_NOME_CONTRATO.join(partes), omitidos
+
+
 def _validar_documento(caminho: Path, pasta: str, documento, erros, avisos):
     rotulo = str(caminho)
     if not isinstance(documento, dict):
@@ -225,6 +291,13 @@ def _validar_documento(caminho: Path, pasta: str, documento, erros, avisos):
         normalizados = [cj.chave_alias(alias) for alias in destinatarios]
         if len(normalizados) != len(set(normalizados)):
             avisos.append(f'{rotulo}: recipient_aliases com alias repetido')
+        _, omitidos = nome_contrato(contrato)
+        if omitidos:
+            avisos.append(
+                f'{rotulo}: nome do contrato limitado a {LIMITE_NOME_CONTRATO} '
+                f'caracteres; {len(omitidos)} alias(es) de destinatário '
+                f'omitido(s): {", ".join(omitidos)}'
+            )
 
     eventos = contrato.get('events')
     if not isinstance(eventos, list) or not eventos:
@@ -305,7 +378,9 @@ def carregar(raiz=cj.RAIZ_PADRAO, ignorar_pendentes=False):
     contratos = []
     chaves = {}
     for caminho in arquivos:
-        pasta = caminho.parent.name
+        # A pasta de entrega pode ser Alucom/AS/Ip/Moreia; usa a chave canônica
+        # para validar o CNPJ e gravar a organização.
+        pasta = cj.organizacao_da_pasta(caminho.parent.name)
         try:
             documento = cj.ler_json(caminho)
         except Exception as exc:
@@ -397,18 +472,28 @@ def _resolver_alias_alvo(por_chave, alias_alvo, org_alvo):
     return None, None
 
 
-def _selecionar_cliente(por_chave, alias, org_id, campo, erros, avisos):
+def _selecionar_cliente(por_chave, alias, org_id, campo, erros, avisos,
+                        contratante=None):
     """Resolve um alias para a linha de customer e a origem da decisão.
 
-    Ordem: de/para da organização, de/para geral, customer da mesma
-    organização, customer único de outra organização. Alias que só existe
-    em outra organização é aceito (há contratos da Moreia com clientes da
-    Alucom), mas fica marcado no relatório.
+    Ordem: de/para por contratante (para desambiguar municípios), de/para da
+    organização, de/para geral, customer da mesma organização, customer único
+    de outra organização. Alias que só existe em outra organização é aceito
+    (há contratos da Moreia com clientes da Alucom), mas fica marcado no
+    relatório.
     """
     chave = cj.chave_alias(alias)
 
-    alvo = cj.DE_PARA_CLIENTES_POR_ORGANIZACAO.get((org_id, chave))
-    origem = 'de_para_org'
+    alvo = None
+    origem = 'sem_cliente'
+    if contratante:
+        alvo = cj.DE_PARA_CLIENTES_POR_CONTRATANTE.get(
+            (cj.chave_alias(contratante), chave)
+        )
+        origem = 'de_para_contratante'
+    if alvo is None:
+        alvo = cj.DE_PARA_CLIENTES_POR_ORGANIZACAO.get((org_id, chave))
+        origem = 'de_para_org'
     if alvo is None:
         alvo = cj.DE_PARA_CLIENTES.get(chave)
         origem = 'de_para'
@@ -480,8 +565,8 @@ def importar(engine, raiz=cj.RAIZ_PADRAO, permitir_reducao=False,
             'Use --incluir-novos depois de revisar.'
         ])
     for caminho in novos:
-        pasta = caminho.parent.name
-        if pasta not in cj.ORGANIZACOES:
+        pasta = cj.organizacao_da_pasta(caminho.parent.name)
+        if pasta is None:
             raise cj.ContratoJsonInvalido([f'{caminho}: organização desconhecida'])
         documento = cj.ler_json(caminho)
         erros = []
@@ -532,9 +617,11 @@ def importar(engine, raiz=cj.RAIZ_PADRAO, permitir_reducao=False,
     for registro in contratos:
         contrato = registro['dados']
         rotulo = str(registro['arquivo'])
+        contratante = contrato['customer_alias']
         linha, origem = _selecionar_cliente(
             mapa_clientes, contrato['customer_alias'],
             registro['org_id'], f'{rotulo}: customer_alias', erros, avisos,
+            contratante=contratante,
         )
         registro['customer_id'] = (
             (linha['parent_id'] or linha['id']) if linha is not None else None
@@ -546,6 +633,7 @@ def importar(engine, raiz=cj.RAIZ_PADRAO, permitir_reducao=False,
             linha, origem = _selecionar_cliente(
                 mapa_clientes, alias, registro['org_id'],
                 f'{rotulo}: recipient_aliases', erros, avisos,
+                contratante=contratante,
             )
             cliente_id = linha['id'] if linha is not None else None
             registrar(registro, 'recipient_aliases', alias, linha, origem,
@@ -605,6 +693,7 @@ def importar(engine, raiz=cj.RAIZ_PADRAO, permitir_reducao=False,
             contrato = registro['dados']
             criado = contrato.get('created_at') or contrato['original_start_date']
             criado = str(criado).replace('T', ' ')[:19]
+            nome_visivel, _ = nome_contrato(contrato)
 
             resultado = conn.execute(text("""
                 INSERT INTO contracts
@@ -615,7 +704,7 @@ def importar(engine, raiz=cj.RAIZ_PADRAO, permitir_reducao=False,
                     (:name, :number, :tipo, :status, :org, :cliente, :objeto,
                      :inicio, :criado, :criado)
             """), {
-                'name': contrato['name'],
+                'name': nome_visivel,
                 'number': contrato['number'],
                 'tipo': cj.TIPOS_CONTRATO[contrato['contract_type']],
                 'status': cj.STATUS_CONTRATO[contrato['contract_status']],
@@ -786,6 +875,8 @@ def executar(eng_novo, eng_legado=None, argumentos_cli=None):
         --incluir-novos       carrega também ``_novos/<ORG>/``
         --permitir-reducao    aceita menos contratos que o banco atual
         --ignorar-pendentes   carrega apesar dos arquivos em ``_pendentes/``
+        --raiz CAMINHO        pasta raiz do lote (padrão: docs/contratos_json)
+        --somente-validar     resolve clientes e grava relatório, sem gravar
     """
     import argparse
 
@@ -794,6 +885,10 @@ def executar(eng_novo, eng_legado=None, argumentos_cli=None):
     parser.add_argument('--permitir-reducao', action='store_true')
     parser.add_argument('--ignorar-pendentes', action='store_true')
     parser.add_argument(
+        '--raiz', default=None,
+        help='pasta raiz do lote de JSONs (padrão: docs/contratos_json)',
+    )
+    parser.add_argument(
         '--somente-validar', action='store_true',
         help='resolve os clientes e grava o relatório, sem tocar nas tabelas',
     )
@@ -801,6 +896,7 @@ def executar(eng_novo, eng_legado=None, argumentos_cli=None):
 
     importar(
         eng_novo,
+        raiz=Path(args.raiz) if args.raiz else cj.RAIZ_PADRAO,
         incluir_novos=args.incluir_novos,
         permitir_reducao=args.permitir_reducao,
         ignorar_pendentes=args.ignorar_pendentes,

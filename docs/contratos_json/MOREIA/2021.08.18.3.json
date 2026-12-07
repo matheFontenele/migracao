@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2021.08.18.3|CONTROLADORIA E OUVIDORIA GERAL",
+    "source_contract_id": null,
+    "number": "2021.08.18.3",
+    "name": "CONTROLADORIA E OUVIDORIA GERAL",
+    "customer_alias": "PREFEITURA MUNICIPAL DO CRATO",
+    "recipient_aliases": [
+      "CONTROLADORIA E OUVIDORIA GERAL"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "SELEÇÃO DE MELHOR PROPOSTA PARA REGISTRO DE PREÇOS VISANDO FUTURA E EVENTUAL CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM SERVIÇOS DE LOCAÇÃO DE EQUIPAMENTOS DE TERMINAL DE MULTI AVALIAÇÃO DESTINADO À PESQUISA DE SATISFAÇÃO NAS DIVERSAS UNIDADES ADMINISTRATIVAS DO MUNICÍPIO DO CRATO-CE",
+    "original_start_date": "2021-08-18",
+    "created_at": "2021-08-18T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - CRATO (DR) - 2022.09.21.4 CONTROLADORIA - COGM.xlsx",
+        "sheet": "2021.08.18.3 COGM",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2021-08-18",
+              "end_date": "2022-08-18",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2022-08-18",
+              "total_amount": 14640.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "Locação mensal de tablete com as seguintes configurações",
+                "description": "Locação mensal de tablete com as seguintes configurações: Tela tipo IPS; Bateria com mínimo de 5.000 mAh; Tela touchscreen de 10 ou 10.1 polegadas, resolução mínima HD; Bluetooth 4.2 ou superior; RAM de, no mínimo, 2GB; Memória interna de, no mínimo, 32GB; Entrada para Sim Card de capacidade expansível mínima de 64GB; Fonte de alimentação bivolt (110~220); Resolução mínima de 1280 x 800 pixels; Configuração mínima de sistema operacional: Android 10; Configuração mínima de processador",
+                "quantity": 10,
+                "price": 99.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-mensal-de-tablete-com-as-seguintes-configuracoes#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.09.21.4 CONTROLADORIA - COGM.xlsx",
+                  "sheet": "2021.08.18.3 COGM",
+                  "row": 11
+                }
+              },
+              {
+                "alias": "Estrutura com 02 componentes",
+                "description": "Estrutura com 02 componentes: Primeiro em posição diagonal para recepcionar proporcionalmente o tablete de 10 ou 10.1 polegadas, voltado para o ângulo visual do usuário; e o segundo será a base reforçada em metalon pintado na cor preta e termoplástico em poliestileno preto mínimo 2mm de espessura, com altura mínima 1,30m e máxima de 1,50m",
+                "quantity": 10,
+                "price": 23.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "estrutura-com-02-componentes#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.09.21.4 CONTROLADORIA - COGM.xlsx",
+                  "sheet": "2021.08.18.3 COGM",
+                  "row": 12
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

@@ -13,9 +13,9 @@ Sem --apply, apenas audita e grava o CSV. Use --export-sql para gerar o SQL
 revisavel de aplicacao manual.
 
 Exemplos:
-    python ajustes/backfill_shipment_movements.py
-    python ajustes/backfill_shipment_movements.py --apply
-    python ajustes/backfill_shipment_movements.py --export-sql ajustes/backfill_shipment_movements.sql
+    python backfill_shipment_movements.py
+    python backfill_shipment_movements.py --apply
+    python backfill_shipment_movements.py --export-sql /tmp/opencode/backfill_shipment_movements.sql
 """
 
 from __future__ import annotations

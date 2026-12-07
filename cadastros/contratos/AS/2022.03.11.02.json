@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "63320667000191",
+    "alias": "AS_SISTEMAS"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "AS_SISTEMAS|2022.03.11.02|SECRETARIA DE SAÚDE",
+    "source_contract_id": null,
+    "number": "2022.03.11.02",
+    "name": "SECRETARIA DE SAÚDE",
+    "customer_alias": "PREFEITURA MUNICIPAL DE GRANJA",
+    "recipient_aliases": [
+      "SECRETARIA DE SAÚDE"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "LOTE II: LOCAÇÃO DE SISTEMA ARMANEZAMENTO (“NUVEM”) GERENCIAMENTO DE BANCO DE DADOS (E-SUS AB PEC) ATENDIMENTO SISTEMAS DA SAUDE.",
+    "original_start_date": "2022-03-11",
+    "created_at": "2022-03-11T00:00:00",
+    "source": [
+      {
+        "file": "AS/PLANILHA - GRANJA (AS) SAÚDE.xlsx",
+        "sheet": "SAÚDE JAN 23",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2022-03-11",
+              "end_date": "2022-12-31",
+              "duration": 10,
+              "max_duration": 10,
+              "max_end_date": "2022-12-31",
+              "total_amount": 57500.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "Prestação de Serviços de computação na modalidade de nuvem pública, no modelo de infraestrutura como serviço, incluindo os serviços de armazenamento, 01 processamento, banco de dados gerenciado e comunicação de dados para utilização no contingenciamento e",
+                "description": "Prestação de Serviços de computação na modalidade de nuvem pública, no modelo de infraestrutura como serviço, incluindo os serviços de armazenamento, 01 processamento, banco de dados gerenciado e comunicação de dados para utilização no contingenciamento e transbordo de aplicações para Banco de Dados do E-SUS AB PEC",
+                "quantity": 1,
+                "price": 5750.0,
+                "months": 10,
+                "occurrence": 0,
+                "lineage_key": "prestacao-de-servicos-de-computacao-na-modalidade-de-nuvem-publica-no-modelo-de-infraestrutura-como-servico-incluindo-os-servicos-de-armazenamento-01-processamento-banco-de-dados-gerenciado-e-comunicacao-de-dados-para-utilizacao-no-contingenciamento-e#0",
+                "source": {
+                  "file": "AS/PLANILHA - GRANJA (AS) SAÚDE.xlsx",
+                  "sheet": "SAÚDE JAN 23",
+                  "row": 11
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

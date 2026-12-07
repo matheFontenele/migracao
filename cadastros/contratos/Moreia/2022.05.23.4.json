@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2022.05.23.4|SECRETARIA MUNICIPAL DO TRAB E DESENV. SOCIAL",
+    "source_contract_id": null,
+    "number": "2022.05.23.4",
+    "name": "SECRETARIA MUNICIPAL DO TRAB E DESENV. SOCIAL",
+    "customer_alias": "PREFEITURA MUNICIPAL DO CRATO",
+    "recipient_aliases": [
+      "SECRETARIA MUNICIPAL DO TRAB E DESENV. SOCIAL"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "CONTRATAÇÃO DE EMPRESA PARA SERVIÇOS DE LOCAÇÕES E MANUTENÇÕES DE EQUIPAMENTOS TÉCNICOS NECESSÁRIOS PARA EXPEDIÇÕES DE CARTEIRAS DE IDENTIDADES NA CASA DO CIDADÃO JUNTO A SECRETARIA MUNICIPAL DE DESENVOLVIMENTO SOCIAL DO CRATO-CE.",
+    "original_start_date": "2022-05-23",
+    "created_at": "2022-05-23T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - CRATO (DR) - 2021.02.26.3 DESENVOLVIMENTO SOCIAL-SMDS.xlsx",
+        "sheet": "2022.05.23.4 SMDS",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2022-05-23",
+              "end_date": "2023-05-23",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2023-05-23",
+              "total_amount": 37296.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "LOCAÇÃO DE COLETOR / CÂMERA FACIAL • SO SUPORTADO: WINDOWS E LINUX; • POSSUIR SDK PARA LINGUAGENS DE PROGRAMAÇÃO C SHARP(C#) E JAVA;• SISTEMA DE LENTES PARA IMAGEM DE ALTA RESOLUÇÃO E SENSIBILIDADE;• CAPTURA DE IMAGEM FACIAL NOS DOCUMENTOS DE IDENTIFICAÇÕ",
+                "description": "LOCAÇÃO DE COLETOR / CÂMERA FACIAL • SO SUPORTADO: WINDOWS E LINUX; • POSSUIR SDK PARA LINGUAGENS DE PROGRAMAÇÃO C SHARP(C#) E JAVA;• SISTEMA DE LENTES PARA IMAGEM DE ALTA RESOLUÇÃO E SENSIBILIDADE;• CAPTURA DE IMAGEM FACIAL NOS DOCUMENTOS DE IDENTIFICAÇÕES, NOS PADRÕES ICAO E ISO;• FUNÇÕES GERENCIADAS 100% VIA SOFTWARE;• FUNÇÃO DE FACE DETECTION;• SISTEMA DE TRAVAMENTO ANTIFURTO;• INTEGRAÇÃO COM FLASH EXTERNO INTELIGENTE COM LÂMPADAS TIPO XÊNON;• ALIMENTAÇÃO E CONTROLE DO FLASH 100% PELA CÂMERA;• SISTEMA DE FIXAÇÃO COMPATÍVEL COM TRIPÉS PADRÃO DE MERCADO;• ALIMENTAÇÃO E COMUNICAÇÃO DA CÂMERA E FLASH 100% VIA USB 2.0;• ACESSÓRIOS PARA FIXAÇÃO EM MESAS, BANCADAS OU SUPORTE DE HASTE MÓVEL;• SENSOR DE IMAGEM COM TECNOLOGIA CMOS (COMPLEMENTARY METAL OXIDE SEMICONDUCTOR);• SENSOR DE IMAGEM COM 10M - MILHÕES DE PIXELS EFETIVOS;• RESOLUÇÃO MEGA PIXEL;• FILTRO DE IR (INFRA VERMELHO);• FOCO AUTOMÁTICO ENTRE 50 E 150 CM DE DISTÂNCIA;• IRIS E ÂNGULO DE ABERTURA FIXOS;• TEMPO DE EXPOSIÇÃO (SHUTTER): 1S – 1/250S;• CONTROLE DE ISO: 80 – 11200 E PERSONALIZADO;• BALANÇO DE BRANCO (WB): AUTOMÁTICO E PERSONALIZADO;• LIVE PREVIEW: 15 FPS (FRAMES POR SEGUNDO);• COMUNICAÇÃO E ALIMENTAÇÃO VIA USB 2.0 (HIGH-SPEED);• MUFLA DE PROTEÇÃO FABRICADO COM MATERIAIS RESISTENTES PARA EVITAR QUEBRA NAS JUNÇÕES DO CABO;• CABO COM 180 CENTÍMETROS COMPRIMENTO;• COMPOSTO POR DUAS LÂMPADAS LATERAIS, TIPO XÊNON, E COM DIFUSORES DE LUZ;• TECNOLOGIA MICRO CONTROLADA QUE PERMITE O CONTROLE DE INTENSIDADE DE LUZ VIA SDK;• TEMPO DE CARREGAMENTO DO FLASH INFERIOR A 15 SEGUNDOS;• CONECTOR DE ALIMENTAÇÃO E COMUNICAÇÃO COM A CÂMERA VIA CONTATO SECO E DE FÁCIL ENCAIXE;• ACIONAMENTO E DISPARO AUTOMÁTICO TIPO SENSOR FOTO ACOPLADO;• ENCAIXE PARA ACOPLAR CABO DE Serviço 04 48 R$ 399,00 R$ 19.152,00 SEGURANÇA;• ALIMENTAÇÃO 100% VIA CÂMERA;DO TIPO AKIYAMA AKYSCAM",
+                "quantity": 4,
+                "price": 399.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-coletor-camera-facial-so-suportado-windows-e-linux-possuir-sdk-para-linguagens-de-programacao-c-sharp-c-e-java-sistema-de-lentes-para-imagem-de-alta-resolucao-e-sensibilidade-captura-de-imagem-facial-nos-documentos-de-identificaco#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.02.26.3 DESENVOLVIMENTO SOCIAL-SMDS.xlsx",
+                  "sheet": "2022.05.23.4 SMDS",
+                  "row": 11
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE COLETOR / PAD DE ASSINATURA • SO SUPORTADO: WINDOWS E LINUX; • POSSUIR SDK PARA LINGUAGENS DE PROGRAMAÇÃO C SHARP(C#) E JAVA;• CPU: ARM9~400MHZ;• MEMÓRIA: SDRAM 64MBYTE, NAND FLASH 128MBYTE;• DIMENSÃO: 150(L)MM * 115(P) * 25(A)MM;• PESO: 290G;•",
+                "description": "LOCAÇÃO DE COLETOR / PAD DE ASSINATURA • SO SUPORTADO: WINDOWS E LINUX; • POSSUIR SDK PARA LINGUAGENS DE PROGRAMAÇÃO C SHARP(C#) E JAVA;• CPU: ARM9~400MHZ;• MEMÓRIA: SDRAM 64MBYTE, NAND FLASH 128MBYTE;• DIMENSÃO: 150(L)MM * 115(P) * 25(A)MM;• PESO: 290G;• MODO LCD: 4.3” TFT COLOR LCD & LED BACKLIGHT;• RESOLUÇÃO LCD: 480(H) * 272(V) PONTOS;• TAMANHO DA TELA LCD: 95MM * 55MM;• DIREÇÃO DE VISUALIZAÇÃO: 6 HORAS~180º• OS: RTOS• TIPO DA CANETA: THREAD URETHANE SPRING-LOADED STYLUS• TIPO DO PAINEL DE TOQUE: ITO 4- TOUCH PAD RESISTIVO, REVESTIMENTO DURO ANTI-REFLEXO • TAMANHO DO PAINEL DE TOQUE: 105MM * 65MM• RESOLUÇÃO: 400DPI• INTERFACE: USB 2.0 1CH, SERIAL 1 CH• ENERGIA: +5.0V 400MA / 1A• ENTRADA DE ENERGIA: PORTA USB OU ADAPTADOR DE CORRENTE DC• CABO USB: 2 METROS, COM EXTENSOR;• TEMP. DE OPERAÇÃO: -10~+60ºC; • TEMP. DE ESTOCAGEM: -20~+70ºC;• CERTIFICAÇÃO: KCCDO TIPO PAD MIP - MSP 4300.",
+                "quantity": 4,
+                "price": 179.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-coletor-pad-de-assinatura-so-suportado-windows-e-linux-possuir-sdk-para-linguagens-de-programacao-c-sharp-c-e-java-cpu-arm9-400mhz-memoria-sdram-64mbyte-nand-flash-128mbyte-dimensao-150-l-mm-115-p-25-a-mm-peso-290g#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.02.26.3 DESENVOLVIMENTO SOCIAL-SMDS.xlsx",
+                  "sheet": "2022.05.23.4 SMDS",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE COLETOR DIGITAL • SO SUPORTADO: WINDOWS 7",
+                "description": "LOCAÇÃO DE COLETOR DIGITAL • SO SUPORTADO: WINDOWS 7, WINDOWS 8.X, WINDOWS SERVER, WINDOWS MOBILE 6.5, LINUX, ANDROID 4.0 (OU SUPERIOR) • POSSUIR SDK PARA LINGUAGENS DE PROGRAMAÇÃO C SHARP(C#) E JAVA;• COLETAR ATÉ 4 DEDOS POUSADOS (4:4:2) E TAMBÉM DE MODO ROLADO DE FORMA SEPARADA;• RESLOLUÇÃO 500 PPI• TAMANHO DO CILINDRO: 3.5” (W) X 3.15” (H) / 88.9 MM (W) X 80.01 MM (H)• ÁREA DE CAPTURA: 3.2” (W) X 3.0” (H) / 81.28 MM (W) X 76.3 MM (H)• ESCALA DE CINZAS: ESCALA DINÂMICA DE 256 TONS DE CINZA• TAMANHO DA IMAGEM: 1600 (W) X 1500 (H) PIXELS• FORMATOS DE IMAGENS SUPORTADOS: RAW, JPEG2000, BMP, PNG, WSQ• TAMANHO FÍSICO DO ESCÂNER: 4.5” X 5.2” X 3.3” /114.3 MM X 132.08 MM X 83.83 MM• INTERFACE: USB 2.0• ESPEC.O DA CERTIFICAÇÃO DA USB: USB-IF USB.ORG• NÍVEL DA USB: 4.40V – 5.25V• SEGURANÇA DO EQUIPAMENTO: IEC 60950-1• PESO DO PRODUTO: 725 GRAMAS / 1.6 LBS (SEM INCLUIR O CABO)• CONSUMO DE ENERGIA: <300MA DURANTE O MODO DE VARREDURA COMPLETA• DESCARGA ELÉTRICA / DESCARGA DE CONTATO: DE ACORDO COM IEC 61000-4-2• TEMPERATURA DE OPERAÇÃO: -10°C ~ +55°C / 14°F ~ 131°F• UMIDADE: 30~85% RH < 40°C / 104°F (SEMCONDENSAÇÃO)• TEMPERATURA DE ARMAZENAGEM: -30°C ~ +60°C / - 22°F ~ 140°F• ROHS CERTIFICADO: DERETIVA ROHS 2002/95/EC• PROTEÇÃO DA ENTRADA: JATO DE ÁGUA DIRETO, SEM ENTRADA DE POEIRA OU SUJEIRA, IP65 DA MOLDURA PARA A PELÍCULA• DURABILIDADE DA SUPERFÍCIE: MIL-C-675C 4.5010, MIL-STD-810F• CERTIFICAÇÃO DO FBI: APÊNDICE F DO FBI, PIV, FIPS 201, FAP 60DO TIPO KOJAK.",
+                "quantity": 4,
+                "price": 199.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-coletor-digital-so-suportado-windows-7#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2021.02.26.3 DESENVOLVIMENTO SOCIAL-SMDS.xlsx",
+                  "sheet": "2022.05.23.4 SMDS",
+                  "row": 13
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

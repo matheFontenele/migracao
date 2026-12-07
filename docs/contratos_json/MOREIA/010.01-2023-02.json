@@ -1,0 +1,997 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|010.01/2023-02|MUNICÍPIO DE CEDRO - SECRETARIA DE SAÚDE",
+    "source_contract_id": null,
+    "number": "010.01/2023-02",
+    "name": "MUNICÍPIO DE CEDRO - SECRETARIA DE SAÚDE",
+    "customer_alias": "MUNICÍPIO DE CEDRO",
+    "recipient_aliases": [
+      "SECRETARIA DE SAÚDE"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "EM_ANDAMENTO",
+    "object": "ADESÃO A ATA DE REGISTRO DE PREÇOS Nº 11/2022 – SRP DO PREGÃO ELETRÔNICO Nº PREGÃO ELETRÔNICO N° 11.2022- PERP CUJO OBJETO É O REGISTRO DE PREÇOS PARA FUTURAS E EVENTUAIS CONTRATAÇÕES DE SERVIÇOS DE LOCAÇÃO DE EQUIPAMENTOS DE INFORMÁTICA, COM MANUNTENÇÃO PREVENTIVA E CORRETIVA IN-LOCO, JUNTO AS DIVERSAS SECRETARIAS DO MUNICIPIO DE ICÓ/CE, DESTINADOS A SECRETARIA DE SAÚDE DO MUNICÍPIO DE CEDRO/CE.",
+    "original_start_date": "2023-10-10",
+    "created_at": "2023-10-10T00:00:00",
+    "source": [
+      {
+        "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+        "sheet": "SAÚDE OUT26",
+        "row": 6
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2023-10-10",
+              "end_date": "2024-10-10",
+              "duration": 12,
+              "max_duration": 24,
+              "max_end_date": "2025-10-10",
+              "total_amount": 2048968.32,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "MICROCOMPUTADOR TIPO I",
+                "description": "MICROCOMPUTADOR TIPO I - ESPECIFICAÇÕES MÍNIMAS: Desktop I7 Ou AMD Ryzen7, Memória 8GB, HD 1TB Ou 480GB SSD, Monitor 18,5\", Windows 10 Ou Superior, Teclado USB/PS2, Mouse USB/PS2.",
+                "quantity": 20,
+                "price": 423.89,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR TIPO II",
+                "description": "MICROCOMPUTADOR TIPO II - ESPECIFICAÇÕES MÍNIMAS: Desktop I5 Ou AMD Ryzen5, Memória 4GB, HD 500GB Ou 240 SSD, Monitor 17\", Windows 10 Ou Superior, Teclado USB/PS2, Mouse USB/PS2",
+                "quantity": 200,
+                "price": 245.41,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-ii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR TIPO III",
+                "description": "MICROCOMPUTADOR TIPO III - ESPECIFICAÇÕES MÍNIMAS: Desktop I3 Ou AMD Ryzen3. Memória 4GB, HD 500GB Ou 120 SSD. Monitor 17\", Windows 10 Ou Superior, Teclado USB/PS2, Mouse USB/PS2.",
+                "quantity": 30,
+                "price": 192.06,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-iii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 14
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR TIPO IV",
+                "description": "MICROCOMPUTADOR TIPO IV - ESPECIFICAÇÕES MÍNIMAS: Micro ALL IN ONE I7 Ou AMD Ryzen7, Memória 8GB. HD 1TB, monitor, 21” Teclado E Mouse Sem Fio, Windows 10 Ou Superior.",
+                "quantity": 10,
+                "price": 686.76,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-iv#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 15
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR TIPO V",
+                "description": "MICROCOMPUTADOR TIPO V - ESPECIFICAÇÕES MÍNIMAS: Micro ALL IN ONE Celeron Ou AMD, Memória 4GB. HD 500GB. Monitor 21“Teclado E Mouse Com Fio, Windows 10 Ou Superior",
+                "quantity": 1,
+                "price": 324.95,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-v#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 16
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR TIPO VI",
+                "description": "MICROCOMPUTADOR TIPO VI - ESPECIFICAÇÕES MÍNIMAS: Servidor Mínimo 3.7ghz - 16GB Ram - Suporte Para Raid - Conexões SATA - USB - PCI - Mínimo 2 Hd 1TB - Rede 10/100/1000 - Placa Gráfica Mínimo 2gb - Monitor 15”.",
+                "quantity": 1,
+                "price": 477.24,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-vi#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 17
+                }
+              },
+              {
+                "alias": "NOTEBOOK TIPO I",
+                "description": "NOTEBOOK TIPO I - ESPECIFICAÇÕES MÍNIMAS: Notebook I7 Ou AMD Ryzen7. Memória 8GB. HD 1TB. Tela 15\", Windows 10 Ou Superior",
+                "quantity": 12,
+                "price": 562.6,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notebook-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 18
+                }
+              },
+              {
+                "alias": "NOTEBOOK TIPO II",
+                "description": "NOTEBOOK TIPO II - ESPECIFICAÇÕES MÍNIMAS: Notebook I5 Ou AMD Ryzen5, Memória 4GB HD 1TB. Tela 14”, Windows 10 Ou Superior.",
+                "quantity": 14,
+                "price": 369.57,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notebook-tipo-ii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 19
+                }
+              },
+              {
+                "alias": "NOTEBOOK TIPO III",
+                "description": "NOTEBOOK TIPO III - ESPECIFICAÇÕES MÍNIMAS: Notebook I3 Ou AMD Ryzen3, Memória 4GB, HD 500GB. Tela 14”, Windows 10 Ou Superior.",
+                "quantity": 6,
+                "price": 290.03,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notebook-tipo-iii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 20
+                }
+              },
+              {
+                "alias": "IMPRESSORA TIPO I",
+                "description": "IMPRESSORA TIPO I - ESPECIFICAÇÕES MÍNIMAS: Multifuncional (Impressão, Cópia E Digitalização) Laser Monocromática, Tamanho A4, Velocidade 30ppm. Resolução 600x600dpi. Franquia De Impressão Ou Cópia De 5000 Páginas/Mês Por Equipamento. Incluindo O Abastecimento De Tonner.",
+                "quantity": 100,
+                "price": 362.51,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 21
+                }
+              },
+              {
+                "alias": "IMPRESSORA TIPO III",
+                "description": "IMPRESSORA TIPO III - ESPECIFICAÇÕES MÍNIMAS: Multifuncional (Impressão, Cópia E Digitalização) Jato De Tinta A4 Com Bulk Ink, Resolução 4800x1200dpi, Wifi - Franquia De Duas Recargas De Tinta/Mês Por Equipamento.",
+                "quantity": 20,
+                "price": 166.84,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-tipo-iii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 22
+                }
+              },
+              {
+                "alias": "IMPRESSORA TIPO IV",
+                "description": "IMPRESSORA TIPO IV - ESPECIFICAÇÕES MÍNIMAS: Multifuncional (Impressão, Cópia E Digitalização) Jato De Tinta A3 Bulk Ink Ou Bolsa De Tinta Resolução Mínima 4800x1200dpi Wifi - Franquia De Duas Recargas De Tinta Mês.",
+                "quantity": 6,
+                "price": 433.59,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-tipo-iv#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 23
+                }
+              },
+              {
+                "alias": "IMPRESSORA TIPO V",
+                "description": "IMPRESSORA TIPO V - ESPECIFICAÇÕES MÍNIMAS: Multifuncional Laser A3, Color Velocidade 20ppm, Resolução 1200x1200dpi - Franquia De Impressão De 5000 Páginas/Mês No Formato A3 Por Equipamento",
+                "quantity": 3,
+                "price": 1435.6,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-tipo-v#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 24
+                }
+              },
+              {
+                "alias": "Impressora Tipo VI",
+                "description": "Impressora Tipo VI - Especificações Mínimas: Plotter Colorido 24 Polegadas Resolução 1200x1200dpi ■ Franquia De Impressão De 2000 Páginas/Mês No Formato A1, Por Equipamento.",
+                "quantity": 1,
+                "price": 1658.7,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-tipo-vi#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 25
+                }
+              },
+              {
+                "alias": "IMPRESSORA TIPO VII",
+                "description": "IMPRESSORA TIPO VII - ESPECIFICAÇÕES MÍNIMAS: Duplicador Monocromático Digital Mínimo 90PPM Resolução 300x300dpi - Franquia De Impressão De 300.000 Páginas/Mês Por Equipamento.",
+                "quantity": 2,
+                "price": 2221.3,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-tipo-vii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 26
+                }
+              },
+              {
+                "alias": "MONITOR TIPO I",
+                "description": "MONITOR TIPO I - ESPECIFICAÇÕES MÍNIMAS: Tela LCD 23” Polegadas",
+                "quantity": 2,
+                "price": 97.97,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "monitor-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 27
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO I",
+                "description": "COMPONENTE TIPO I - ESPECIFICAÇÕES MÍNIMAS: No break 3000 VA",
+                "quantity": 10,
+                "price": 213.4,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 33
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO II",
+                "description": "COMPONENTE TIPO II - ESPECIFICAÇÕES MÍNIMAS: No break 2000 VA",
+                "quantity": 9,
+                "price": 115.43,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-ii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 34
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO III",
+                "description": "COMPONENTE TIPO III - ESPECIFICAÇÕES MÍNIMAS: No break 1200 VA",
+                "quantity": 100,
+                "price": 71.3,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-iii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 35
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO IV",
+                "description": "COMPONENTE TIPO IV - ESPECIFICAÇÕES MÍNIMAS: No break 700 VA",
+                "quantity": 100,
+                "price": 45.11,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-iv#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 36
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO V",
+                "description": "COMPONENTE TIPO V - ESPECIFICAÇÕES MÍNIMAS: Estabilizador potência 300va, 4 saídas, entrada bivolt 110/220v, saída 110v",
+                "quantity": 69,
+                "price": 20.37,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-v#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 37
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO VI",
+                "description": "COMPONENTE TIPO VI - ESPECIFICAÇÕES MÍNIMAS: Switch 48 portas gerenciável",
+                "quantity": 4,
+                "price": 300.7,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-vi#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 38
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO VII",
+                "description": "COMPONENTE TIPO VII - ESPECIFICAÇÕES MÍNIMAS: Switch 48 portas não gerenciável",
+                "quantity": 10,
+                "price": 217.28,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-vii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 39
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO VIII",
+                "description": "COMPONENTE TIPO VIII - ESPECIFICAÇÕES MÍNIMAS: Switch 16 portas gerenciável.",
+                "quantity": 40,
+                "price": 58.2,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-viii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 40
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO IX",
+                "description": "COMPONENTE TIPO IX - ESPECIFICAÇÕES MÍNIMAS: Switch 8 portas.",
+                "quantity": 20,
+                "price": 16.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-ix#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 41
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO X",
+                "description": "COMPONENTE TIPO X - ESPECIFICAÇÕES MÍNIMAS: Access point indoor banda dupla mínimo 1750 Mbps,",
+                "quantity": 7,
+                "price": 101.85,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-x#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 42
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO XI",
+                "description": "COMPONENTE TIPO XI - ESPECIFICAÇÕES MÍNIMAS: Repetidor Wifi Amplificador De Sinal mínimo 2800m.",
+                "quantity": 10,
+                "price": 41.71,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-xi#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 43
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO XII",
+                "description": "COMPONENTE TIPO XII - ESPECIFICAÇÕES MÍNIMAS: HD Externo portátil 2TB.",
+                "quantity": 8,
+                "price": 33.41,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-xii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 44
+                }
+              },
+              {
+                "alias": "PROJETOR TIPO I",
+                "description": "PROJETOR TIPO I - ESPECIFICAÇÕES MÍNIMAS: Projetor Multimídia 2.500 lumens.",
+                "quantity": 8,
+                "price": 214.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "projetor-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 45
+                }
+              },
+              {
+                "alias": "SCANNER TIPO I",
+                "description": "SCANNER TIPO I - ESPECIFICAÇÕES MÍNIMAS: Scanner de mesa A4, 40PPM duplex.",
+                "quantity": 10,
+                "price": 208.6,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "scanner-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 46
+                }
+              },
+              {
+                "alias": "SCANNER TIPO II",
+                "description": "SCANNER TIPO II - ESPECIFICAÇÕES MÍNIMAS: Scanner de mesa A3 mínimo 40PPM duplex.",
+                "quantity": 1,
+                "price": 1328.9,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "scanner-tipo-ii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 47
+                }
+              },
+              {
+                "alias": "TABLET",
+                "description": "TABLET- ESPECIFICAÇÕES MÍNIMAS: Sistema Operacional Android: Processador Quad Core 1.3GHz; tipo de tela Lcd tft; display 7'; resolução 1280x800; conexão wi-fi; memória interna 8gb; expansivo microsd até 32gb: memória ram 1,5gb: câmera traseira 5mp; câmera frontal 2mp; localização via gps; conexão bluetooth v4; conexão USB versão 2.0. 200",
+                "quantity": 30,
+                "price": 145.5,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "tablet#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 48
+                }
+              },
+              {
+                "alias": "PAINEL TIPO I",
+                "description": "PAINEL TIPO I- ESPECIFICAÇÕES MÍNIMAS: TV LCD com tela retro iluminada por LED - Smart TV, Processador Duo Core, no mínimo 42 polegadas, interface de vídeo, Brilho 224 cd/m2, 3 Portas HDMI, leitor de mídia 1 porta USB, resolução do visor 1920x1080. formato do visor 1080p (Full HD), conectividade Wi-fi-Lan, 2 alto falantes, sintonizador de TV Digital IsDB-T. 08",
+                "quantity": 1,
+                "price": 165.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "painel-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 49
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      },
+      {
+        "sequence": 2,
+        "additives": [
+          {
+            "type": "ADITIVO_DE_PRAZO",
+            "info": {
+              "start_date": "2024-10-10",
+              "end_date": "2025-10-10",
+              "duration": 12,
+              "max_duration": 24,
+              "max_end_date": "2025-10-10",
+              "total_amount": 2048968.32,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "MICROCOMPUTADOR TIPO I",
+                "description": "MICROCOMPUTADOR TIPO I - ESPECIFICAÇÕES MÍNIMAS: Desktop I7 Ou AMD Ryzen7, Memória 8GB, HD 1TB Ou 480GB SSD, Monitor 18,5\", Windows 10 Ou Superior, Teclado USB/PS2, Mouse USB/PS2.",
+                "quantity": 20,
+                "price": 423.89,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR TIPO II",
+                "description": "MICROCOMPUTADOR TIPO II - ESPECIFICAÇÕES MÍNIMAS: Desktop I5 Ou AMD Ryzen5, Memória 4GB, HD 500GB Ou 240 SSD, Monitor 17\", Windows 10 Ou Superior, Teclado USB/PS2, Mouse USB/PS2",
+                "quantity": 200,
+                "price": 245.41,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-ii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR TIPO III",
+                "description": "MICROCOMPUTADOR TIPO III - ESPECIFICAÇÕES MÍNIMAS: Desktop I3 Ou AMD Ryzen3. Memória 4GB, HD 500GB Ou 120 SSD. Monitor 17\", Windows 10 Ou Superior, Teclado USB/PS2, Mouse USB/PS2.",
+                "quantity": 30,
+                "price": 192.06,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-iii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 14
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR TIPO IV",
+                "description": "MICROCOMPUTADOR TIPO IV - ESPECIFICAÇÕES MÍNIMAS: Micro ALL IN ONE I7 Ou AMD Ryzen7, Memória 8GB. HD 1TB, monitor, 21” Teclado E Mouse Sem Fio, Windows 10 Ou Superior.",
+                "quantity": 10,
+                "price": 686.76,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-iv#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 15
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR TIPO V",
+                "description": "MICROCOMPUTADOR TIPO V - ESPECIFICAÇÕES MÍNIMAS: Micro ALL IN ONE Celeron Ou AMD, Memória 4GB. HD 500GB. Monitor 21“Teclado E Mouse Com Fio, Windows 10 Ou Superior",
+                "quantity": 1,
+                "price": 324.95,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-v#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 16
+                }
+              },
+              {
+                "alias": "MICROCOMPUTADOR TIPO VI",
+                "description": "MICROCOMPUTADOR TIPO VI - ESPECIFICAÇÕES MÍNIMAS: Servidor Mínimo 3.7ghz - 16GB Ram - Suporte Para Raid - Conexões SATA - USB - PCI - Mínimo 2 Hd 1TB - Rede 10/100/1000 - Placa Gráfica Mínimo 2gb - Monitor 15”.",
+                "quantity": 1,
+                "price": 477.24,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-tipo-vi#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 17
+                }
+              },
+              {
+                "alias": "NOTEBOOK TIPO I",
+                "description": "NOTEBOOK TIPO I - ESPECIFICAÇÕES MÍNIMAS: Notebook I7 Ou AMD Ryzen7. Memória 8GB. HD 1TB. Tela 15\", Windows 10 Ou Superior",
+                "quantity": 12,
+                "price": 562.6,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notebook-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 18
+                }
+              },
+              {
+                "alias": "NOTEBOOK TIPO II",
+                "description": "NOTEBOOK TIPO II - ESPECIFICAÇÕES MÍNIMAS: Notebook I5 Ou AMD Ryzen5, Memória 4GB HD 1TB. Tela 14”, Windows 10 Ou Superior.",
+                "quantity": 14,
+                "price": 369.57,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notebook-tipo-ii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 19
+                }
+              },
+              {
+                "alias": "NOTEBOOK TIPO III",
+                "description": "NOTEBOOK TIPO III - ESPECIFICAÇÕES MÍNIMAS: Notebook I3 Ou AMD Ryzen3, Memória 4GB, HD 500GB. Tela 14”, Windows 10 Ou Superior.",
+                "quantity": 6,
+                "price": 290.03,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notebook-tipo-iii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 20
+                }
+              },
+              {
+                "alias": "IMPRESSORA TIPO I",
+                "description": "IMPRESSORA TIPO I - ESPECIFICAÇÕES MÍNIMAS: Multifuncional (Impressão, Cópia E Digitalização) Laser Monocromática, Tamanho A4, Velocidade 30ppm. Resolução 600x600dpi. Franquia De Impressão Ou Cópia De 5000 Páginas/Mês Por Equipamento. Incluindo O Abastecimento De Tonner.",
+                "quantity": 100,
+                "price": 362.51,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 21
+                }
+              },
+              {
+                "alias": "IMPRESSORA TIPO III",
+                "description": "IMPRESSORA TIPO III - ESPECIFICAÇÕES MÍNIMAS: Multifuncional (Impressão, Cópia E Digitalização) Jato De Tinta A4 Com Bulk Ink, Resolução 4800x1200dpi, Wifi - Franquia De Duas Recargas De Tinta/Mês Por Equipamento.",
+                "quantity": 20,
+                "price": 166.84,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-tipo-iii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 22
+                }
+              },
+              {
+                "alias": "IMPRESSORA TIPO IV",
+                "description": "IMPRESSORA TIPO IV - ESPECIFICAÇÕES MÍNIMAS: Multifuncional (Impressão, Cópia E Digitalização) Jato De Tinta A3 Bulk Ink Ou Bolsa De Tinta Resolução Mínima 4800x1200dpi Wifi - Franquia De Duas Recargas De Tinta Mês.",
+                "quantity": 6,
+                "price": 433.59,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-tipo-iv#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 23
+                }
+              },
+              {
+                "alias": "IMPRESSORA TIPO V",
+                "description": "IMPRESSORA TIPO V - ESPECIFICAÇÕES MÍNIMAS: Multifuncional Laser A3, Color Velocidade 20ppm, Resolução 1200x1200dpi - Franquia De Impressão De 5000 Páginas/Mês No Formato A3 Por Equipamento",
+                "quantity": 3,
+                "price": 1435.6,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-tipo-v#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 24
+                }
+              },
+              {
+                "alias": "Impressora Tipo VI",
+                "description": "Impressora Tipo VI - Especificações Mínimas: Plotter Colorido 24 Polegadas Resolução 1200x1200dpi ■ Franquia De Impressão De 2000 Páginas/Mês No Formato A1, Por Equipamento.",
+                "quantity": 1,
+                "price": 1658.7,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-tipo-vi#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 25
+                }
+              },
+              {
+                "alias": "IMPRESSORA TIPO VII",
+                "description": "IMPRESSORA TIPO VII - ESPECIFICAÇÕES MÍNIMAS: Duplicador Monocromático Digital Mínimo 90PPM Resolução 300x300dpi - Franquia De Impressão De 300.000 Páginas/Mês Por Equipamento.",
+                "quantity": 2,
+                "price": 2221.3,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-tipo-vii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 26
+                }
+              },
+              {
+                "alias": "MONITOR TIPO I",
+                "description": "MONITOR TIPO I - ESPECIFICAÇÕES MÍNIMAS: Tela LCD 23” Polegadas",
+                "quantity": 2,
+                "price": 97.97,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "monitor-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 27
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO I",
+                "description": "COMPONENTE TIPO I - ESPECIFICAÇÕES MÍNIMAS: No break 3000 VA",
+                "quantity": 10,
+                "price": 213.4,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 33
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO II",
+                "description": "COMPONENTE TIPO II - ESPECIFICAÇÕES MÍNIMAS: No break 2000 VA",
+                "quantity": 9,
+                "price": 115.43,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-ii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 34
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO III",
+                "description": "COMPONENTE TIPO III - ESPECIFICAÇÕES MÍNIMAS: No break 1200 VA",
+                "quantity": 100,
+                "price": 71.3,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-iii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 35
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO IV",
+                "description": "COMPONENTE TIPO IV - ESPECIFICAÇÕES MÍNIMAS: No break 700 VA",
+                "quantity": 100,
+                "price": 45.11,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-iv#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 36
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO V",
+                "description": "COMPONENTE TIPO V - ESPECIFICAÇÕES MÍNIMAS: Estabilizador potência 300va, 4 saídas, entrada bivolt 110/220v, saída 110v",
+                "quantity": 69,
+                "price": 20.37,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-v#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 37
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO VI",
+                "description": "COMPONENTE TIPO VI - ESPECIFICAÇÕES MÍNIMAS: Switch 48 portas gerenciável",
+                "quantity": 4,
+                "price": 300.7,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-vi#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 38
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO VII",
+                "description": "COMPONENTE TIPO VII - ESPECIFICAÇÕES MÍNIMAS: Switch 48 portas não gerenciável",
+                "quantity": 10,
+                "price": 217.28,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-vii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 39
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO VIII",
+                "description": "COMPONENTE TIPO VIII - ESPECIFICAÇÕES MÍNIMAS: Switch 16 portas gerenciável.",
+                "quantity": 40,
+                "price": 58.2,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-viii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 40
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO IX",
+                "description": "COMPONENTE TIPO IX - ESPECIFICAÇÕES MÍNIMAS: Switch 8 portas.",
+                "quantity": 20,
+                "price": 16.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-ix#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 41
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO X",
+                "description": "COMPONENTE TIPO X - ESPECIFICAÇÕES MÍNIMAS: Access point indoor banda dupla mínimo 1750 Mbps,",
+                "quantity": 7,
+                "price": 101.85,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-x#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 42
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO XI",
+                "description": "COMPONENTE TIPO XI - ESPECIFICAÇÕES MÍNIMAS: Repetidor Wifi Amplificador De Sinal mínimo 2800m.",
+                "quantity": 10,
+                "price": 41.71,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-xi#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 43
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO XII",
+                "description": "COMPONENTE TIPO XII - ESPECIFICAÇÕES MÍNIMAS: HD Externo portátil 2TB.",
+                "quantity": 8,
+                "price": 33.41,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-xii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 44
+                }
+              },
+              {
+                "alias": "PROJETOR TIPO I",
+                "description": "PROJETOR TIPO I - ESPECIFICAÇÕES MÍNIMAS: Projetor Multimídia 2.500 lumens.",
+                "quantity": 8,
+                "price": 214.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "projetor-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 45
+                }
+              },
+              {
+                "alias": "SCANNER TIPO I",
+                "description": "SCANNER TIPO I - ESPECIFICAÇÕES MÍNIMAS: Scanner de mesa A4, 40PPM duplex.",
+                "quantity": 10,
+                "price": 208.6,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "scanner-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 46
+                }
+              },
+              {
+                "alias": "SCANNER TIPO II",
+                "description": "SCANNER TIPO II - ESPECIFICAÇÕES MÍNIMAS: Scanner de mesa A3 mínimo 40PPM duplex.",
+                "quantity": 1,
+                "price": 1328.9,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "scanner-tipo-ii#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 47
+                }
+              },
+              {
+                "alias": "TABLET",
+                "description": "TABLET- ESPECIFICAÇÕES MÍNIMAS: Sistema Operacional Android: Processador Quad Core 1.3GHz; tipo de tela Lcd tft; display 7'; resolução 1280x800; conexão wi-fi; memória interna 8gb; expansivo microsd até 32gb: memória ram 1,5gb: câmera traseira 5mp; câmera frontal 2mp; localização via gps; conexão bluetooth v4; conexão USB versão 2.0. 200",
+                "quantity": 30,
+                "price": 145.5,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "tablet#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 48
+                }
+              },
+              {
+                "alias": "PAINEL TIPO I",
+                "description": "PAINEL TIPO I- ESPECIFICAÇÕES MÍNIMAS: TV LCD com tela retro iluminada por LED - Smart TV, Processador Duo Core, no mínimo 42 polegadas, interface de vídeo, Brilho 224 cd/m2, 3 Portas HDMI, leitor de mídia 1 porta USB, resolução do visor 1920x1080. formato do visor 1080p (Full HD), conectividade Wi-fi-Lan, 2 alto falantes, sintonizador de TV Digital IsDB-T. 08",
+                "quantity": 1,
+                "price": 165.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "painel-tipo-i#0",
+                "source": {
+                  "file": "CEDRO/PLANILHA - SAÚDE (DR).xlsx",
+                  "sheet": "SAÚDE OUT26",
+                  "row": 49
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

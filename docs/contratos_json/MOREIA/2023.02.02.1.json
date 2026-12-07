@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2023.02.02.1|SECRETARIA DE ESPORTE E JUVENTUDE",
+    "source_contract_id": null,
+    "number": "2023.02.02.1",
+    "name": "SECRETARIA DE ESPORTE E JUVENTUDE",
+    "customer_alias": "PREFEITURA MUNICIPAL DO CRATO",
+    "recipient_aliases": [
+      "SECRETARIA DE ESPORTE E JUVENTUDE"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "SELEÇÃO DE MELHOR PROPOSTA PARA REGISTRO DE PREÇOS VISANDO FUTURA E EVENTUAL CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM SERVIÇOS DE LOCAÇÃO DE EQUIPAMENTOS DE INFORMÁTICA, INCLUINDO DISTRIBUIÇÃO E INSTALAÇÃO, SUPORTE, ASSISTÊNCIA TÉCNICA E MANUTENÇÃO PREVENTIVA E CORRETIVA IN-LOCO NA SEDE E ZONA RURAL, REPOSIÇÃO DE PEÇAS E INSUMOS (EXCETO PAPEL), PARA ATENDER O ANDAMENTO DOS SERVIÇOS ADMINISTRATIVOS, BEM COMO A MANUTENÇÃO DAS ATIVIDADES EXERCIDAS PELOS SERVIDORES DAS DIVERSAS SECRETARIAS DO MUNICÍP",
+    "original_start_date": "2023-02-02",
+    "created_at": "2023-02-02T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - CRATO (DR) - 2023.02.02.1 ESPORTE E JUVENTUDE.xlsx",
+        "sheet": "2023.02.02.1 ESPORTE E JUV",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2023-02-02",
+              "end_date": "2024-02-01",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2024-02-01",
+              "total_amount": 26784.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "LOCAÇÃO DE IMPRESSORA MF1 MULTIFUNCIONAL COLORIDA ESPECIFICAÇÃO",
+                "description": "LOCAÇÃO DE IMPRESSORA MF1 MULTIFUNCIONAL COLORIDA ESPECIFICAÇÃO: TAMANHO MÁXIMO DO PAPEL: 8.5\" X 44“ RESOLUÇÃO DA IMPRESSÃO MÍNIMO: 5760 X 1440 DPI VELOCIDADE DE IMPRESSÃO MODO RÁPIDO PRETO MÍNIMO: 26PPM (PÁGINAS POR MINUTO) VELOCIDADE DE IMPRESSÃO MODO RÁPIDO COLORIDO MÍNIMO: 13PPM (PÁGINAS POR MINUTO) BANDEJA DE ENTRADA DE PAPEL MÍNIMO 50 FOLHAS. INTERFACE PADRÃO: USB E WIFI. COMPATIBILIDADE WINDOWS MAC.EQUIPADA COM SISTEMA DE ALIMENTAÇÃO CONTINUA DE TINTA BULKLNK COM CAPACIDADE PARA ARMAZENAMENTO L00ML PARA CADA COR COM FORNECIMENTO DE UMA RECARGA COMPLETA POR MÊS.",
+                "quantity": 1,
+                "price": 140.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-impressora-mf1-multifuncional-colorida-especificacao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2023.02.02.1 ESPORTE E JUVENTUDE.xlsx",
+                  "sheet": "2023.02.02.1 ESPORTE E JUV",
+                  "row": 11
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE IMPRESSORA MF-3 MULTIFUNCIONAL LASER MONOCROMÁTICA MP ESPECIFICAÇÕES",
+                "description": "LOCAÇÃO DE IMPRESSORA MF-3 MULTIFUNCIONAL LASER MONOCROMÁTICA MP ESPECIFICAÇÕES: TAMANHO MÁXIMO DO PAPEL: OFÍCIO (21.6 X 35,6 CM) VELOCIDADE DE IMPRESSÃO MÍNIMO 30PPM (PÁGINA POR MINUTO). RESOLUÇÃO: MÍNIMO 1 200 X 1.200 DPI DE RESOLUÇÃO. CAPACIDADE DE IMPRESSÃO DUPLEX: AUTOMÁTICO, BANDEJA DE ENTRADA DE PAPEL 250 FOLHAS BANDEJA DE SAÍDA DE PAPEL MÍNIMO: 100 FOLHAS. ALIMENTADOR AUTOMÁTICO DE DOCUMENTOS (ARDF): MÍNIMO 50 FOLHAS. INTERFACE PADRÃO USB 2.0 E ETHERNET FAX: 20 NÚMEROS DE DISCAGEM COM UM TOQUE, 200 DISCAGENS RÁPIDAS, INTERNET, FAX SEM PAPEL RESOLUÇÃO DE CÓPIA MÍNIMO ATÉ 600 X 600 DPI DE RESOLUÇÃO REDUÇÃO/AMPLIAÇÃO DAS CÓPIAS MÍNIMO 50%/400%. RESOLUÇÃO DO SCANNER MÍNIMO: ATÉ 1200 X 1200 DPI. COMPATIBILIDADE WINDOWS® WINDOWS/MAC. COM O FORNECIMENTO DE INSUMOS E CONSUMÍVEIS EXCETO PAPEL. ESTIMATIVA DE PAGINAS IMPRESSAS POR MÊS POR IMPRESSORA: DE 01 (UM) A 5.000 (CINCO MIL)",
+                "quantity": 2,
+                "price": 254.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-impressora-mf-3-multifuncional-laser-monocromatica-mp-especificacoes#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2023.02.02.1 ESPORTE E JUVENTUDE.xlsx",
+                  "sheet": "2023.02.02.1 ESPORTE E JUV",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE NOTEBOOK COM PROCESSADOR INTEL CORE I5- 7200U2.50GHZ (3.10GHZ TURBO), MEMÓRIA 8GB, HD 1TB, LEITOR DE CARTÃO DE MEMÓRIA, CONEXÃO HDMI, PLACA DE VÍDEO INTEGRADA, PLACA DE SOM INTEGRADA, PLACA DE REDE WIRELESS 802.11 B/G/N, SISTEMA OPERACIONAL WIN",
+                "description": "LOCAÇÃO DE NOTEBOOK COM PROCESSADOR INTEL CORE I5- 7200U2.50GHZ (3.10GHZ TURBO), MEMÓRIA 8GB, HD 1TB, LEITOR DE CARTÃO DE MEMÓRIA, CONEXÃO HDMI, PLACA DE VÍDEO INTEGRADA, PLACA DE SOM INTEGRADA, PLACA DE REDE WIRELESS 802.11 B/G/N, SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUÊS, TELA LED 15,6” WIDESCREEN, TECLADO PORTUGUÊS-BRASIL E TOUCHPAD INTEGRADOS, BATERIA RECARREGÁVEL, FONTE BIVOLT.",
+                "quantity": 2,
+                "price": 270.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-notebook-com-processador-intel-core-i5-7200u2-50ghz-3-10ghz-turbo-memoria-8gb-hd-1tb-leitor-de-cartao-de-memoria-conexao-hdmi-placa-de-video-integrada-placa-de-som-integrada-placa-de-rede-wireless-802-11-b-g-n-sistema-operacional-win#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2023.02.02.1 ESPORTE E JUVENTUDE.xlsx",
+                  "sheet": "2023.02.02.1 ESPORTE E JUV",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE COMPUTADOR COM PROCESSADOR MINIMO INTEL CORE I5 ou AMD FX MINIMO 3.20GHZ; MEMÓRIA 8GB; HD1 TB; LEITOR DE CARTÃO DE MEMÓRIA; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM",
+                "description": "LOCAÇÃO DE COMPUTADOR COM PROCESSADOR MINIMO INTEL CORE I5 ou AMD FX MINIMO 3.20GHZ; MEMÓRIA 8GB; HD1 TB; LEITOR DE CARTÃO DE MEMÓRIA; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUÊS; MONITOR MINIMO 21”; TECLADO SEM FIO PORTUGUÊS-BRASIL, MOUSE ÓPTICO SEM FIO; REGULADOR DE TENSÃO 1.000W BIVOLT; COR DO GABINETE, MONITOR, MOUSE E TECLADO: PRETO; (AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA CONTRATANTE).",
+                "quantity": 6,
+                "price": 174.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-computador-com-processador-minimo-intel-core-i5-ou-amd-fx-minimo-3-20ghz-memoria-8gb-hd1-tb-leitor-de-cartao-de-memoria-placa-de-video-integrada-placa-de-som-integrada-placa-de-rede-wireless-802-11-b-g-n-sistema-operacional-windows-10-em#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2023.02.02.1 ESPORTE E JUVENTUDE.xlsx",
+                  "sheet": "2023.02.02.1 ESPORTE E JUV",
+                  "row": 14
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

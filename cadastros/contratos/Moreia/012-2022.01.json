@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|012/2022.01|SECRETARIA MUNICIPAL DE SEGURANÇA PÚBLICA",
+    "source_contract_id": null,
+    "number": "012/2022.01",
+    "name": "SECRETARIA MUNICIPAL DE SEGURANÇA PÚBLICA",
+    "customer_alias": "PREFEITURA MUNICIPAL DE CAUCAIA",
+    "recipient_aliases": [
+      "SECRETARIA MUNICIPAL DE SEGURANÇA PÚBLICA"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "CONTRATAÇÕES DE SERVIÇOS DE LOCAÇÕES DE EQUIPAMENTOS DE INFORMÁTICA, COM SUPORTE, ASSISTÊNCIA TÉCNICA E MANUTENÇÃO PREVENTIVA E CORRETIVA IN-LOCO, BEM COMO ATUAÇÃO NOS PROCESSOS DE GERENCIAMENTO DE SERVIÇOS, COM BASE EM MELHORES PRÁTICAS DEFINIDAS PELA ITIL – INFORMATION TECHNOLOGY INFRASTRUCTURE LIBRARY®, CUJOS SERVIÇOS SERÃO AVALIADOS ATRAVÉS DE ACORDOS DE NÍVEL DE SERVIÇO, PARA ATENDER AS NECESSIDADES DA SECRETARIA MUNICIPAL DE SEGURANÇA PÚBLICA DO MUNICÍPIO DE CAUCAIA-CE.",
+    "original_start_date": "2022-12-01",
+    "created_at": "2022-12-01T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA MENSAL - CAUCAIA - SEG PUBLICA (DR).xlsx",
+        "sheet": "SEG PÚBLICA MAR23 (DR)",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2022-12-01",
+              "end_date": "2023-11-30",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2023-11-30",
+              "total_amount": 89400.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "LOCAÇÃO DE IMPRESSORA MF-3 MULTIFUNCIONAL LASER MONOCROMÁTICA MP ESPECIFICAÇÕES",
+                "description": "LOCAÇÃO DE IMPRESSORA MF-3 MULTIFUNCIONAL LASER MONOCROMÁTICA MP ESPECIFICAÇÕES: TAMANHO MÁXIMO DO PAPEL: OFÍCIO (21.6 X 35,6 CM) VELOCIDADE DE IMPRESSÃO MÍNIMO 30PPM (PÁGINA POR MINUTO). RESOLUÇÃO: MÍNIMO 1 200 X 1.200 DPI DE RESOLUÇÃO. CAPACIDADE DE IMPRESSÃO DUPLEX: AUTOMÁTICO, BANDEJA DE ENTRADA DE PAPEL 250 FOLHAS BANDEJA DE SAÍDA DE PAPEL MÍNIMO: 100 FOLHAS. ALIMENTADOR AUTOMÁTICO DE DOCUMENTOS (ARDF): MÍNIMO 50 FOLHAS. INTERFACE PADRÃO USB 2.0 E ETHERNET FAX: 20 NÚMEROS DE DISCAGEM COM UM TOQUE, 200 DISCAGENS RÁPIDAS, INTERNET, FAX SEM PAPEL RESOLUÇÃO DE CÓPIA MÍNIMO ATÉ 600 X 600 DPI DE RESOLUÇÃO REDUÇÃO/AMPLIAÇÃO DAS CÓPIAS MÍNIMO 50%/400%. RESOLUÇÃO DO SCANNER MÍNIMO: ATÉ 1200 X 1200 DPI. COMPATIBILIDADE WINDOWS® WINDOWS/MAC. COM O FORNECIMENTO DE INSUMOS E CONSUMÍVEIS EXCETO PAPEL. ESTIMATIVA DE PAGINAS IMPRESSAS POR MÊS POR IMPRESSORA: DE 01 (UM) A 5.000 (CINCO MIL)",
+                "quantity": 5,
+                "price": 254.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-impressora-mf-3-multifuncional-laser-monocromatica-mp-especificacoes#0",
+                "source": {
+                  "file": "Moreia/PLANILHA MENSAL - CAUCAIA - SEG PUBLICA (DR).xlsx",
+                  "sheet": "SEG PÚBLICA MAR23 (DR)",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE NOTEBOOK COM PROCESSADOR INTEL CORE I5- 7200U2.50GHZ (3.10GHZ TURBO), MEMÓRIA 8GB, HD 1TB, LEITOR DE CARTÃO DE MEMÓRIA, CONEXÃO HDMI, PLACA DE VÍDEO INTEGRADA, PLACA DE SOM INTEGRADA, PLACA DE REDE WIRELESS 802.11 B/G/N, SISTEMA OPERACIONAL WIN",
+                "description": "LOCAÇÃO DE NOTEBOOK COM PROCESSADOR INTEL CORE I5- 7200U2.50GHZ (3.10GHZ TURBO), MEMÓRIA 8GB, HD 1TB, LEITOR DE CARTÃO DE MEMÓRIA, CONEXÃO HDMI, PLACA DE VÍDEO INTEGRADA, PLACA DE SOM INTEGRADA, PLACA DE REDE WIRELESS 802.11 B/G/N, SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUÊS, TELA LED 15,6WIDESCREEN, TECLADO PORTUGUÊS-BRASIL E TOUCHPAD INTEGRADOS, BATERIA RECARREGÁVEL, FONTE BIVOLT.",
+                "quantity": 10,
+                "price": 270.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-notebook-com-processador-intel-core-i5-7200u2-50ghz-3-10ghz-turbo-memoria-8gb-hd-1tb-leitor-de-cartao-de-memoria-conexao-hdmi-placa-de-video-integrada-placa-de-som-integrada-placa-de-rede-wireless-802-11-b-g-n-sistema-operacional-win#0",
+                "source": {
+                  "file": "Moreia/PLANILHA MENSAL - CAUCAIA - SEG PUBLICA (DR).xlsx",
+                  "sheet": "SEG PÚBLICA MAR23 (DR)",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE COMPUTADOR COM PROCESSADOR MINIMO INTEL CORE I5 ou AMD FX MINIMO 3.20GHZ; MEMÓRIA 8GB; HD1 TB; LEITOR DE CARTÃO DE MEMÓRIA; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM",
+                "description": "LOCAÇÃO DE COMPUTADOR COM PROCESSADOR MINIMO INTEL CORE I5 ou AMD FX MINIMO 3.20GHZ; MEMÓRIA 8GB; HD1 TB; LEITOR DE CARTÃO DE MEMÓRIA; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUÊS; MONITOR MINIMO 21; TECLADO SEM FIO PORTUGUÊS-BRASIL, MOUSE ÓPTICO SEM FIO; REGULADOR DE TENSÃO 1.000W BIVOLT; COR DO GABINETE, MONITOR, MOUSE E TECLADO: PRETO; (AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA CONTRATANTE).",
+                "quantity": 20,
+                "price": 174.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-computador-com-processador-minimo-intel-core-i5-ou-amd-fx-minimo-3-20ghz-memoria-8gb-hd1-tb-leitor-de-cartao-de-memoria-placa-de-video-integrada-placa-de-som-integrada-placa-de-rede-wireless-802-11-b-g-n-sistema-operacional-windows-10-em#0",
+                "source": {
+                  "file": "Moreia/PLANILHA MENSAL - CAUCAIA - SEG PUBLICA (DR).xlsx",
+                  "sheet": "SEG PÚBLICA MAR23 (DR)",
+                  "row": 14
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

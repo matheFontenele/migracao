@@ -15,6 +15,10 @@ Regras de entrada (pedido de 27/11/2026):
   itens ficam de fora da requisição.
 - Uma linha só é **substituição** quando `Substituição ou Novo` tem valor
   numérico e o tombo existe em `equipments.number`; caso contrário é avulsa.
+- Em **insumo**, `Substituição ou Novo` não é tombo: é a variante pedida
+  (`ORIGINAL`, `COMPATÍVEL`, `REVISADO`). O produto é escolhido na mesma
+  família do catálogo (OG/ORIGINAL, COM/COMPATÍVEL, REM); sem a variante, o
+  match atual é mantido e a divergência vai para a auditoria.
 - Linha cujo `Cliente` não é identificado no banco é ignorada.
 
 Este módulo é o ÚLTIMO passo da migração: depende de clientes, usuários,
@@ -309,6 +313,8 @@ class Referencias:
     equipamentos: dict[int, list[dict]] = field(default_factory=dict)
     produtos_por_id: dict[int, str] = field(default_factory=dict)
     mapa_insumos: dict[str, int] = field(default_factory=dict)
+    mapa_insumos_origem: dict[tuple[str, str], int] = field(default_factory=dict)
+    variantes_insumo: dict[str, dict[str, list[int]]] = field(default_factory=dict)
 
 
 def _chave_produto(valor: object) -> str:
@@ -316,9 +322,18 @@ def _chave_produto(valor: object) -> str:
     return re.sub(r"[^A-Z0-9]", "", normalizar(valor))
 
 
-def carregar_mapa_insumos(conn,
-                          arquivo: Path = ARQUIVO_MAPA_INSUMOS) -> dict[str, int]:
+def carregar_mapa_insumos_detalhado(
+        conn, arquivo: Path = ARQUIVO_MAPA_INSUMOS
+) -> tuple[dict[str, int], dict[tuple[str, str], int]]:
     """De/para curado: descrição da planilha -> produto de insumo existente.
+
+    Devolve dois mapas:
+
+    * ``{alias: produto}`` — regra geral, usada quando a origem não é
+      informada ou não há regra específica;
+    * ``{(alias, origem): produto}`` — regra por variante (coluna ``origem`` do
+      CSV), para modelos em que o nome do produto não segue o padrão
+      OG/COM/REM e a família não consegue resolver sozinha.
 
     O catálogo não cobre parte das descrições (toner de modelo específico,
     fonte, SSD). Sem `product_id`, a linha cai na lista de EQUIPAMENTOS da
@@ -331,7 +346,7 @@ def carregar_mapa_insumos(conn,
     linha antiga não tem nome).
     """
     if not arquivo.exists():
-        return {}
+        return {}, {}
 
     catalogo = [dict(linha) for linha in conn.execute(text(
         "SELECT id, name, is_asset FROM products WHERE deleted_at IS NULL"
@@ -346,8 +361,9 @@ def carregar_mapa_insumos(conn,
         if chave_nome:
             insumos_por_nome[chave_nome].append(produto_id)
 
-    mapa: dict[str, int] = {}
-    por_nome = por_id = 0
+    por_alias: dict[str, int] = {}
+    por_alias_origem: dict[tuple[str, str], int] = {}
+    por_nome = por_id = por_origem = 0
     with arquivo.open(encoding="utf-8-sig", newline="") as arquivo_csv:
         for linha in csv.DictReader(arquivo_csv):
             alias = (linha.get("alias") or "").strip()
@@ -384,16 +400,34 @@ def carregar_mapa_insumos(conn,
                     f"(produto {produto_id}, nome {nome_produto!r})")
 
             chave = normalizar(alias)
-            if chave in mapa and mapa[chave] != escolhido:
-                raise RuntimeError(
-                    f"{arquivo.name}: descrição repetida com produtos "
-                    f"diferentes: {alias!r}")
-            mapa[chave] = escolhido
+            origem = origem_insumo(linha.get("origem"))
+            if origem:
+                chave_origem = (chave, origem)
+                if (chave_origem in por_alias_origem
+                        and por_alias_origem[chave_origem] != escolhido):
+                    raise RuntimeError(
+                        f"{arquivo.name}: descrição/origem repetida com "
+                        f"produtos diferentes: {alias!r} [{origem}]")
+                por_alias_origem[chave_origem] = escolhido
+                por_origem += 1
+            else:
+                if chave in por_alias and por_alias[chave] != escolhido:
+                    raise RuntimeError(
+                        f"{arquivo.name}: descrição repetida com produtos "
+                        f"diferentes: {alias!r}")
+                por_alias[chave] = escolhido
 
-    if mapa:
-        print(f"  mapa de insumos: {len(mapa)} alias(es) "
-              f"(por nome={por_nome}, por id={por_id})")
-    return mapa
+    if por_alias or por_alias_origem:
+        print(f"  mapa de insumos: {len(por_alias)} alias(es) "
+              f"(por nome={por_nome}, por id={por_id}) + "
+              f"{len(por_alias_origem)} por origem ({por_origem})")
+    return por_alias, por_alias_origem
+
+
+def carregar_mapa_insumos(conn,
+                          arquivo: Path = ARQUIVO_MAPA_INSUMOS) -> dict[str, int]:
+    """Regra geral (sem origem) do de/para de insumos."""
+    return carregar_mapa_insumos_detalhado(conn, arquivo)[0]
 
 
 def carregar_referencias(conn, conn_legado) -> Referencias:
@@ -412,6 +446,15 @@ def carregar_referencias(conn, conn_legado) -> Referencias:
     transportes = {int(r.id) for r in conn.execute(text(
         "SELECT id FROM service_order_mode_transports WHERE deleted_at IS NULL"
     ))}
+    variantes: dict[str, dict[str, list[int]]] = defaultdict(lambda: defaultdict(list))
+    for produto in produtos:
+        if int(produto["is_asset"]):
+            continue
+        familia = familia_produto(produto["name"])
+        if familia:
+            variantes[familia][variante_produto(produto["name"])].append(
+                int(produto["id"]))
+    mapa_insumos, mapa_insumos_origem = carregar_mapa_insumos_detalhado(conn)
     return Referencias(
         clientes=IndiceClientes.carregar(conn_legado, conn),
         produtos=IndiceSimilaridade(produtos),
@@ -422,7 +465,9 @@ def carregar_referencias(conn, conn_legado) -> Referencias:
         organizacoes=organizacoes,
         transportes=transportes,
         produtos_por_id={int(p["id"]): str(p["name"]) for p in produtos},
-        mapa_insumos=carregar_mapa_insumos(conn),
+        mapa_insumos=mapa_insumos,
+        mapa_insumos_origem=mapa_insumos_origem,
+        variantes_insumo={f: dict(v) for f, v in variantes.items()},
     )
 
 
@@ -462,22 +507,154 @@ class ClassificacaoItem:
     referencia: str
     similaridade: float
     metodo: str
+    origem: str = ""          # ORIGINAL | COMPATIVEL | REVISADO (só insumo)
+    aviso_origem: str = ""    # divergência entre a origem pedida e o produto
+
+
+# `Substituição ou Novo` para insumo diz a variante do produto. No catálogo a
+# variante está no próprio nome (não há coluna): OG/ORIGINAL, COM/COMPATIVEL e
+# REM/REMANUFATURADO. O alias da planilha normalmente não traz o sufixo, então a
+# escolha é feita pela "família" do produto (nome sem o token de variante).
+ORIGENS_INSUMO = {
+    "ORIGINAL": "ORIGINAL", "ORIGINAIS": "ORIGINAL",
+    "COMPATIVEL": "COMPATIVEL", "COMPATIVEIS": "COMPATIVEL",
+    "REVISADO": "REVISADO", "REVISADA": "REVISADO",
+    "REVISADOS": "REVISADO", "REVISADAS": "REVISADO",
+}
+ORIGEM_VARIANTE = {
+    "ORIGINAL": "ORIGINAL",
+    "COMPATIVEL": "COMPATIVEL",
+    "REVISADO": "REM",
+}
+ORIGEM_ROTULO = {
+    "ORIGINAL": "ORIGINAL",
+    "COMPATIVEL": "COMPATÍVEL",
+    "REVISADO": "REVISADO",
+}
+VARIANTE_ROTULO = {
+    "ORIGINAL": "ORIGINAL (OG)",
+    "COMPATIVEL": "COMPATÍVEL (COM)",
+    "REM": "REMANUFATURADO (REM)",
+}
+# Token solto de variante em qualquer posição do nome ("TONER ... ORIGINAL").
+_TOKENS_VARIANTE = re.compile(
+    r"\b(?:REMANUFATURAD[OA]S?|ORIGINAIS|ORIGINAL|ORIG|COMPATIVEIS|COMPATIVEL"
+    r"|COMPAT|REM|OG)\b",
+    re.IGNORECASE,
+)
+# "COM" sozinho é ambíguo ("COM FIO", "COM ANTENA"). Só conta como variante
+# quando fecha o nome ou é seguido apenas de qualificadores de chip/verso:
+# "COM", "COM CHIP", "COM SEM CHIP", "COM (C1)", "COM / CHIP". Também cobre a
+# forma parentética usada em parte do catálogo: "(COM)".
+_COM_VARIANTE = re.compile(
+    r"(?:\bCOM(?:\s*(?:/|\([A-Z0-9]+\)|CHIP|SEM\s+CHIP|C/\s*CHIP))*"
+    r"|\(\s*COM\s*\))\s*$",
+    re.IGNORECASE,
+)
+
+
+def origem_insumo(valor: object) -> str:
+    """Origem pedida na coluna `Substituição ou Novo` (só insumo).
+
+    Devolve ORIGINAL/COMPATIVEL/REVISADO ou vazio. `NOVO`, `Reserva`, números
+    (tombo de equipamento) e textos livres caem em vazio e mantêm o match atual.
+    """
+    return ORIGENS_INSUMO.get(normalizar(valor), "")
+
+
+def variante_produto(nome: object) -> str:
+    """Variante embutida no nome do produto: ORIGINAL, COMPATIVEL, REM ou ''."""
+    texto = normalizar(nome)
+    if not texto:
+        return ""
+    if re.search(r"\b(?:ORIGINAIS|ORIGINAL|ORIG|OG)\b", texto):
+        return "ORIGINAL"
+    if re.search(r"\b(?:COMPATIVEIS|COMPATIVEL|COMPAT)\b", texto):
+        return "COMPATIVEL"
+    if re.search(r"\b(?:REMANUFATURAD[OA]S?|REM)\b", texto):
+        return "REM"
+    if _COM_VARIANTE.search(texto):
+        return "COMPATIVEL"
+    return ""
+
+
+def familia_produto(nome: object) -> str:
+    """Chave do produto sem a variante (mesmo modelo em OG/COM/REM)."""
+    texto = normalizar(nome)
+    if not texto:
+        return ""
+    texto = _TOKENS_VARIANTE.sub(" ", texto)
+    texto = _COM_VARIANTE.sub("", texto)
+    return _chave_produto(texto)
+
+
+def aplicar_origem_insumo(produto_id: int, nome: str, origem: str,
+                          refs: Referencias) -> tuple[int, str, str]:
+    """Troca o produto pela variante pedida dentro da mesma família.
+
+    Devolve ``(produto_id, nome, aviso)``. Sem produto da variante, mantém o
+    match atual e devolve o aviso que vai para a auditoria.
+    """
+    desejada = ORIGEM_VARIANTE.get(origem)
+    if not desejada:
+        # Origem não informada (NOVO/Reserva/vazio): mantém o match atual. Só
+        # registra quando o produto escolhido já é uma variante, porque aí a
+        # inferência precisa ser conferida.
+        atual = variante_produto(nome)
+        if atual:
+            return produto_id, nome, (
+                f"origem não informada; produto escolhido é "
+                f"{VARIANTE_ROTULO[atual]}")
+        return produto_id, nome, ""
+
+    if variante_produto(nome) == desejada:
+        return produto_id, nome, ""
+
+    familia = familia_produto(nome)
+    opcoes = sorted((refs.variantes_insumo.get(familia) or {}).get(desejada) or [])
+    if opcoes:
+        escolhido = produto_id if produto_id in opcoes else opcoes[0]
+        novo_nome = refs.produtos_por_id.get(escolhido) or nome
+        aviso = ""
+        if len(opcoes) > 1:
+            aviso = (f"origem {ORIGEM_ROTULO[origem]}: {len(opcoes)} produtos "
+                     f"da variante {sorted(opcoes)}; usando {escolhido}")
+        return escolhido, novo_nome, aviso
+
+    return produto_id, nome, (
+        f"origem {ORIGEM_ROTULO[origem]} sem produto da variante; "
+        f"mantido {nome or produto_id}")
 
 
 def classificar_item(alias: str, refs: Referencias,
-                     cache: dict[str, ClassificacaoItem]) -> ClassificacaoItem:
-    chave = normalizar(alias)
+                     cache: dict[tuple[str, str], ClassificacaoItem],
+                     origem: str = "") -> ClassificacaoItem:
+    origem = origem if origem in ORIGEM_VARIANTE else ""
+    chave = (normalizar(alias), origem)
     if chave in cache:
         return cache[chave]
 
     # De/para curado tem precedência: o catálogo não cobre estas descrições e
-    # sem `product_id` a linha apareceria na lista de EQUIPAMENTOS.
-    produto_mapeado = refs.mapa_insumos.get(chave)
+    # sem `product_id` a linha apareceria na lista de EQUIPAMENTOS. A regra por
+    # origem (coluna `origem` do CSV) vence a regra geral.
+    produto_mapeado = (refs.mapa_insumos_origem.get((chave[0], origem))
+                       if origem else None)
+    metodo_mapa = "mapa insumos/origem"
+    if produto_mapeado is None:
+        produto_mapeado = refs.mapa_insumos.get(chave[0])
+        metodo_mapa = "mapa insumos"
     if produto_mapeado:
+        nome = refs.produtos_por_id.get(produto_mapeado, "")
+        if metodo_mapa == "mapa insumos/origem":
+            # Regra específica da variante: não tenta trocar de família.
+            product_id, referencia, aviso = produto_mapeado, nome, ""
+        else:
+            product_id, referencia, aviso = aplicar_origem_insumo(
+                produto_mapeado, nome, origem, refs)
         classificacao = ClassificacaoItem(
-            tipo="INSUMO", product_id=produto_mapeado, type_id=None,
-            referencia=refs.produtos_por_id.get(produto_mapeado, ""),
-            similaridade=1.0, metodo="mapa insumos")
+            tipo="INSUMO", product_id=product_id, type_id=None,
+            referencia=referencia, similaridade=1.0, metodo=metodo_mapa,
+            origem=origem, aviso_origem=aviso)
         cache[chave] = classificacao
         return classificacao
 
@@ -526,15 +703,25 @@ def classificar_item(alias: str, refs: Referencias,
             referencia = referencia or achado["name"]
             metodo = f"{metodo}/produto insumo {score_insumo:.2f}"
 
+    aviso_origem = ""
     if tipo == "INSUMO":
         # Convenção do sistema: insumo tem `product_id` e NÃO tem `type_id`
         # (que é "Tipo de Equipamento"). `type_id` em insumo esconde o item
         # da lista de INSUMOS e o empurra para a lista de EQUIPAMENTOS.
         type_id = None
+        if product_id is not None:
+            nome = refs.produtos_por_id.get(product_id) or referencia
+            product_id, referencia, aviso_origem = aplicar_origem_insumo(
+                product_id, nome, origem, refs)
+        elif origem:
+            aviso_origem = (
+                f"origem {ORIGEM_ROTULO[origem]} sem produto de insumo "
+                f"correspondente")
 
     classificacao = ClassificacaoItem(
         tipo=tipo, product_id=product_id, type_id=type_id, referencia=referencia,
         similaridade=round(score, 4), metodo=metodo,
+        origem=origem if tipo == "INSUMO" else "", aviso_origem=aviso_origem,
     )
     cache[chave] = classificacao
     return classificacao
@@ -679,6 +866,7 @@ class Linha:
     observacao: str
     alias: str
     classificacao: ClassificacaoItem
+    origem: str
     quantidade: int
     entregue: int
     categoria: str
@@ -697,6 +885,7 @@ class Linha:
 class Item:
     alias: str
     classificacao: ClassificacaoItem
+    origem: str
     linhas: list[Linha]
     quantidade: int
     entregue: int
@@ -736,15 +925,16 @@ def entregas_por_item(linhas: list[Linha]) -> dict[str, int]:
                 and linha.separado_em and linha.separador_id
                 and linha.pat_id and not linha.motivo_movimento):
             grupos[(linha.separado_em, linha.separador_id)].add(
-                (normalizar(linha.alias), linha.pat_id))
-    entregas: dict[str, int] = defaultdict(int)
+                (normalizar(linha.alias), getattr(linha, "origem", ""),
+                 linha.pat_id))
+    entregas: dict[tuple[str, str], int] = defaultdict(int)
     for pares in grupos.values():
-        for alias, _patrimonio in pares:
-            entregas[alias] += 1
+        for alias, origem, _patrimonio in pares:
+            entregas[(alias, origem)] += 1
     return entregas
 
 
-def entregue_do_item(item: Item, entregas: dict[str, int]) -> int:
+def entregue_do_item(item: Item, entregas: dict[tuple[str, str], int]) -> int:
     """Quantidade já atendida do item, limitada ao que foi pedido.
 
     Equipamento: o atendimento é o movimento criado (par alias/PAT).
@@ -753,7 +943,8 @@ def entregue_do_item(item: Item, entregas: dict[str, int]) -> int:
     """
     pedido = int(item.quantidade or 0)
     if item.classificacao.tipo == "EQUIPAMENTO":
-        return min(entregas.get(normalizar(item.alias), 0), pedido)
+        return min(entregas.get(
+            (normalizar(item.alias), getattr(item, "origem", "")), 0), pedido)
     return min(int(getattr(item, "entregue", 0) or 0), pedido)
 
 
@@ -816,9 +1007,11 @@ def agrupar(linhas: list[Linha]) -> list[Cabecalho]:
     cabecalhos: list[Cabecalho] = []
     for chave, membros in grupos.items():
         cliente_id, usuario_id, organizacao, envio, data, previsao = chave
-        por_item: dict[str, list[Linha]] = defaultdict(list)
+        por_item: dict[tuple[str, str], list[Linha]] = defaultdict(list)
         for linha in membros:
-            por_item[normalizar(linha.alias)].append(linha)
+            # A origem entra na identidade do item de insumo: o mesmo modelo
+            # pedido como ORIGINAL e COMPATIVEL são dois produtos diferentes.
+            por_item[(normalizar(linha.alias), linha.origem)].append(linha)
 
         itens: list[Item] = []
         for linhas_item in por_item.values():
@@ -833,6 +1026,7 @@ def agrupar(linhas: list[Linha]) -> list[Cabecalho]:
             itens.append(Item(
                 alias=linhas_item[0].alias,
                 classificacao=linhas_item[0].classificacao,
+                origem=linhas_item[0].origem,
                 linhas=linhas_item,
                 quantidade=quantidade,
                 entregue=entregue,
@@ -863,14 +1057,14 @@ COLUNAS_AUDITORIA = (
     "linha", "resultado", "motivo", "cliente", "cliente_id", "similaridade_cliente",
     "metodo_cliente", "cliente_legado", "address_id", "address_alias_endereco",
     "etiqueta", "organizacao_id", "solicitante", "usuario_id", "item", "tipo_item",
-    "produto_id", "type_id", "similaridade_item", "metodo_item", "categoria",
+    "produto_id", "type_id", "origem_insumo", "similaridade_item", "metodo_item", "categoria",
     "equipamentos_antigos", "pat", "pat_id", "separador", "separador_id",
     "data_separacao", "req", "status_id", "situacao", "observacao", "requisicao",
 )
 
 
 def montar_linha(row, indice: int, refs: Referencias,
-                 cache: dict[str, ClassificacaoItem],
+                 cache: dict[tuple[str, str], ClassificacaoItem],
                  auditoria: list[dict]) -> Linha | None:
     planilha = indice + 2
     auditoria_linha = {
@@ -933,11 +1127,18 @@ def montar_linha(row, indice: int, refs: Referencias,
     if not usuario_id:
         return ignorar(f"Usuário {username} não encontrado no destino")
 
-    classificacao = classificar_item(row["Equipamento | Insumos"], refs, cache)
+    substituicao = row["Substituição ou Novo"]
+    # Em insumo a coluna diz a variante do produto (ORIGINAL/COMPATÍVEL/
+    # REVISADO). Em equipamento ela continua sendo tombo/texto de substituição.
+    origem = origem_insumo(substituicao)
+    classificacao = classificar_item(
+        row["Equipamento | Insumos"], refs, cache, origem)
     if classificacao.tipo == "INDEFINIDO":
         avisos.append("item sem tipo/produto correspondente")
+    if classificacao.aviso_origem:
+        avisos.append(classificacao.aviso_origem)
+    origem_item = origem if classificacao.tipo == "INSUMO" else ""
 
-    substituicao = row["Substituição ou Novo"]
     # Insumo não substitui equipamento: os números dessa coluna são códigos de
     # produto (ex.: 19978-1/2) e não podem virar tombo/`is_exchange`.
     antigos_brutos = (numeros_substituicao(substituicao)
@@ -1036,6 +1237,7 @@ def montar_linha(row, indice: int, refs: Referencias,
         "address_alias_endereco": cliente.address_alias,
         "organizacao_id": organizacao, "usuario_id": usuario_id,
         "tipo_item": classificacao.tipo, "produto_id": classificacao.product_id,
+        "origem_insumo": origem_item,
         "type_id": classificacao.type_id, "similaridade_item": classificacao.similaridade,
         "metodo_item": classificacao.metodo,
         "categoria": "SUBSTITUICAO" if antigos else "AVULSO",
@@ -1057,6 +1259,7 @@ def montar_linha(row, indice: int, refs: Referencias,
         req=normalizar(row["Req"]), oficio=row["Ofício"],
         observacao=row["Observação"],
         alias=row["Equipamento | Insumos"], classificacao=classificacao,
+        origem=origem_item,
         quantidade=quantidade, entregue=entregue,
         categoria="SUBSTITUICAO" if antigos else "AVULSO",
         antigos=antigos, antigos_ids=tuple(antigos_ids),
@@ -1100,7 +1303,7 @@ def preparar(engine, arquivo: Path = ARQUIVO_FONTE,
     )
 
     linhas: list[Linha] = []
-    cache: dict[str, ClassificacaoItem] = {}
+    cache: dict[tuple[str, str], ClassificacaoItem] = {}
     for indice, row in tqdm(df.iterrows(), total=len(df),
                             desc="Validando linhas", unit="linha"):
         linha = montar_linha(row, indice, refs, cache, auditoria)
@@ -1242,7 +1445,7 @@ def criar(engine, cabecalhos: list[Cabecalho]) -> tuple[dict, Path]:
             ordem_id = ordem.lastrowid
             stats["requisicoes"] += 1
 
-            item_ids: dict[str, int] = {}
+            item_ids: dict[tuple[str, str], int] = {}
             # Entrega por item para o `status_id` do item: a produção marca
             # cada item como 1/2/3 conforme o quanto foi entregue (uma ordem
             # parcial tem itens 1, 2 e 3 convivendo).
@@ -1256,6 +1459,9 @@ def criar(engine, cabecalhos: list[Cabecalho]) -> tuple[dict, Path]:
                 insumo = classificacao.tipo == "INSUMO"
                 sem_estoque = any(l.req == "SEM ESTOQUE" for l in item.linhas)
                 partes_detalhe = [classificacao.tipo.title(), classificacao.metodo]
+                if item.origem:
+                    partes_detalhe.append(
+                        "Origem: " + ORIGEM_ROTULO[item.origem])
                 if item.antigos:
                     partes_detalhe.append(
                         "Substituição de " + ", ".join(str(n) for n in item.antigos))
@@ -1321,7 +1527,7 @@ def criar(engine, cabecalhos: list[Cabecalho]) -> tuple[dict, Path]:
                     "stock_status": "awaiting_purchase" if sem_estoque else "in_stock",
                     "created": cabecalho.data,
                 })
-                item_ids[normalizar(item.alias)] = criado.lastrowid
+                item_ids[(normalizar(item.alias), item.origem)] = criado.lastrowid
                 stats["itens"] += 1
                 stats[f"itens_{classificacao.tipo.lower()}"] += 1
                 stats[f"itens_departamento_{departamento.lower()}"] += 1
@@ -1357,7 +1563,7 @@ def criar(engine, cabecalhos: list[Cabecalho]) -> tuple[dict, Path]:
 
                 vistos: set[tuple[int, int]] = set()
                 for linha in linhas_mov:
-                    item_id = item_ids.get(normalizar(linha.alias))
+                    item_id = item_ids.get((normalizar(linha.alias), linha.origem))
                     if not item_id:
                         continue
                     chave = (item_id, linha.pat_id)
@@ -1484,7 +1690,7 @@ def imprimir_resumo(cabecalhos: list[Cabecalho], auditoria: list[dict]) -> None:
                     and linha.separado_em and linha.separador_id
                     and linha.pat_id and not linha.motivo_movimento):
                 grupos[(linha.separado_em, linha.separador_id)].add(
-                    (normalizar(linha.alias), linha.pat_id))
+                    (normalizar(linha.alias), linha.origem, linha.pat_id))
         movimentos += len(grupos)
         itens_movimento += sum(len(v) for v in grupos.values())
 

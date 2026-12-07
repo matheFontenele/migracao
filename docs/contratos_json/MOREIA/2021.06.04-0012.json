@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2021.06.04-0012|Secretaria Municipal de Desenvolvimento Social e Trabalho",
+    "source_contract_id": null,
+    "number": "2021.06.04-0012",
+    "name": "Secretaria Municipal de Desenvolvimento Social e Trabalho",
+    "customer_alias": "PREFEITURA MUNICIPAL DE JUAZEIRO DO NORTE",
+    "recipient_aliases": [
+      "Secretaria Municipal de Desenvolvimento Social e Trabalho"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "Contratação de serviços a serem prestados na locação de equipamentos de informática, devidamente instalados, com suporte, assistência técnica e manutenção preventiva e corretiva in loco, de acordo com as necessidades da Secretaria Municipal de Desenvolvimento Social e Trabalho do Município de Juazeiro do Norte/CE, abrangendo a reposição dos insumos quando necessária.",
+    "original_start_date": "2021-06-04",
+    "created_at": "2021-06-04T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - JUAZEIRO DO NORTE (DR ) - DESENV. SOCIAL E TRAB.xlsx",
+        "sheet": "DESENV SOCIAL MAR23 ",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2021-06-04",
+              "end_date": "2022-06-04",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2022-06-04",
+              "total_amount": 194598.6,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "LOCAÇÃO DE COMPUTADOR TIPO ESTAÇÃO COM ESPECIFIÇÕES MÍNIMAS",
+                "description": "LOCAÇÃO DE COMPUTADOR TIPO ESTAÇÃO COM ESPECIFIÇÕES MÍNIMAS: COMPUTADOR COM PROCESSADOR MÍNIMO INTEL I5 5ª GERAÇÃO OU EQUIVALENTE MEMÓRIA RAM MÍNIMA: 8 GB DDR3 HD: 1 TB LEITOR DE CARTÃO DE MEMÓRIA PLACA MÃE ON-BOARD (VÍDEO, SOM, REDE E ETC) PLACA DE REDE WIRELESS SITEMA OPERACIONAL WINDOWS 10, EM PORTUGUÊS, LICENCIADO PACOTE OFFICE 2013 OU SUPERIOR, EM PORTUGUÊS, LICENCIADO, MONITOR LED 18.5' EQUIVALENTE OU SUPERIOR TECLADO USB ABNT2 PORTUGUÊS BRASILEIRO MOUSE ÓPTICO USB ESTABILIZADOR 1000VA OU 1KVA, ENTRADA BIVOLT E SAÍDA 115V OBS.: TODOS OS EQUIPAMENTOS DEVERÃO SER NA COR PRETA; (AUMENTO DE CAPACIDADE, DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMÓRIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA CONTRATANTE)",
+                "quantity": 70,
+                "price": 173.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-computador-tipo-estacao-com-especificoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - JUAZEIRO DO NORTE (DR ) - DESENV. SOCIAL E TRAB.xlsx",
+                  "sheet": "DESENV SOCIAL MAR23 ",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE NOTEBOOK, ESPECIFICAÇÕES MÍNIMAS",
+                "description": "LOCAÇÃO DE NOTEBOOK, ESPECIFICAÇÕES MÍNIMAS: NOTEBOOK COM PROCESSADOR INTEL I5 8ª GERAÇÃO OU EQUIVALENTE MEMÓRIA RAM: 8GB DDR4 HD: 512 GB SSD LEITOR DE CARTÃO DE MEMÓRIA CONEXÕES: USB E HDMI PLACA DE VÍDEO INTEGRADA PLACA DE SOM INTEGRADA PLACA DE REDE WIRELESS E BLUETOOTH TAMANHO DA TELA: MÍNIMO 15,6 TECLADO ABNT2 PORTUGUÊS BRASILEIRO, TOUCHPAD E WEBCAM INTEGRADOS BATERIA RECARREGÁVEL E FONTE BIVOLT SITEMA OPERACIONAL WINDOWS 10, EM PORTUGUÊS, LICENCIADO PACOTE OFFICE 2013 OU SUPERIOR, EM PORTUGUÊS, LICENCIADO COR: PRETO (AUMENTO DE CAPACIDADE, DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMÓRIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA CONTRATANTE)",
+                "quantity": 0,
+                "price": 274.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-notebook-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - JUAZEIRO DO NORTE (DR ) - DESENV. SOCIAL E TRAB.xlsx",
+                  "sheet": "DESENV SOCIAL MAR23 ",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE IMPRESSORA MULTIFUNCIONAL, ESPECIFICAÇÕES MÍNIMAS",
+                "description": "LOCAÇÃO DE IMPRESSORA MULTIFUNCIONAL, ESPECIFICAÇÕES MÍNIMAS: IMPRESSORA MULTIFUNCIONAL LASER MONOCROMÁTICA, DISPLAY LCD TOUCHSCREEN COLORIDO. TAMANHO MÁXIMO DO PAPEL: 21,6CMX35,6CM; IMPRESSÃO: VELOCIDADE MÍNIMA: 30PPM RESOLUÇÃO MÍNIMA: 1.200X1.200DPI DUPLEX AUTOMÁTICO BANDEJA DE ENTRADA: 250 FOLHAS BANDEJA DE SAÍDA: 50 FOLHAS ESCANER: ALIMENTADOR AUTOMÁTICO DUPLEX COM CAPACIDADE DE 50 FOLHAS RESOLUÇÃO MÍNIMO DE CÓPIA: 600X600 DPI RESOLUÇÃO MÍNIMA DO SCANNER: 300X300 DPI CONEXÕES: REDE (WIFI, ETHERNET) USB (PENDRIVE) SOFTWARE IMPRESSÃO E SCANER COMPATÍVEL COM WINDOWS FORNECIMENTO DE INSUMOS EXCETO PAPEL, COM ESTIMATIVA MÍNIMA DE 6000 PÁGINAS POR MÊS PARA CADA IMPRESSORA ACOMPANHA TRANSFORMADOR BIVOLT (115-220) E SAÍDA115V (ATUALIZAÇÃO DO AUMENTO DA CAPACIDADE DE IMPRESSÃO OU QUALIDADE DE IMPRESSÃO SEM ONUS PARA O CONTRATANTE).",
+                "quantity": 15,
+                "price": 157.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-impressora-multifuncional-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - JUAZEIRO DO NORTE (DR ) - DESENV. SOCIAL E TRAB.xlsx",
+                  "sheet": "DESENV SOCIAL MAR23 ",
+                  "row": 15
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE IMPRESSORA MULTIFUNCIONAL JATO DE TINTA COLORIDA",
+                "description": "LOCAÇÃO DE IMPRESSORA MULTIFUNCIONAL JATO DE TINTA COLORIDA, ESPECIFICAÇÕES MÍNIMAS: IMPRESSORA MULTIFUNCIONAL JATO DE TINTA COLORIDA, TANQUE DE TINTA (BULKINK) ORGINAL DE FÁBRICA, COM CAPACIDADE MÍNIMA DE ARMAZEMANEMTO DE 70ML EM CADA COR, COM NO MINIMO UMA RECARGA EM TODAS AS CORES POR MÊS. TAMANHO MÁXIMO DO PAPEL: 21,6CMX35,6CM; IMPRESSÃO: VELOCIDADE MÍNIMA: 15PPM RESOLUÇÃO MÍNIMA: 1.200X1.200DPI BANDEJA DE ENTRADA: 50 FOLHAS BANDEJA DE SAÍDA: 20 FOLHAS ESCANER: ALIMENTADOR AUTOMÁTICO COM CAPACIDADE DE 20 FOLHAS RESOLUÇÃO MÍNIMO DE CÓPIA: 600X600 DPI RESOLUÇÃO MÍNIMA DO SCANNER: 300X300 DPI CONEXÕES: REDE (USB, WIFI) SOFTWARE IMPRESSÃO E SCANER COMPATÍVEL COM WINDOWS",
+                "quantity": 15,
+                "price": 60.77,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-impressora-multifuncional-jato-de-tinta-colorida#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - JUAZEIRO DO NORTE (DR ) - DESENV. SOCIAL E TRAB.xlsx",
+                  "sheet": "DESENV SOCIAL MAR23 ",
+                  "row": 16
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE NOBREAK, ESPECIFICAÇÕES MÍNIMAS",
+                "description": "LOCAÇÃO DE NOBREAK, ESPECIFICAÇÕES MÍNIMAS: NOBREAK DE 2000VA OU 2KVA, ENTRADA BIVOLT (115-220V) COM 6 SAÍDAS115V, COM AUTONOMIA MÍNIMA DE 60 MINUTOS QUANTIDADE DE TOMADAS: MÍNIMO 6",
+                "quantity": 0,
+                "price": 125.69,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-nobreak-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - JUAZEIRO DO NORTE (DR ) - DESENV. SOCIAL E TRAB.xlsx",
+                  "sheet": "DESENV SOCIAL MAR23 ",
+                  "row": 18
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE ESTABILIZADOR 1000VA OU 1KVA OU 600W",
+                "description": "LOCAÇÃO DE ESTABILIZADOR 1000VA OU 1KVA OU 600W, ENTRADA BIVOLT (115-220V) E SAÍDA 115V QUANTIDADE DE TOMADAS: MÍNIMO 4",
+                "quantity": 70,
+                "price": 12.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-estabilizador-1000va-ou-1kva-ou-600w#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - JUAZEIRO DO NORTE (DR ) - DESENV. SOCIAL E TRAB.xlsx",
+                  "sheet": "DESENV SOCIAL MAR23 ",
+                  "row": 19
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

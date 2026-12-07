@@ -75,11 +75,17 @@ trap 'echo "❌ FALHA em $(date "+%F %T") (linha $LINENO)"' ERR
   if etapa 2; then
     echo "###### 2/9 CADASTROS (clientes, contratos, contratantes, equipamentos, insumos) ######"
     timeout 10800 "$VENV" main.py cadastros --ignorar-pendentes --incluir-novos
+    echo "###### 2b/9 REBUILD contract_recipient_addresses ######"
+    timeout 1800 "$VENV" ajustes_pos_migracao/rebuild_recipient_addresses.py \
+      --apply --confirmar "CONFIRMO LOCAL-REFATORADO"
   fi
 
   if etapa 3; then
     echo "###### 3/9 MOVIMENTOS (aluguel, substituicao, reserva, devolucao, manutencao, datas, status, estoque) ######"
     timeout 21600 "$VENV" main.py movimentos
+    echo "###### 3b/9 BACKFILL last_movement_item_customer_id ######"
+    timeout 1800 "$VENV" ajustes_pos_migracao/backfill_last_movement_item.py \
+      --destino local --apply --confirmar "CONFIRMO LOCAL-REFATORADO"
   fi
 
   if etapa 4; then
@@ -98,6 +104,12 @@ trap 'echo "❌ FALHA em $(date "+%F %T") (linha $LINENO)"' ERR
     timeout 3600 "$VENV" importar_delta_movimentos.py \
       --json "$JSON" --inicio "$INICIO" --fim "$FIM" \
       --out-dir "$OUT_DELTA" --ledger "$LEDGER" --apply
+    echo "###### 6b/9 BACKFILL last_movement_item_customer_id (pos-delta) ######"
+    timeout 1800 "$VENV" ajustes_pos_migracao/backfill_last_movement_item.py \
+      --destino local --apply --confirmar "CONFIRMO LOCAL-REFATORADO"
+    echo "###### 6c/9 BACKFILL shipment_movements (envio x movimento) ######"
+    timeout 1800 "$VENV" backfill_shipment_movements.py --apply \
+      --audit-csv "$OUT_DELTA/shipment_movements_audit.csv"
   fi
 
   if etapa 6; then
@@ -115,6 +127,9 @@ trap 'echo "❌ FALHA em $(date "+%F %T") (linha $LINENO)"' ERR
   if etapa 8; then
     echo "###### 8/9 REQUISICOES 2026 --execute ######"
     timeout 1800 "$VENV" main.py requisicoes --execute
+    echo "###### 8b/9 BACKFILL last_movement_item_customer_id (pos-requisicoes) ######"
+    timeout 1800 "$VENV" ajustes_pos_migracao/backfill_last_movement_item.py \
+      --destino local --apply --confirmar "CONFIRMO LOCAL-REFATORADO"
   fi
 
   if etapa 9; then

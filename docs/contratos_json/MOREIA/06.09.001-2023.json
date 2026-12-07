@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|06.09.001/2023|SECRETARIA DE ESPORTES",
+    "source_contract_id": null,
+    "number": "06.09.001/2023",
+    "name": "SECRETARIA DE ESPORTES",
+    "customer_alias": "PREFEITURA MUNICIPAL DE TAUÁ",
+    "recipient_aliases": [
+      "SECRETARIA DE ESPORTES"
+    ],
+    "contract_type": "PESSOA_JURIDICA",
+    "contract_status": "ENCERRADO",
+    "object": "Contratação de empresa especializada em serviços de locação de equipamentos de informática, incluindo distribuição e instalação, suporte, assistência técnica e manutenção preventiva e corretiva in-loco na sede e zona rural, reposição de peças e insumos (exceto papel), para atender o andamento dos serviços administrativos, bem como a manutenção das atividades exercidas pelos servidores da Secretaria de Esportes do Município de Tauá/CE.",
+    "original_start_date": "2023-09-11",
+    "created_at": "2023-09-11T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - ESPORTES - (AD CRATO) 02.xlsx",
+        "sheet": "SEESP - SET23",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2023-09-11",
+              "end_date": "2024-09-10",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2024-09-10",
+              "total_amount": 3768.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "Locação de computador com processador mínimo Intel CORE I5 ou Amd fx mínimo 3.20ghz; memória 8gb; hd1 tb; leitor de cartão de memória; placa de vídeo integrada; placa de som integrada; placa de rede wireless 802.11b/g/n; sistema operacional Windows 10 em ",
+                "description": "Locação de computador com processador mínimo Intel CORE I5 ou Amd fx mínimo 3.20ghz; memória 8gb; hd1 tb; leitor de cartão de memória; placa de vídeo integrada; placa de som integrada; placa de rede wireless 802.11b/g/n; sistema operacional Windows 10 em português; monitor mínimo 21\"; teclado sem fio português-brasil, mouse óptico sem fio; regulador de tensão 1.000w bivolt; cor do gabinete, monitor, mouse e teclado: preto; (aumento de capacidade da velocidade de processamento, armazenamento, memoria e tamanho do monitor de vídeo) para atender as necessidades dos softwares da contratante sem ônus para contratante)",
+                "quantity": 1,
+                "price": 174.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-computador-com-processador-minimo-intel-core-i5-ou-amd-fx-minimo-3-20ghz-memoria-8gb-hd1-tb-leitor-de-cartao-de-memoria-placa-de-video-integrada-placa-de-som-integrada-placa-de-rede-wireless-802-11b-g-n-sistema-operacional-windows-10-em#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - ESPORTES - (AD CRATO) 02.xlsx",
+                  "sheet": "SEESP - SET23",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "Locação de impressora MF1 multifuncional colorida especificação",
+                "description": "Locação de impressora MF1 multifuncional colorida especificação: tamanho máximo do papel: 8.5\" x 44\" resolução da impressão mínimo: 5760 x 1440 Dpi velocidade de impressão modo rápido preto mínimo: 26ppm (páginas por minuto) velocidade de impressão modo rápido colorido mínimo: 13ppm (páginas por minuto bandeja de entrada de papel mínimo 50 folhas. Interface padrão: Usb e Wifi. Compatibilidade Windows e Mac, equipada com sistema de alimentação continua de tinta bulklnk com capacidade para armazenamento l00ml para cada cor com fornecimento de uma recarga completa por mês",
+                "quantity": 1,
+                "price": 140.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-impressora-mf1-multifuncional-colorida-especificacao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - ESPORTES - (AD CRATO) 02.xlsx",
+                  "sheet": "SEESP - SET23",
+                  "row": 14
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

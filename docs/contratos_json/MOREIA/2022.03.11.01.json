@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2022.03.11.01|SECRETARIA MUNICIPAL DE SAUDE",
+    "source_contract_id": null,
+    "number": "2022.03.11.01",
+    "name": "SECRETARIA MUNICIPAL DE SAUDE",
+    "customer_alias": "PREFEITURA MUNICIPAL DE GRANJA",
+    "recipient_aliases": [
+      "SECRETARIA MUNICIPAL DE SAUDE"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "LOTE I: EQUIPAMENTOS DE INFORMATICA",
+    "original_start_date": "2022-03-11",
+    "created_at": "2022-03-11T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - GRANJA (DR) 2022 - SAÚDE (MICROS E TABLET...).xlsx",
+        "sheet": "SAUDE 2022.03.11.01  MAR23",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2022-03-11",
+              "end_date": "2022-12-31",
+              "duration": 10,
+              "max_duration": 10,
+              "max_end_date": "2022-12-31",
+              "total_amount": 413970.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "IMPRESSORA MULTIFUNCIONAL LASER MONOCROMÁTICA",
+                "description": "IMPRESSORA MULTIFUNCIONAL LASER MONOCROMÁTICA – Especificação Mínima: Tecnologia laser eletrofotográfico, 34 ppm, memória 256mb, processador mínimo 400MHz, conexão usb 2.0 ethernet e wireless, Duplex Padrão, capacidade padrão de papel Bandeja de 250 folhas + Bandeja de Alimentação Manual de 50 folhas, tipo do papel suportado Fino, Comum, Espesso, Reciclado, Colorido, Especial, Timbrado, Pré-impresso, Resma, Cartolina, Etiqueta, Envelope, redução/ampliação 25 a 400% resolução da cópia 600x600dpi, digitaliza colorido sim, digitaliza para arquivo, imagem e e- mail sistema, operacional compatível Windows 7, 8.1, 10, Windows Server 2008 (SP2 ou posterior), 2008R2, 2012/2012R2, 2016 Mac OS: 10.10 ou posterior Linux: Ubuntu 16.04LTS, Ubuntu 16.10, openSUSE 13.1, openSUSE 13.2, Red Hat Enterprise Linux 6, 7, resolução do scanner 600 x 600 dpi, resolução de impressão 1200 x 1200 dpi, 1200 x 600 dpi, 600 x 600 dpi.",
+                "quantity": 60,
+                "price": 222.0,
+                "months": 10,
+                "occurrence": 0,
+                "lineage_key": "impressora-multifuncional-laser-monocromatica#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - GRANJA (DR) 2022 - SAÚDE (MICROS E TABLET...).xlsx",
+                  "sheet": "SAUDE 2022.03.11.01  MAR23",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "Tablet",
+                "description": "Tablet - Especificação Mínima: Dispositivo portátil, de tamanho pequeno e com tela sensível ao toque. Permite acessar a internet, enviar e-mails, utilizar aplicativos e funcionalidades de acordo com demandas próprias. Especificação: Sistema operacional Android 9.0 ou superior, tela de no mínimo 10 polegadas com tecnologia HD Ips; Processador no mínimo Quad Core 1.3GHz ou similar; Armazenamento interno de 32GB ou superior; Deve possuir SLOT para cartão de memória microsd; Câmera traseira de no mínimo 5MP e frontal com no mínimo 2MP; Conexão USB, Wi-fi, Bluetooth e 3G. Deve possuir sistema de GPS integrado.",
+                "quantity": 135,
+                "price": 88.2,
+                "months": 10,
+                "occurrence": 0,
+                "lineage_key": "tablet#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - GRANJA (DR) 2022 - SAÚDE (MICROS E TABLET...).xlsx",
+                  "sheet": "SAUDE 2022.03.11.01  MAR23",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "Microcomputador Especificação mínima",
+                "description": "Microcomputador Especificação mínima: Microcomputador I3 com 4gb, HD de 320GB ou SSD de 120GB, monitor mínimo 17”polegadas, estabilizador de tensão, teclado emouse. Aumento da capacidade do processamento (geração do processador), monitor, memória, HD ou tipo de HD, sem ônus para o contratante",
+                "quantity": 105,
+                "price": 154.0,
+                "months": 10,
+                "occurrence": 0,
+                "lineage_key": "microcomputador-especificacao-minima#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - GRANJA (DR) 2022 - SAÚDE (MICROS E TABLET...).xlsx",
+                  "sheet": "SAUDE 2022.03.11.01  MAR23",
+                  "row": 14
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|16.08.002/2023|SECRETARIA DE EDUCAÇÃO",
+    "source_contract_id": null,
+    "number": "16.08.002/2023",
+    "name": "SECRETARIA DE EDUCAÇÃO",
+    "customer_alias": "PREFEITURA MUNICIPAL DE TAUÁ",
+    "recipient_aliases": [
+      "SECRETARIA DE EDUCAÇÃO"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "Serviços de locações de equipamentos de informática, incluindo distribuição e instalação, suporte, assistência técnica e manutenção preventiva e corretiva IN-LOCO na Sede e Zona rural, reposição de peças e insumos (exceto papel), para o atendimento dos laboratórios das escolas municipais da Secretaria da Educação da prefeitura de Tauá/CE",
+    "original_start_date": "2023-08-17",
+    "created_at": "2023-08-17T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - EDUCAÇÃO (AD CATUNDA).xlsx",
+        "sheet": "EDUC (AD CRATO)- AGOS23",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2023-08-17",
+              "end_date": "2024-08-16",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2024-08-16",
+              "total_amount": 271440.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "LOCAÇÃO DE COMPUTADOR COM PROCESSADOR MINIMO INTEL CORE I5 OU AMD FX MINIMO 3.20GHZ; MEMÓRIA 8GB; HD1 TB; LEITOR DE CARTÃO DE MEMÓRIA; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDONS 10 EM",
+                "description": "LOCAÇÃO DE COMPUTADOR COM PROCESSADOR MINIMO INTEL CORE I5 OU AMD FX MINIMO 3.20GHZ; MEMÓRIA 8GB; HD1 TB; LEITOR DE CARTÃO DE MEMÓRIA; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDONS 10 EM PORTUGUÊS; MONITOR MINIMO 21\"; TECLADO SEM FIO PORTUGUES -BRASIL; MOUSE OPTICO SEM FIO; REGULADOR DE TENÇÃO 1.000W BIVOT; COR DO GABINETE, MONITOR, MOUSE E TECLADO: PRETO; (AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA CONTRATANTE).",
+                "quantity": 69,
+                "price": 174.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-computador-com-processador-minimo-intel-core-i5-ou-amd-fx-minimo-3-20ghz-memoria-8gb-hd1-tb-leitor-de-cartao-de-memoria-placa-de-video-integrada-placa-de-som-integrada-placa-de-rede-wireless-802-11-b-g-n-sistema-operacional-windons-10-em#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - EDUCAÇÃO (AD CATUNDA).xlsx",
+                  "sheet": "EDUC (AD CRATO)- AGOS23",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE COMPUTADOR COM PROCESSADOR MINIMO INTEL CORE I7 OU AMD FX MINIMO 3.40GHZ; MEMÓRIA 8GB; HD1 TB; LEITOR DE CARTÃO DE MEMÓRIA; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDONS 10 EM",
+                "description": "LOCAÇÃO DE COMPUTADOR COM PROCESSADOR MINIMO INTEL CORE I7 OU AMD FX MINIMO 3.40GHZ; MEMÓRIA 8GB; HD1 TB; LEITOR DE CARTÃO DE MEMÓRIA; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDONS 10 EM PORTUGUÊS; MONITOR MINIMO 21\"; TECLADO SEM FIO PORTUGUES -BRASIL; MOUSE OPTICO SEM FIO; REGULADOR DE TENÇÃO 1.000W BIVOT; COR DO GABINETE, MONITOR, MOUSE E TECLADO: PRETO; (AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VIDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA CONTRATANTE).",
+                "quantity": 61,
+                "price": 174.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-computador-com-processador-minimo-intel-core-i7-ou-amd-fx-minimo-3-40ghz-memoria-8gb-hd1-tb-leitor-de-cartao-de-memoria-placa-de-video-integrada-placa-de-som-integrada-placa-de-rede-wireless-802-11-b-g-n-sistema-operacional-windons-10-em#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - EDUCAÇÃO (AD CATUNDA).xlsx",
+                  "sheet": "EDUC (AD CRATO)- AGOS23",
+                  "row": 13
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

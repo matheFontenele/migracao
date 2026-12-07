@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|09.10.001/2023|SERVIÇO AUTÔNOMO DE SANEAMENTO AMBIENTAL RURAL",
+    "source_contract_id": null,
+    "number": "09.10.001/2023",
+    "name": "SERVIÇO AUTÔNOMO DE SANEAMENTO AMBIENTAL RURAL",
+    "customer_alias": "PREFEITURA MUNICIPAL DE TAUÁ",
+    "recipient_aliases": [
+      "SERVIÇO AUTÔNOMO DE SANEAMENTO AMBIENTAL RURAL"
+    ],
+    "contract_type": "PESSOA_JURIDICA",
+    "contract_status": "ENCERRADO",
+    "object": "CONTRATAÇÃO DE EMPRESA PARA A PRESTAÇÃO DO SERVIÇO DE LOCAÇÃO DE EQUIPAMENTOS DE INFORMÁTICA, COM SUPORTE, ASSISTÊNCIA TÉCNICA E MANUTENÇÃO PREVENTIVA E CORRETIVA IN-LOCO, BEM COMO ATUAÇÃO NOS PROCESSOS DE GERENCIAMENTO DE SERVIÇOS, PARA ATENDER AS NECESSIDADES DO SERVIÇO AUTÔNOMO DE SANEAMENTO AMBIENTAL RURAL DO MUNICÍPIO DE TAUÁ/CE.",
+    "original_start_date": "2023-10-30",
+    "created_at": "2023-10-30T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - SESAR - SAÚDE (AD INDEPENEDÊNCIA).xlsx",
+        "sheet": "SESAR-NOV23",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2023-10-30",
+              "end_date": "2024-10-30",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2024-10-30",
+              "total_amount": 30312.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "IMPRESSORA LASER MONOCROMÁTICA Especificações Mínimas",
+                "description": "IMPRESSORA LASER MONOCROMÁTICA Especificações Mínimas: Impressora laser monocromática A4 mínimo 30ppm 600x600dpi – franquia de impressão de 7000 páginas mês. Serviços integrados na locação do equipamento: instalação, desinstalação, transformador de energia quando necessário, cabeamento de rede, configuração (em maquinas do contrato, de terceiros ou de propriedade da contratante), recarga de toner – fusores – tinta - cabeças de impressão-pulseiras- ribbon - etiquetas adesivas – reveladores – máster e demais insumos exceto papel sem ônus para o contratante. ATENÇÃO: o CONTRATADO deve dispor de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Aumento da velocidade de impressão, tipo de conexão e qualidade sem ônus para o contratante.",
+                "quantity": 2,
+                "price": 250.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-laser-monocromatica-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - SESAR - SAÚDE (AD INDEPENEDÊNCIA).xlsx",
+                  "sheet": "SESAR-NOV23",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "NOTBOOK CORE l5 Especificações Mínimas",
+                "description": "NOTBOOK CORE l5 Especificações Mínimas: NOTEBOOK CORE l5 ou AMD Ryzen5 mínimo 6° geração, 1TB monitor 14” memória 4 GB Windows 10 ou superior. Aumento da capacidade de processamento (geração do processador), monitor, memória, HD ou tipo de HD, qualidade da webcan sem ônus para o contratante. ATENÇÃO o CONTRATADO deve dispor de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Serviços integrados na locação do equipamento: instalação/desinstalação de antivírus e softwares do contratante ou de terceiros, instalação e/ou de redes/intranet/internet incluindo cabos (de rede ou fibra ótica) a conectores, impressora, acessório, estabilizador, placas, filtros, de linha, extensões de energia sem ônus para o contratante.",
+                "quantity": 1,
+                "price": 350.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notbook-core-l5-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - SESAR - SAÚDE (AD INDEPENEDÊNCIA).xlsx",
+                  "sheet": "SESAR-NOV23",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "MICRO CORE I7 Especificações Mínimas",
+                "description": "MICRO CORE I7 Especificações Mínimas: Micro Desktop 17 ou AMD Ryzen7 mínimo 3° geração, Memória 8GB HD 1TB monitor 19\". Windows 10 ou superior. Aumento da capacidade do processamento (geração do processador), monitor, memória, HD ou tipo de HD, inclusão de Webcam sem ônus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em caso de pane em no máximo 4 (quatro) horas. Serviços integrados na locação do equipamento: Instalação/desinstalação de antivírus e softwares do contratante ou de terceiros, instalação e/ou configuração de redes/intranet/internet incluindo cabos (de rede ou fibra ótica) e conectores, impressoras, acessórios, estabilizador, placas, filtros de linha, extensões de energia sem ônus para o contratante.",
+                "quantity": 1,
+                "price": 350.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "micro-core-i7-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - SESAR - SAÚDE (AD INDEPENEDÊNCIA).xlsx",
+                  "sheet": "SESAR-NOV23",
+                  "row": 14
+                }
+              },
+              {
+                "alias": "MICRO CORE I5 Especificações Mínimas",
+                "description": "MICRO CORE I5 Especificações Mínimas: Micro Desktop 15 ou AMD Ryzen5 mínimo 3° geração, memória 4GB HD 500GB monitor 19\". Windows 10 ou superior. Aumento da capacidade do processamento (geração do processador), monitor, memória, HD ou tipo de HD, inclusão Webcam sem ônus para o contratante. Atenção: o CONTRATADO deverá dispor de equipamento de backup em estoque para troca em TU caso de pane em no máximo 4 (quatro) horas. Serviços integrados na locação do equipamento: Instalação/desinstalação de antivírus e softwares do contratante ou de terceiros, instalação e/ou configuração de redes/intranet/internet incluindo cabos (de rede ou fibra ótica) e conectores, impressoras, acessórios, estabilizador, placas, filtros de linha, extensões de energia sem ônus para o contratante.",
+                "quantity": 6,
+                "price": 221.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "micro-core-i5-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - SESAR - SAÚDE (AD INDEPENEDÊNCIA).xlsx",
+                  "sheet": "SESAR-NOV23",
+                  "row": 15
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

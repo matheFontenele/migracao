@@ -42,6 +42,7 @@ ajustes/*.xlsx
 ajustes/delta_apply_*/
 ajustes/delta_plan_*/
 ajustes/logs_requisicoes_2026/
+ajustes/relatorio_*/
 docs/log_status_corrigidos.csv
 
 # Docker and compose local overrides

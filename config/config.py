@@ -13,7 +13,16 @@ MAPPING_SC = {1379}
 # REGRAS DE EXCEÇÃO E FILTROS
 # =========================================================================
 ORGANIZACOES_BLOQUEADAS = {1123, 1351, 1366}  # 1351 = TONER ADI (não migrar seus clientes)
-CLIENTES_BLOQUEADOS = {2131, 2707, 10672, 10651}
+CLIENTES_BLOQUEADOS = {
+    2131,
+    2707,
+    10672,
+    10651,
+    # "P M" sem CNPJ/endereço, sem movimento e sem equipamento (IDs legado
+    # 10453 e 10454). Não devem existir no refatorado.
+    10453,
+    10454,
+}
 # Clientes cujo nome contém "RESERVA" mas são centros de preparação de
 # oficiais da reserva (não são cópias de titular/reserva).
 FALSOS_RESERVAS = {10482, 10487}
@@ -35,7 +44,10 @@ CLIENTES_ESTOQUE = {
     4029,   # MOREIA TECNOLOGIA - LOCACOES
     3622,   # ALUCOM LOCACOES
     3967,   # ALUCOM LOCACOES
+    10405,  # MOREIA TECNOLOGIA (cópia de estoque da própria MOREIA)
+    10406,  # MOREIA TECNOLOGIA (cópia de estoque da própria MOREIA)
     10428,  # ALUCOM LTDA
+    10430,  # MOREIRA TECNOLOGIA (cópia de estoque da própria MOREIA)
     10431,  # ALUCOM LTDA
     10432,  # ALUCOM LTDA
     10468,  # ALUCOM ESTOQUE
@@ -231,6 +243,93 @@ MESCLAGENS_CLIENTE = {
         "id_alvo": 3576,
         "nome_alvo": "IZZI SOLUÇÕES EM COBRANÇAS E TELEATENDIMENTO LTDA",
     },
+    # Duplicatas apontadas no relatório de similaridade e aprovadas para
+    # mesclagem. Em cada par o alvo é a cópia com movimento/contrato; a outra
+    # está vazia no banco e entra no de/para de movimentos, contratos e delta.
+    "COMARES": {
+        "ids": (4555, 7588),
+        "id_alvo": 7588,
+        "nome_alvo": "CONSORCIO MUNICIPAL PARA ATERRO DE RESIDUOS SOLIDOS - UNIDADE CRATO - COMARES",
+    },
+    "TAUA_PROTECAO_SOCIAL": {
+        "ids": (3883, 4480),
+        "id_alvo": 3883,
+        "nome_alvo": "P M DE TAUA - SECRETARIA DE PROTECAO SOCIAL, CIDADANIA E DIREITOS HUMANOS",
+    },
+    "ACOPIARA_TRANSITO": {
+        "ids": (3846, 4442),
+        "id_alvo": 3846,
+        "nome_alvo": "P M DE ACOPIARA/SUPERINTENDENCIA DE TRANSPORTE E TRANSITO",
+    },
+    "CASCAVEL_SAUDE_PESSOAL": {
+        "ids": (2220, 3717),
+        "id_alvo": 3717,
+        "nome_alvo": "P M DE CASCAVEL - SECRETARIA DE SAÚDE - SETOR PESSOAL",
+    },
+    "CATUNDA_SAUDE": {
+        "ids": (3512, 3743),
+        "id_alvo": 3512,
+        "nome_alvo": "P. M. DE CATUNDA - SECRETARIA DE SAÚDE",
+    },
+    "CITI": {
+        "ids": (10493, 10498),
+        "id_alvo": 10493,
+        "nome_alvo": "COMPANHIA DE INFRAESTRUTURA TECNOLOGIA E INOVAÇÃO-CITI",
+    },
+    # Duplicatas de mesmo nome na MESMA organização (clientes raiz, sem
+    # hierarquia no legado). Todas as cópias estão sem contrato, movimento e
+    # equipamento no refatorado; os alvos concentram o uso.
+    "ANTONIA_ELIANE": {
+        "ids": (1505, 1176),
+        "id_alvo": 1176,
+        "nome_alvo": "ANTONIA ELIANE GOMES BONFIM",
+        # 1505 também é ID de setor no legado (colisão de IDs): libera o guard.
+        "ignorar_guarda_hierarquia": True,
+    },
+    "COMITE_INES_ARRUDA": {
+        "ids": (398, 394),
+        "id_alvo": 394,
+        "nome_alvo": "COMITÉ INÉS ARRUDA 15",
+        # 398 também é ID de setor/departamento no legado (colisão de IDs).
+        "ignorar_guarda_hierarquia": True,
+    },
+    "DOACAO": {
+        "ids": (10515, 724),
+        "id_alvo": 724,
+        "nome_alvo": "DOAÇÃO",
+    },
+    "EXCELL_EVENTOS": {
+        "ids": (1001, 999),
+        "id_alvo": 999,
+        "nome_alvo": "EXCELL EVENTOS",
+    },
+    "JOAO_ANDERSON": {
+        "ids": (10719, 11090),
+        "id_alvo": 11090,
+        "nome_alvo": "JOÃO ANDERSON MAGALHÃES DE FREITAS",
+    },
+    "MARIA_AUGUSTA": {
+        "ids": (687, 686),
+        "id_alvo": 686,
+        "nome_alvo": "MARIA AUGUSTA FERREIRA DE MENEZES",
+        # 687 também é ID de setor no legado (colisão de IDs): libera o guard.
+        "ignorar_guarda_hierarquia": True,
+    },
+    "MATHEUS_KOSUGI": {
+        "ids": (10725, 10733),
+        "id_alvo": 10733,
+        "nome_alvo": "MATHEUS HERNANDES BATISTA KOSUGI",
+    },
+    "REIDENE_SOUSA": {
+        "ids": (10727, 10731),
+        "id_alvo": 10731,
+        "nome_alvo": "REIDENE GERTRUDES SOUSA",
+    },
+    "SEBRAE_UBAJARA": {
+        "ids": (2760, 3502),
+        "id_alvo": 3502,
+        "nome_alvo": "SEBRAE - UBAJARA",
+    },
 }
 
 # Clientes que atuam como base/estoque apenas para a regra de status do ajuste.
@@ -331,11 +430,13 @@ ENDERECOS_BASES = [
 # =========================================================================
 # ENDEREÇOS BASES MESCLADAS
 # =========================================================================
+# Bases avulsas: a rua fictícia ("Rua/Avenida Exemplo") foi removida. Cidade
+# e UF continuam reais; rua vazia é gravada como NULL em addresses.street.
 BASES_AVULSOS = {
     "Box São Luis": {
         "alias": "Box São Luis",
         "zip": "12345-678",
-        "street": "Rua Exemplo",
+        "street": None,
         "number": "123",
         "city": "São Luis",
         "state": "MA",
@@ -344,7 +445,7 @@ BASES_AVULSOS = {
     "Estoque Santa Catarina": {
         "alias": "Box Santa Catarina",
         "zip": "98765-432",
-        "street": "Avenida Exemplo",
+        "street": None,
         "number": "456",
         "city": "Florianópolis",
         "state": "SC",
@@ -353,7 +454,7 @@ BASES_AVULSOS = {
     "Estoque Paraíba": {
         "alias": "Box Paraíba",
         "zip": "54321-987",
-        "street": "Rua Exemplo 2",
+        "street": None,
         "number": "789",
         "city": "João Pessoa",
         "state": "PB",
@@ -362,7 +463,7 @@ BASES_AVULSOS = {
     "Box Brasilia": {
         "alias": "Box Brasilia",
         "zip": "67890-123",
-        "street": "Avenida Exemplo 2",
+        "street": None,
         "number": "321",
         "city": "Distrito Federal",
         "state": "DF",
@@ -371,7 +472,7 @@ BASES_AVULSOS = {
     "Estoque Caucaia": {
         "alias": "Box Caucaia",
         "zip": "13579-246",
-        "street": "Rua Exemplo 3",
+        "street": None,
         "number": "654",
         "city": "Caucaia",
         "state": "CE",
@@ -380,7 +481,7 @@ BASES_AVULSOS = {
     "Estoque Aracati": {
         "alias": "Box Aracati",
         "zip": "24680-135",
-        "street": "Avenida Exemplo 3",
+        "street": None,
         "number": "987",
         "city": "Aracati",
         "state": "CE",

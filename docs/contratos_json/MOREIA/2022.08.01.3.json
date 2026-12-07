@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2022.08.01.3|SECRETARIA MUNICIPAL DE INFRAESTRUTURA",
+    "source_contract_id": null,
+    "number": "2022.08.01.3",
+    "name": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA",
+    "customer_alias": "PREFEITURA MUNICIPAL DO CRATO",
+    "recipient_aliases": [
+      "SECRETARIA MUNICIPAL DE INFRAESTRUTURA"
+    ],
+    "contract_type": "PESSOA_JURIDICA",
+    "contract_status": "ENCERRADO",
+    "object": "CONTRATAÇÃO DE SERVIÇOS DE LOCAÇÃO DE EQUIPAMENTOS DE INFORMÁTICA, INCLUINDO DISTRIBUIÇÃO E INSTALAÇÃO, SUPORTE, ASSISTÊNCIA TÉCNICA E MANUTENÇÃO PREVENTIVA E CORRETIVA IN-LOCO NA SEDE, REPOSIÇÃO DE PEÇAS E INSUMOS (EXCETO PAPEL) DESTINADOS A SECRETARIA MUNICIPAL DE INFRAE S TRUTURA DO MUNICÍPIO DE CRATO-CE",
+    "original_start_date": "2022-08-01",
+    "created_at": "2022-08-01T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - CRATO (DR) - 2022.01.21.1 SEINFRA - VIGENTE.xlsx",
+        "sheet": " 2022.08.01.3 SEINFRA JAN25",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2022-08-01",
+              "end_date": "2023-07-31",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2023-07-31",
+              "total_amount": 119349.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "LOCAÇAO DE MULTIFUNCIONAL JATO DE TINTA COLORIDA ESPECIFICAÇAO",
+                "description": "LOCAÇAO DE MULTIFUNCIONAL JATO DE TINTA COLORIDA ESPECIFICAÇAO: MULTIFUNCIONAL JATO DE TINTA COLORIDA ESPECIFICAÇÃO: TAMANHO MAXIMO DO PAPEL: OFÍCIO (21.6 X 35,6 CM) RESOLUÇÃO DA IMPRESSÃO MÍNIMO: 4800 X 1200 DPI; VELOCIDADE DE IMPRESSÃO MINIMO 8IPM; BANDEJA DE ENTRADA DE PAPEL MINIMO 50 FOLHAS; INTERFACE PADRÃO: USB E WIFI COMPATIBILIDADE WINDOWS; EQUIPADA COM SISTEMA DE ALIMENTAÇÃO CONTINUA DE TINTA BULKINK ORIGINAL DO FABRICANTE COM CAPACIDADE PARA ARMAZENAMENTO MINIMO DE 100ML PARA CADA COR COM FORNECIMENTO DE UMA RECARGA COMPLETA POR MES; (ATUALIZACÃO DO AUMENTO DA CAPACIDADE DE IMPRESSÃO OU QUALIDADE DE IMPRESSÃO SEM ONUS PARA O CONTRATANTE)",
+                "quantity": 1,
+                "price": 135.75,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-multifuncional-jato-de-tinta-colorida-especificacao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.01.21.1 SEINFRA - VIGENTE.xlsx",
+                  "sheet": " 2022.08.01.3 SEINFRA JAN25",
+                  "row": 11
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE IMPRESSORA MULTIFUNCIONAL COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS",
+                "description": "LOCAÇÃO DE IMPRESSORA MULTIFUNCIONAL COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: MULTIFUNCIONAL LASER MONOCROMÁTICA ESPECIFICAÇÕES: TAMANHO MAXIMO DO PAPEL: OFÍCIO (21.6 X 35,6 CM); VELOCIDADE DE IMPRESSÃO MÍNIMA 30PPM (PÁGINA POR MINUTO) RESOLUÇÃO: MÍNIMO 1.200 X 1.200 DPI DE RESOLUÇÃO; CAPACIDADE DE IMPRESSÃO DUPLEX: AUTOMÁTICO; LOCAÇÃO DE NOTEBOOK CORE I7; NOTEBOOK COM PROCESSADOR INTEL CORE I7 ou AMD FX MINIMO 3.40GHZ; MEMORIA 8GB; HD 1TB; LEITOR DE CARTÃO DE MEMÓRIA; CONEXÃO HDMI; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUES; TELA MINIMO 14,6” WIDESCREEN, TECLADO PORTUGUES-BRASIL E TOUCHPAD INTEGRADOS BATERIA RECARREGAVEL, FONTE BIVOLT; (AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMÓRIA E TAMANHO DO MONITOR DE VÍDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA O CONTRATANTE.",
+                "quantity": 3,
+                "price": 248.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-impressora-multifuncional-com-as-seguintes-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.01.21.1 SEINFRA - VIGENTE.xlsx",
+                  "sheet": " 2022.08.01.3 SEINFRA JAN25",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE NOTEBOOK CORE I7; NOTEBOOK COM PROCESSADOR INTEL CORE I7 ou AMD FX MINIMO 3.40GHZ; MEMORIA 8GB; HD 1TB; LEITOR DE CARTÃO DE MEMÓRIA; CONEXÃO HDMI; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OP",
+                "description": "LOCAÇÃO DE NOTEBOOK CORE I7; NOTEBOOK COM PROCESSADOR INTEL CORE I7 ou AMD FX MINIMO 3.40GHZ; MEMORIA 8GB; HD 1TB; LEITOR DE CARTÃO DE MEMÓRIA; CONEXÃO HDMI; PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA; PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUES; TELA MINIMO 14,6” WIDESCREEN, TECLADO PORTUGUES-BRASIL E TOUCHPAD INTEGRADOS BATERIA RECARREGAVEL, FONTE BIVOLT; (AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMÓRIA E TAMANHO DO MONITOR DE VÍDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ONUS PARA O CONTRATANTE.",
+                "quantity": 1,
+                "price": 396.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-notebook-core-i7-notebook-com-processador-intel-core-i7-ou-amd-fx-minimo-3-40ghz-memoria-8gb-hd-1tb-leitor-de-cartao-de-memoria-conexao-hdmi-placa-de-video-integrada-placa-de-som-integrada-placa-de-rede-wireless-802-11-b-g-n-sistema-op#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.01.21.1 SEINFRA - VIGENTE.xlsx",
+                  "sheet": " 2022.08.01.3 SEINFRA JAN25",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "LOCAÇÃO MENSAL DE COMPUTADOR ALL IN ONE COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: COMPUTADOR ALL IN ONE CORE I3-8145U; RAM 4GB; HD 1TB; PLACA DE REDE WIRELESS 10/100/1000 MPBS; TECLADO SEM FIO PORTUGUÊS ABNT; MOUSE ÓPTICO SEM FIO; WINDOWS 10 PRÓ 64 BIT",
+                "description": "LOCAÇÃO MENSAL DE COMPUTADOR ALL IN ONE COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: COMPUTADOR ALL IN ONE CORE I3-8145U; RAM 4GB; HD 1TB; PLACA DE REDE WIRELESS 10/100/1000 MPBS; TECLADO SEM FIO PORTUGUÊS ABNT; MOUSE ÓPTICO SEM FIO; WINDOWS 10 PRÓ 64 BIT - EM PORTUGUÊS (BRASIL) DEVIDAMENTE LICENCIADO EM CARÁTER PERPETUO COM TODOS OS RECURSOS, PARA GARANTIR ATUALIZAÇÕES DE SEGURANÇA GRATUITAS DURANTE TODO O PRAZO DE GARANTIA ESTABELECIDOS PELO FORNECEDOR DO EQUIPAMENTO; MICROSOFT PROFESSIONAL 2019 LICENCIADO EM CARATER PERPETUO; AUMENTO DE CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO; ARMAZENAMENTO, MEMÓRIA E TAMANHO DO MONITOR DE VÍDEO PARA ATENDER AS NECESSIDADES DOS SOFTWARES SEM ÓNUS PARA O CONTRATANTE.",
+                "quantity": 7,
+                "price": 490.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-mensal-de-computador-all-in-one-com-as-seguintes-especificacoes-minimas-computador-all-in-one-core-i3-8145u-ram-4gb-hd-1tb-placa-de-rede-wireless-10-100-1000-mpbs-teclado-sem-fio-portugues-abnt-mouse-optico-sem-fio-windows-10-pro-64-bit#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.01.21.1 SEINFRA - VIGENTE.xlsx",
+                  "sheet": " 2022.08.01.3 SEINFRA JAN25",
+                  "row": 14
+                }
+              },
+              {
+                "alias": "LOCAÇÃO MENSAL DE COMPUTADOR ALL IN ONE CORE I7 COM AS SEGUINTES ESPECIFICAÇÕES MINIMAS; COMPUTADOR ALL IN ONE CORE I7; PROCESSADOR CORE I7 OU AMD RADEON; RAM 8GB; HB 1TB; PLACA DE REDE WIRELESS 10/100/1000 MPBS; MONITOR MINIMO 21\"; TECLADO SEM FIO PORTUG",
+                "description": "LOCAÇÃO MENSAL DE COMPUTADOR ALL IN ONE CORE I7 COM AS SEGUINTES ESPECIFICAÇÕES MINIMAS; COMPUTADOR ALL IN ONE CORE I7; PROCESSADOR CORE I7 OU AMD RADEON; RAM 8GB; HB 1TB; PLACA DE REDE WIRELESS 10/100/1000 MPBS; MONITOR MINIMO 21\"; TECLADO SEM FIO PORTUGUES ABNT; MOUSE ÓPTICO SEM FIO; WINDOWS 10 PRÔ 64 BIT – EM PORTUGUES (BRASIL) DEVIDAMENTE LICENCIADO EM CARATER PERPETUO COM TODOS OS RECURSOS, PARA GARANTIR ATUALIZAÇÕES DE SEGURANÇA GRATUITAS DURANTE TODO O PRAZO DE GARANTIA ESTABELECIDOS PELO FORNECEDOR DO EQUIPAMENTO; MICROSOFT PROFESSIONAL 2019 LICENCIADO EM CARATER PERPETUO; AUMENTO DA CAPACIDADE DA VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMORIA E TAMANHO DO MONITOR DE VÍDEO PARA ATENDER AS NECESSIDADES DOS SOFTWARES SEM ONUS PARA O CONTRATANTE.",
+                "quantity": 20,
+                "price": 262.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-mensal-de-computador-all-in-one-core-i7-com-as-seguintes-especificacoes-minimas-computador-all-in-one-core-i7-processador-core-i7-ou-amd-radeon-ram-8gb-hb-1tb-placa-de-rede-wireless-10-100-1000-mpbs-monitor-minimo-21-teclado-sem-fio-portug#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - CRATO (DR) - 2022.01.21.1 SEINFRA - VIGENTE.xlsx",
+                  "sheet": " 2022.08.01.3 SEINFRA JAN25",
+                  "row": 15
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

@@ -68,11 +68,12 @@ class NormalizarUfTests(unittest.TestCase):
         self.assertEqual(normalizar_uf("", "São Luís"), "MA")
         self.assertEqual(normalizar_uf(SEM_UF, "FORTALEZA"), "CE")
 
-    def test_sem_resolucao_vira_nao_informado(self):
-        self.assertEqual(normalizar_uf("0", "CASCAVEL"), SEM_UF)
-        self.assertEqual(normalizar_uf("0", "PECÉM"), SEM_UF)
-        self.assertEqual(normalizar_uf(None, None), SEM_UF)
-        self.assertEqual(normalizar_uf("NÃO INFORMADO", ""), SEM_UF)
+    def test_sem_resolucao_fica_vazio(self):
+        self.assertIsNone(SEM_UF)
+        self.assertIsNone(normalizar_uf("0", "CASCAVEL"))
+        self.assertIsNone(normalizar_uf("0", "PECÉM"))
+        self.assertIsNone(normalizar_uf(None, None))
+        self.assertIsNone(normalizar_uf("NÃO INFORMADO", ""))
 
     def test_valor_invalido_mas_resolvivel(self):
         # '0E' não é UF; o município ainda resolve.

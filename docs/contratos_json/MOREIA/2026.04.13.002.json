@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|2026.04.13.002|Secretaria Municipal de Planejamento, Administração e Finanças",
+    "source_contract_id": null,
+    "number": "2026.04.13.002",
+    "name": "Secretaria Municipal de Planejamento, Administração e Finanças",
+    "customer_alias": "PREFEITURA MUNICIPAL DE MONSENHOR TABOSA",
+    "recipient_aliases": [
+      "Secretaria Municipal de Planejamento, Administração e Finanças"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "EM_ANDAMENTO",
+    "object": "SERVIÇOS DE LOCAÇÃO DE EQUIPAMENTOS DE INFORMÁTICA, INCLUINDO INSTALAÇÃO, SUPORTE TÉCNICO E MANUTENÇÃO PREVENTIVA E CORRETIVA ON SITE, TROCA DE PEÇAS E COMPONENTES NECESSÁRIOS A MANUTENÇÃO, BEM COMO O FORNECIMENTO DE INSUMOS NECESSÁRIOS A NÃO INTERRUPÇÃO DOS SERVIÇOS (EXCETO PAPEL E GRAMPO), VISANDO ATENDER DE FORMA SATISFATÓRIA A DEMANDA NECESSÁRIA DA SECRETARIA DE PLANEJAMENTO, ADMINISTRAÇÃO E FINANÇAS DO MUNICÍPIO DE MONSENHOR TABOSA/CE, nas condições estabelecidas no anexo deste contrato.",
+    "original_start_date": "2026-04-13",
+    "created_at": "2026-04-13T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - PLANEJAMENTO, ADMINISTRAÇÃO E FINANÇAS (DR).xlsx",
+        "sheet": "ABR26",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2026-04-13",
+              "end_date": "2027-04-13",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2027-04-13",
+              "total_amount": 29163.36,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "NOTEBOOK",
+                "description": "NOTEBOOK, I5 OU AMD RYZEN5 Memória 8GB SSD 240G Monitor 15 (provavelmente polegadas) Windows 10 ou superior",
+                "quantity": 3,
+                "price": 230.04,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "notebook#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - PLANEJAMENTO, ADMINISTRAÇÃO E FINANÇAS (DR).xlsx",
+                  "sheet": "ABR26",
+                  "row": 11
+                }
+              },
+              {
+                "alias": "MICRO DESKTOP I5 OU AMD RYZEN5 MEMÓRIA 8GB",
+                "description": "MICRO DESKTOP I5 OU AMD RYZEN5 MEMÓRIA 8GB, SSF 480GB, MONITOR 21 POLEGADAS, WINDOWS 11, TECLADO E MOUSE SEM FIO, WIFI",
+                "quantity": 12,
+                "price": 117.18,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "micro-desktop-i5-ou-amd-ryzen5-memoria-8gb#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - PLANEJAMENTO, ADMINISTRAÇÃO E FINANÇAS (DR).xlsx",
+                  "sheet": "ABR26",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "MODULO ISOLADOR ESTABILIZADO 500W SEM ATERRAMENTO MODULO ISOLADOR ESTABILIZADO 500W SEM ATERRAMENTO",
+                "description": "MODULO ISOLADOR ESTABILIZADO 500W SEM ATERRAMENTO MODULO ISOLADOR ESTABILIZADO 500W SEM ATERRAMENTO – MODULO ISOLADOR ESTABILIZADO, COM ATERRAMENTO ELETRÔNICO, ESTABILIZADOR, FILTRO DE LINHA E TRANSFORMADOR DE TENSÃO, DEVERÁ POSSUIR POTÊNCIA NOMINAL MÍNIMA EM REGIME CONTÍNUO DE 500W, DEVERÁ POSSUIR TENSÃO DE SAÍDA 115V,z DEVERÁ POSSUIR TENSÃO DE ENTRADA 115V/220V – BIVOLT AUTOMÁTICO, DEVERÁ POSSUIR ISOLAÇÃO GALVÂNICA ENTRE ENTRADA E SAÍDA, DEVERÁ POSSUIR PARTIDA COM TENSÃO ZERO, DEVERÁ POSSUIR MICROPROCESSADOR, DEVERÁ POSSUIR FILTRO DE LINHA E TRANSFORMADOR DE TENSÃO, DEVERÁ POSSUIR CORRENTE NOMINAL 4.35~2.27 (A), DEVERÁ POSSUIR FUSÍVEL 6.3~4.0 (A), DEVERÁ POSSUIR NO MÁXIMO PROTEÇÃO DE SURTO A 276 (J) CATEGORIA A, DEVERÁ POSSUIR TENSÃO DE OPERAÇÃO 175 (V), DEVERÁ POSSUIR VARIAÇÃO ADMISSÍVEL NA TENSÃO DE SAÍDA, ATÉ: +/- 6% , DEVERÁ POSSUIR RENDIMENTO >93%, DEVERÁ POSSUIR FREQUÊNCIA DE ENTRADA IGUAL A 60 HZ , DEVERÁ POSSUIR NO MÍNIMO 4 (QUATRO) TOMADA DE ALIMENTAÇÃO DE SAÍDA COM PLUGUE DE ACORDO PADRÃO NBR 14136, DEVERÁ POSSUIR CHAVE LIGA/DESLIGA; DEVERÁ POSSUIR INDICAÇÃO LUMINOSA POR MEIO DE 3 LEDS NO PAINEL FRONTAL COM INDICAÇÕES DE REDE NORMAL, REDE ALTA E REDE BAIXA, DEVERÁ POSSUIR PROTEÇÃO CONTRA SURTOS DE TENSÃO PROVENIENTES DE REDE ELÉTRICA ATRAVÉS DE VARISTOR; DEVERÁ POSSUIR DESLIGAMENTO DA SAÍDA POR AUSÊNCIA DE CONSUMO, DEVERÁ POSSUIR PROTEÇÃO CONTRA SOBRECORRENTE NA ENTRADA POR MINIDISJUNTOR REARMÁVEL, DEVERÁ POSSUIR PROTEÇÃO CONTRA SUBTENSÃO E SOBRETENSÃO COM DESLIGAMENTO E REARME AUTOMÁTICO, DEVERÁ POSSUIR PROTEÇÃO CONTRA SOBRECARGA, DEVERÁ POSSUIR PROTEÇÃO CONTRA SOBREAQUECIMENTO COM DESLIGAMENTO E REARME AUTOMÁTICO, DEVERÁ POSSUIR FUNÇÃO TRUE-RMS, DEVERÁ POSSUIR AUTO DIAGNÓSTICO DE PARTIDA, DEVERÁ SER FABRICADO EM GABINETE PLÁSTICO ANTI- CHAMAS; DEVERÁ TER GARANTIA PADRÃO 3 ANOS PARA REPARO OU SUBSTITUIÇÃO.",
+                "quantity": 12,
+                "price": 12.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "modulo-isolador-estabilizado-500w-sem-aterramento-modulo-isolador-estabilizado-500w-sem-aterramento#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - PLANEJAMENTO, ADMINISTRAÇÃO E FINANÇAS (DR).xlsx",
+                  "sheet": "ABR26",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "NOBREAK 700VA",
+                "description": "NOBREAK 700VA",
+                "quantity": 10,
+                "price": 19.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "nobreak-700va#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - PLANEJAMENTO, ADMINISTRAÇÃO E FINANÇAS (DR).xlsx",
+                  "sheet": "ABR26",
+                  "row": 14
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

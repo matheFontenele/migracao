@@ -20,6 +20,32 @@ from utils.mapeador import descobrir_id_organizacao
 from cadastros.clientes.endereco_uf import normalizar_uf
 from cadastros.clientes.endereco_cidade import resolver_cidade
 
+def formatar_cep(valor):
+    """CEP de até 8 caracteres para ``addresses.zip``.
+
+    Vazio/ausente permanece ``None`` (gravado como NULL): a tela mostra o
+    campo em branco em vez do placeholder 'NULO'.
+    """
+    if pd.isna(valor):
+        return None
+    return str(valor).strip()[:8] or None
+
+
+def texto_legado(valor):
+    """Texto do legado sem placeholders; ausente vira ``None`` (NULL)."""
+    if pd.isna(valor):
+        return None
+    texto = str(valor).strip()
+    if texto.lower() in {"", "nan", "none"}:
+        return None
+    return texto
+
+
+def parametro_sql(valor):
+    """Converte NaN/NaT/NA em NULL antes de enviar o parâmetro ao MySQL."""
+    return None if pd.isna(valor) else valor
+
+
 TABELAS_CLIENTES = [
     'addresses', 
     'customers'
@@ -188,6 +214,177 @@ MESCLAGENS_PREFEITURA = {
         "organizacao_alvo": 1122,
         "preservar_hierarquia": True,
     },
+    # Acopiara está cadastrada duas vezes em cada órgão: 33 (ALUCOM/1115) e
+    # 103 (MOREIA/1122) são o mesmo órgão, e 406 (ALUCOM/1115) e 407
+    # (MOREIA/1122) são a versão "2026" do mesmo órgão. Cada par vira uma
+    # única raiz; as secretarias continuam como customers (preservar_hierarquia)
+    # porque contratos e requisições apontam para elas dos dois lados.
+    # ACOPIARA fica na ALUCOM: é lá que estão os contratos de 2024
+    # (2024.01.05.01..05) e a árvore maior (14 secretarias). Os contratos de
+    # 2021 da MOREIA (2021.11.23.01..08) passam a apontar para essa raiz.
+    "ACOPIARA": {
+        "ids": (33, 103),
+        "id_alvo": 33,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE ACOPIARA",
+        "organizacao_alvo": 1115,
+        "preservar_hierarquia": True,
+    },
+    # O cadastro 2026 fica na MOREIA: os contratos e requisições de 2026 são
+    # da org. 1122 (as secretarias de 2026 do mapa de clientes apontam para
+    # 11865/11867, filhas do departamento 407).
+    "ACOPIARA_2026": {
+        "ids": (406, 407),
+        "id_alvo": 407,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE ACOPIARA 2026",
+        "organizacao_alvo": 1122,
+        "preservar_hierarquia": True,
+    },
+    # ------------------------------------------------------------------
+    # Demais prefeituras repetidas identificadas pela varredura da query de
+    # extração de clientes (3 níveis). Em cada grupo o alvo é a cópia com a
+    # maior árvore no legado. ``preservar_hierarquia`` é usado quando
+    # contratos/requisições apontam para as secretarias; sem ele, as
+    # secretarias são achatadas e os clientes viram endereços da raiz.
+    # ------------------------------------------------------------------
+    "IGUATU": {
+        "ids": (4, 66),
+        "id_alvo": 4,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE IGUATU",
+        "organizacao_alvo": 1115,
+    },
+    "CAMOCIM": {
+        "ids": (3, 78),
+        "id_alvo": 3,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE CAMOCIM",
+        "organizacao_alvo": 1115,
+        "preservar_hierarquia": True,
+    },
+    "JUAZEIRO": {
+        "ids": (47, 71),
+        "id_alvo": 71,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE JUAZEIRO",
+        "organizacao_alvo": 1122,
+        "preservar_hierarquia": True,
+    },
+    "QUIXADA": {
+        "ids": (36, 97),
+        "id_alvo": 36,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE QUIXADÁ",
+        "organizacao_alvo": 1115,
+        "preservar_hierarquia": True,
+    },
+    "MARANGUAPE": {
+        "ids": (49, 72),
+        "id_alvo": 49,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE MARANGUAPE",
+        "organizacao_alvo": 1115,
+        "preservar_hierarquia": True,
+    },
+    "GRANJA": {
+        "ids": (35, 80),
+        "id_alvo": 35,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE GRANJA",
+        "organizacao_alvo": 1115,
+        "preservar_hierarquia": True,
+    },
+    # Fortaleza tem três cópias: 1 (ALUCOM/1115), 296 (MOREIA/1122) e
+    # 401 (IP/1311). A ALUCOM concentra os contratos e a maior árvore.
+    "FORTALEZA": {
+        "ids": (1, 296, 401),
+        "id_alvo": 1,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE FORTALEZA",
+        "organizacao_alvo": 1115,
+        "preservar_hierarquia": True,
+    },
+    "BATURITE": {
+        "ids": (60, 278),
+        "id_alvo": 60,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE BATURITÉ",
+        "organizacao_alvo": 1122,
+        "preservar_hierarquia": True,
+    },
+    "ITAPIUNA": {
+        "ids": (69, 372),
+        "id_alvo": 372,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE ITAPIUNA",
+        "organizacao_alvo": 1115,
+    },
+    "REDENCAO": {
+        "ids": (106, 417, 424),
+        "id_alvo": 106,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE REDENÇÃO",
+        "organizacao_alvo": 1122,
+        "preservar_hierarquia": True,
+    },
+    "MARTINOPOLE": {
+        "ids": (38, 73),
+        "id_alvo": 38,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE MARTINOPOLE",
+        "organizacao_alvo": 1115,
+    },
+    "ARACOIABA": {
+        "ids": (23, 59),
+        "id_alvo": 59,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE ARACOIABA",
+        "organizacao_alvo": 1122,
+        "preservar_hierarquia": True,
+    },
+    "MONSENHOR_TABOSA": {
+        "ids": (74, 284),
+        "id_alvo": 284,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE MONSENHOR TABOSA",
+        "organizacao_alvo": 1115,
+        "preservar_hierarquia": True,
+    },
+    "GUARAMIRANGA": {
+        "ids": (70, 390),
+        "id_alvo": 70,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE GUARAMIRANGA",
+        "organizacao_alvo": 1122,
+    },
+    "AMONTADA": {
+        "ids": (383, 384),
+        "id_alvo": 383,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE AMONTADA",
+        "organizacao_alvo": 1115,
+    },
+    # ------------------------------------------------------------------
+    # Remanescentes do rerun: prefeituras que ainda tinham duas raízes
+    # porque o cadastro está em organizações diferentes (ALUCOM/MOREIA/IP).
+    # Alvo = cópia com a maior árvore; contratos da outra organização são
+    # repontados para a raiz alvo (cross-org aceito pelo importador).
+    # ------------------------------------------------------------------
+    "CANINDE": {
+        "ids": (16, 351),
+        "id_alvo": 16,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE CANINDÉ",
+        "organizacao_alvo": 1115,
+        "preservar_hierarquia": True,
+    },
+    "CRATO": {
+        "ids": (41, 63),
+        "id_alvo": 41,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE CRATO",
+        "organizacao_alvo": 1115,
+        "preservar_hierarquia": True,
+    },
+    # São Luís já é unificada por _unificar_sao_luis (287/290/409/411/412).
+    # A raiz 346/PM SÃO LUÍS (IP) ficava de fora; incluir só ela aqui a absorve
+    # sem tocar na organização das secretarias 2026 (divisão intencional).
+    "SAO_LUIS": {
+        "ids": (346,),
+        "id_alvo": 287,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE SÃO LUÍS",
+        "organizacao_alvo": 1122,
+        "preservar_hierarquia": True,
+    },
+    "MATO_GROSSO_DO_SUL": {
+        "ids": (113, 291),
+        "id_alvo": 113,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE MATO GROSSO DO SUL",
+        "organizacao_alvo": 1122,
+        "preservar_hierarquia": True,
+    },
 }
 
 # Clientes-raiz do legado (sem setor/departamento) que são apenas o cadastro
@@ -196,7 +393,14 @@ MESCLAGENS_PREFEITURA = {
 # movimentos e contratos. Chave: id do cliente no legado; valor: departamento
 # que absorve o cadastro.
 CLIENTES_RAIZ_EM_PREFEITURA = {
-    903: 27,  # PREFEITURA MUNICIPAL DE AQUIRAZ -> prefeitura 27 (ALUCOM)
+    903: 27,       # PREFEITURA MUNICIPAL DE AQUIRAZ -> prefeitura 27 (ALUCOM)
+    # Clones criados a partir de clientes legados sem setor (setor_id NULL).
+    # Sem isso viram raízes sintéticas duplicadas da prefeitura já existente.
+    11568: 3,      # PREFEITURA CAMOCIM -> Camocim (dep. 3)
+    300: 88,       # PREFEITURA MUNICIPAL DE ARATUBA -> Aratuba (dep. 88)
+    470: 61,       # PREFEITURA MUNICIPAL DE BEBERIBE -> Beberibe (dep. 61)
+    165: 70,       # PREFEITURA MUNICIPAL DE GUARAMIRANGA -> Guaramiranga (dep. 70)
+    472: 85,       # PREFEITURA MUNICIPAL DE MARACANAÚ -> Maracanaú (dep. 85)
 }
 MAPA_REGIOS_PCPB = {
     "CAMPINA GRANDE": "CAMPINA GRANDE",
@@ -1019,12 +1223,21 @@ class MigracaoClientes:
                 ids_pais.update(valores.astype(int))
 
             copias = ids_grupo - {id_alvo}
+            ignorar_guarda = bool(config.get('ignorar_guarda_hierarquia'))
             if copias & ids_pais:
-                print(
-                    f"   ⚠️ Mesclagem de clientes {rotulo}: mantidos "
-                    f"{sorted(copias & ids_pais)} por serem pai de outro cliente."
-                )
-            copias -= ids_pais
+                if ignorar_guarda:
+                    print(
+                        f"   ⚠️ Mesclagem de clientes {rotulo}: mesclando "
+                        f"{sorted(copias & ids_pais)} apesar de coincidirem com "
+                        f"ID_PREFEITURA/ID_SECRETARIA (override do config)."
+                    )
+                else:
+                    print(
+                        f"   ⚠️ Mesclagem de clientes {rotulo}: mantidos "
+                        f"{sorted(copias & ids_pais)} por serem pai de outro cliente."
+                    )
+            if not ignorar_guarda:
+                copias -= ids_pais
             mask_copias = df_modificado['id_clean'].isin(copias)
             if not mask_copias.any():
                 continue
@@ -1254,13 +1467,17 @@ class MigracaoClientes:
         colunas_texto = ['PREFEITURA', 'SECRETARIA', 'CLIENTE', 'CEP', 'ENDERECO', 'ESTADO', 'CIDADE', 'CNPJ']
         for col in colunas_texto:
             if col in df_clean.columns:
-                df_clean[col] = df_clean[col].astype(str).str.strip().replace(['nan', 'None', ''], None)
+                df_clean[col] = df_clean[col].map(texto_legado)
         
-        # Preenche os campos grandes normalmente
-        df_clean[['ENDERECO', 'ESTADO', 'CIDADE', 'PHONE']] = df_clean[['ENDERECO', 'ESTADO', 'CIDADE', 'PHONE']].fillna('NÃO INFORMADO')
-        
-        # O CEP ganha um tratamento VIP: Se vazio, vira 'NULO'. E cortamos estritamente nos 8 primeiros caracteres para o banco não chorar.
-        df_clean['CEP'] = df_clean['CEP'].fillna('NULO').astype(str).str.slice(0, 8)
+        # Rua, cidade e UF ficam vazias quando o legado não informa; a UF ainda
+        # pode ser derivada do município em normalizar_uf. Só o telefone
+        # mantém o placeholder histórico.
+        df_clean['PHONE'] = df_clean['PHONE'].fillna('NÃO INFORMADO')
+
+        # O CEP é truncado nos 8 primeiros caracteres para caber em
+        # addresses.zip; quando o legado não informa, permanece NULL (a tela
+        # exibe o campo vazio em vez de 'NULO').
+        df_clean['CEP'] = df_clean['CEP'].map(formatar_cep)
         
         df_clean['ORG_DESTINO'] = df_clean['ORGANIZACAO'].apply(descobrir_id_organizacao)
         mask_org_bloqueada = df_clean['ORG_DESTINO'].isin(ORGANIZACOES_BLOQUEADAS)
@@ -1633,11 +1850,15 @@ class MigracaoClientes:
             """)
             
             conn.execute(query_add, [{
-                "type": a["type"], "id": a["id"], "alias": a["alias"], 
-                "zip": a.get("zip"), "street": a.get("street"), "num": a.get("num"), 
-                "city": a.get("city"), "state": a.get("state"), 
-                "leg_id": a.get("leg_id"), "res_id": a.get("res_id"),
-                "created_at": a.get("created_at", self.now), 
+                "type": a["type"], "id": a["id"], "alias": a["alias"],
+                "zip": parametro_sql(a.get("zip")),
+                "street": parametro_sql(a.get("street")),
+                "num": parametro_sql(a.get("num")),
+                "city": parametro_sql(a.get("city")),
+                "state": parametro_sql(a.get("state")),
+                "leg_id": parametro_sql(a.get("leg_id")),
+                "res_id": parametro_sql(a.get("res_id")),
+                "created_at": a.get("created_at", self.now),
                 "updated_at": a.get("updated_at", self.now)
             } for a in enderecos_batch])
 

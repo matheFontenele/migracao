@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|010/2026.02|AUTARQUIA MUNICIPAL DE TRÂNSITO DE CAUCAIA",
+    "source_contract_id": null,
+    "number": "010/2026.02",
+    "name": "AUTARQUIA MUNICIPAL DE TRÂNSITO DE CAUCAIA",
+    "customer_alias": "PREFEITURA MUNICIPAL DE CAUCAIA",
+    "recipient_aliases": [
+      "AUTARQUIA MUNICIPAL DE TRÂNSITO DE CAUCAIA"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "EM_ANDAMENTO",
+    "object": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE LOCAÇÃO DE APARELHOS DE TELEFONIA MÓVEL PESSOAL, COM FRANQUIA MENSAL MÍNIMA DE 5GB DE DADOS MÓVEIS POR LINHA, SERVIÇOS DE MANUTENÇÃO, BEM COMO FORNECIMENTO DE SOFTWARE PARA GESTÃO E ADMINISTRAÇÃO DOS APARELHOS, DESTINADOS A ATENDER AS NECESSIDADES DA UNIDADE ADMINISTRATIVA DA AUTARQUIA MUNICIPAL DE TRÂNSITO DE CAUCAIA/CE.",
+    "original_start_date": "2026-04-24",
+    "created_at": "2026-04-24T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA MENSAL - CAUCAIA - AUTARQUIA DO TRÂNSITO - AMT - CELULARES (DR).xlsx",
+        "sheet": "AMT JUN26",
+        "row": 8
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2026-04-24",
+              "end_date": "2027-04-24",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2027-04-24",
+              "total_amount": 65829.6,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "Locação de Smartphones",
+                "description": "Locação de Smartphones – 128GB de armazenamento interno, 4GB de memória RAM, tela com display infinito PLS LCD de 6,7\" (171,3 mm), câmera traseira dupla de 50MP + 2MP, câmera frontal de 8MP, bateria de 5000mAh. Plano de voz e dados de 5GB mensal. A contratada deve garantir, por meio de seguro próprio ou de terceiros, cobertura contra danos, inundação, quedas, quebra acidental, ataque de pragas, vazamentos ou goteiras, de forma que a contratante não arque com qualquer ônus adicional decorrente desses danos aos smartphones. Deverá ser fornecido software de gestão e administração dos aparelhos, permitindo o monitoramento, controle de uso, localização, bloqueio remoto, instalação e desinstalação de aplicativos, dentre outras funcionalidades compatíveis com a finalidade institucional. A contratada deverá assegurar a possibilidade de aumento da capacidade e atualização de versão do hardware sem ônus para a contratante. Todos os equipamentos deverão ser entregues com capas protetoras e películas de proteção, adequadas e fabricadas especificamente para o modelo ofertado, não sendo aceitas adaptações ou ajustes de qualquer natureza.",
+                "quantity": 60,
+                "price": 91.43,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-smartphones#0",
+                "source": {
+                  "file": "Moreia/PLANILHA MENSAL - CAUCAIA - AUTARQUIA DO TRÂNSITO - AMT - CELULARES (DR).xlsx",
+                  "sheet": "AMT JUN26",
+                  "row": 13
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

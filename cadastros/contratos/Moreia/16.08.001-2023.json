@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|16.08.001/2023|SECRETARIA DE EDUCAÇÃO",
+    "source_contract_id": null,
+    "number": "16.08.001/2023",
+    "name": "SECRETARIA DE EDUCAÇÃO",
+    "customer_alias": "PREFEITURA MUNICIPAL DE TAUÁ",
+    "recipient_aliases": [
+      "SECRETARIA DE EDUCAÇÃO"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "Serviços de locação de equipamentos de informática, com manutenção preventiva e corretiva IN-LOCO, junto a Secretaria da Educação da Prefeitura de Tauá/CE.",
+    "original_start_date": "2023-08-17",
+    "created_at": "2023-08-17T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - EDUCAÇÃO (AD ICÓ) - NO BREAK.xlsx",
+        "sheet": "EDUC (AD ICÓ)- AGOS23",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2023-08-17",
+              "end_date": "2024-08-16",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2024-08-16",
+              "total_amount": 76830.6,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "COMPONENTE TIPO III",
+                "description": "COMPONENTE TIPO III - ESPECIFICAÇÃO MÍNIMAS: NO BREAK 1200VA.",
+                "quantity": 55,
+                "price": 71.3,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-iii#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - EDUCAÇÃO (AD ICÓ) - NO BREAK.xlsx",
+                  "sheet": "EDUC (AD ICÓ)- AGOS23",
+                  "row": 12
+                }
+              },
+              {
+                "alias": "COMPONENTE TIPO IV",
+                "description": "COMPONENTE TIPO IV - ESPECIFICAÇÃO MÍNIMAS: NO BREAK 700VA",
+                "quantity": 55,
+                "price": 45.11,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "componente-tipo-iv#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - EDUCAÇÃO (AD ICÓ) - NO BREAK.xlsx",
+                  "sheet": "EDUC (AD ICÓ)- AGOS23",
+                  "row": 13
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

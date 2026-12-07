@@ -6,7 +6,6 @@ from movimentos.migracao_requisicoes_2026 import (
     IndiceSimilaridade,
     Referencias,
     carregar_mapa_insumos,
-    carregar_produtos_pecas_adi,
     classificar_item,
     departamento_do_item,
     numero,
@@ -102,21 +101,12 @@ class DepartamentoTests(unittest.TestCase):
     """Departamento do item em service_order_departments."""
 
     def test_equipamento_vai_para_expedicao(self):
-        self.assertEqual(departamento_do_item("EQUIPAMENTO", False), "EXPEDIÇÃO")
-        self.assertEqual(departamento_do_item("EQUIPAMENTO", True), "EXPEDIÇÃO")
+        self.assertEqual(departamento_do_item(True), "EXPEDIÇÃO")
 
-    def test_insumo_pecas_adi_vai_para_elisangela(self):
-        self.assertEqual(departamento_do_item("INSUMO", True), "ELISANGELA")
-
-    def test_insumo_comum_vai_para_almoxarifado(self):
-        self.assertEqual(departamento_do_item("INSUMO", False), "ALMOXARIFADO")
-
-    def test_indefinido_cai_no_almoxarifado(self):
-        self.assertEqual(departamento_do_item("INDEFINIDO", False), "ALMOXARIFADO")
-        self.assertEqual(departamento_do_item(None, False), "ALMOXARIFADO")
-
-    def test_tipo_minusculo_e_aceito(self):
-        self.assertEqual(departamento_do_item("equipamento", False), "EXPEDIÇÃO")
+    def test_insumo_vai_para_elisangela(self):
+        # Requisição não usa ALMOXARIFADO: insumo (inclusive Peças ADI) é
+        # separado pela Elisangela.
+        self.assertEqual(departamento_do_item(False), "ELISANGELA")
 
 
 class _ResultadoFalso:
@@ -128,25 +118,6 @@ class _ResultadoFalso:
 
     def mappings(self):
         return iter(self._valores)
-
-
-class _ConexaoFalsa:
-    def __init__(self, valores):
-        self._valores = valores
-
-    def execute(self, *_args, **_kwargs):
-        return _ResultadoFalso(self._valores)
-
-
-class ProdutosPecasAdiTests(unittest.TestCase):
-    """Leitura da coluna única via `.scalars()` (não via Row)."""
-
-    def test_le_product_id_como_escalar(self):
-        self.assertEqual(
-            carregar_produtos_pecas_adi(_ConexaoFalsa([10, 20, 20])), {10, 20})
-
-    def test_sem_produtos(self):
-        self.assertEqual(carregar_produtos_pecas_adi(_ConexaoFalsa([])), set())
 
 
 class ProximosNumerosTests(unittest.TestCase):

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|202503100001|SAAE - SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTO DO MUNICÍPIO DE GRANJA",
+    "source_contract_id": null,
+    "number": "202503100001",
+    "name": "SAAE - SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTO DO MUNICÍPIO DE GRANJA",
+    "customer_alias": "PREFEITURA MUNICIPAL DE GRANJA",
+    "recipient_aliases": [
+      "SAAE - SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTO DO MUNICÍPIO DE GRANJA"
+    ],
+    "contract_type": "LICITACAO",
+    "contract_status": "ENCERRADO",
+    "object": "CONTRATAÇÃO PARA PRESTAÇÃO DOS SERVIÇOS DE LOCAÇÃO DE IMPRESSORAS PARA ATENDER AS NECESSIDADES DO SAAE DE GRANJA/CE. DISPENSA ELETRÔNICA DE LICITAÇÃO Nº 007/2025 - PROCESSO ADMINISTRATIVO Nº 00007.20250203/0002-44",
+    "original_start_date": "2025-03-10",
+    "created_at": "2025-03-10T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - GRANJA (DR ) SAAE.xlsx",
+        "sheet": "SAAE MAR25",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2025-03-10",
+              "end_date": "2026-03-10",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2026-03-10",
+              "total_amount": 10728.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "IMPRESSORA MULTIFUNCIONAL LASER MONOCROMATICA",
+                "description": "IMPRESSORA MULTIFUNCIONAL LASER MONOCROMATICA",
+                "quantity": 3,
+                "price": 199.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-multifuncional-laser-monocromatica#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - GRANJA (DR ) SAAE.xlsx",
+                  "sheet": "SAAE MAR25",
+                  "row": 11
+                }
+              },
+              {
+                "alias": "IMPRESSORA MULTIFUNCIONAL JATO DE TINTA COLORIDA",
+                "description": "IMPRESSORA MULTIFUNCIONAL JATO DE TINTA COLORIDA",
+                "quantity": 3,
+                "price": 99.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "impressora-multifuncional-jato-de-tinta-colorida#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - GRANJA (DR ) SAAE.xlsx",
+                  "sheet": "SAAE MAR25",
+                  "row": 12
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "cnpj": "03420933000126",
+    "alias": "MOREIA"
+  },
+  "contract": {
+    "status": "OK",
+    "stable_key": "MOREIA|07.06.001/2023|SECRETARIA DO TRABALHO, DESENVOLVIMENTO ECONÔMICO, CIÊNTIFICO, TECNOLÓGICO E EMPREENDEDORISMO",
+    "source_contract_id": null,
+    "number": "07.06.001/2023",
+    "name": "SECRETARIA DO TRABALHO, DESENVOLVIMENTO ECONÔMICO, CIÊNTIFICO, TECNOLÓGICO E EMPREENDEDORISMO",
+    "customer_alias": "PREFEITURA MUNICIPAL DE TAUÁ",
+    "recipient_aliases": [
+      "SECRETARIA DO TRABALHO, DESENVOLVIMENTO ECONÔMICO, CIÊNTIFICO, TECNOLÓGICO E EMPREENDEDORISMO"
+    ],
+    "contract_type": "PESSOA_JURIDICA",
+    "contract_status": "ENCERRADO",
+    "object": "Locação de equipamentos de informática, incluindo distribuição e instalação, suporte, assistência técnica e manutenção preventiva e corretiva in-loco na sede e zona rural, reposição de peças e insumos (exceto papel) para atender o atendimento dos serviços administrativos, bem como a manutenção das atividades exercidas pelos servidores da Secretaria do Trabalho, Desenvolvimento Econômico, Ciêntifico, Tecnolófico e empreendedorismo do Município de Tauá/CE.",
+    "original_start_date": "2023-06-19",
+    "created_at": "2023-06-19T00:00:00",
+    "source": [
+      {
+        "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - TRAB. DES. ECON. TEC. E CIENTÍFICO (AD CRATO) 02.xlsx",
+        "sheet": "STDETE - JUN23",
+        "row": 7
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "additives": [
+          {
+            "type": "CADASTRO",
+            "info": {
+              "start_date": "2023-06-19",
+              "end_date": "2024-06-18",
+              "duration": 12,
+              "max_duration": 12,
+              "max_end_date": "2024-06-18",
+              "total_amount": 247644.0,
+              "services_total_amount": 0
+            },
+            "items": [
+              {
+                "alias": "LOCAÇÃO DE IMPRESSORA MF1 MULTIFUNCIONAL COLORIDA ESPECIFICAÇÃO",
+                "description": "LOCAÇÃO DE IMPRESSORA MF1 MULTIFUNCIONAL COLORIDA ESPECIFICAÇÃO: TAMANHO MÁXIMO DO PAPEL: 8.5” X 44 RESOLUÇÃO DA IMPRESSÃO MÍNIMO: 5760 X 1440 DPI VELOCIDADE DE IMPRESSÃO MODO RÁPIDO PRETO MÍNIMO: 26PPM (PÁGINAS POR MINUTO) VELOCIDADE DE IMPRESSÃO MODO RÁPIDO COLORIDO MÍNIMO: 13PPM (PÁGINAS POR MINUTO) BANDEJA DE ENTRADA DE PAPEL MÍNIMO 50 FOLHAS. INTERFACE PADRÃO: USB E WIFI. COMPATIBILIDADE WINDOWS MAC.EQU5PADÁ COM SISTEMA DE ALIMENTAÇÃO CONTINUA DE TINTA BULKLNK. COM CAPACIDADE PARA ARMAZENAMENTO 100ML PARA CADA COR COM FORNECIMENTO DE UMA RECARGA COMPLETA POR MÊS.",
+                "quantity": 3,
+                "price": 140.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-impressora-mf1-multifuncional-colorida-especificacao#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - TRAB. DES. ECON. TEC. E CIENTÍFICO (AD CRATO) 02.xlsx",
+                  "sheet": "STDETE - JUN23",
+                  "row": 13
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE COMPUTADOR COM PROCESSADOR MÍNIMO INTEL COREI5 OU AMD FX MÍNIMO 3.20GHZ; MEMÓRIA 8GB; HD1 TB; LEITOR DE CARTÃO DE MEMÓRIA. PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA, PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM ",
+                "description": "LOCAÇÃO DE COMPUTADOR COM PROCESSADOR MÍNIMO INTEL COREI5 OU AMD FX MÍNIMO 3.20GHZ; MEMÓRIA 8GB; HD1 TB; LEITOR DE CARTÃO DE MEMÓRIA. PLACA DE VÍDEO INTEGRADA; PLACA DE SOM INTEGRADA, PLACA DE REDE WIRELESS 802.11 B/G/N; SISTEMA OPERACIONAL WINDOWS 10 EM PORTUGUÊS; MONITOR MÍNIMO 21”; TECLADO SEM FIO PORTUGUÊS-BRASIL; MOUSE ÓPTICO SEM FIO; REGULADOR DE TENSÃO 1.000W BIVOLT; COR DO GABINETE. MONITOR, MOUSE E TECLADO: PRETO; (AUMENTO DE CAPACIDADE DE VELOCIDADE DE PROCESSAMENTO, ARMAZENAMENTO, MEMÓRIA E TAMANHO DO MONITOR DE VÍDEO) PARA ATENDER AS NECESSIDADES DOS SOFTWARES DA CONTRATANTE SEM ÔNUS PARA A CONTRATANTE).",
+                "quantity": 60,
+                "price": 174.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-computador-com-processador-minimo-intel-corei5-ou-amd-fx-minimo-3-20ghz-memoria-8gb-hd1-tb-leitor-de-cartao-de-memoria-placa-de-video-integrada-placa-de-som-integrada-placa-de-rede-wireless-802-11-b-g-n-sistema-operacional-windows-10-em#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - TRAB. DES. ECON. TEC. E CIENTÍFICO (AD CRATO) 02.xlsx",
+                  "sheet": "STDETE - JUN23",
+                  "row": 14
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE NOBREAK DE 1.2 KVA COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS",
+                "description": "LOCAÇÃO DE NOBREAK DE 1.2 KVA COM AS SEGUINTES ESPECIFICAÇÕES MÍNIMAS: NO-BREAK 1.200VA, ENTRADA BIVOLT E SAÍDA 115V; AUTONOMIA MÍNIMA (COMPUTADOR) 55 (CINQUENTA E CINCO) MINUTOS; MÍNIMO 8 TOMADAS NBR COM PROTEÇÃO DE SOBRECARGA.",
+                "quantity": 60,
+                "price": 156.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-nobreak-de-1-2-kva-com-as-seguintes-especificacoes-minimas#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - TRAB. DES. ECON. TEC. E CIENTÍFICO (AD CRATO) 02.xlsx",
+                  "sheet": "STDETE - JUN23",
+                  "row": 15
+                }
+              },
+              {
+                "alias": "LOCAÇÃO DE DATA SHOW",
+                "description": "LOCAÇÃO DE DATA SHOW: ESPECIFICAÇÃO MÍNIMA: BRILHO/LÚMENS 2200 ANSI LÚMENS, RESOLUÇÃO NAT SVGA (800X600), CONTROLE REMOTO SELEÇÃO ENTRADA, POWER, ASPECTO DE IMAGEM, MODO, COR, VOLUME, E-ZOOM, A/V MUTE, FREEZE, MENU, HELP, AUTO, PG UP/PG DOWN, ESC E ENTER, NÍVEL DE RUÍDO 35DB (ALTA LUMINOSIDADE), CORREÇÃO DE TRAPÉZIO AUTOMÁTICA VERTICAL. 0-11 GRAUS, MANUAL VERTCAL, = 30 GRAUS, CONJUNTO DE CONTROLE DE CÓDIGOS TECNOLÓGICOS LCD: LÂMPADA TIPO 170W UHE. 3000II (ALTO BRILHO), 400 (BAIXO BRILHO), TV COMPATÍVEL NTSC/NTSC4. 43/PAL/M PAL/NPAL/PAL60/SECAM/480I, 480P, HDTV: 720P, 1080I. REPRODUÇÃO DE CORES, CARTÃO DE SOM I WATT, DISTÂNCIA DA PROJEÇÃO 0,88 MTS A 10,49 MTS. CARACTERÍSTICAS FÍSICAS ANCHO: 24.5 EM PROFUNDIDADE: 32.7 CM ALTO: 9.2 CM PESO 2.8 KG. REQUERIMENTOS ELÉTRICOS VOLTAGEM: 100-127 V, FREQUÊNCIA: 50-60HZ/ 0,5HZ, CONSUMO 13.90W PADRÃO ISSO 10561 (CONFORME A ENERGY STAR). CONDIÇÕES AMBIENTAIS: TEMPERATURA DE OPERAÇÃO: 5ºC A 35º (41º F 95ºF)",
+                "quantity": 3,
+                "price": 139.0,
+                "months": 12,
+                "occurrence": 0,
+                "lineage_key": "locacao-de-data-show#0",
+                "source": {
+                  "file": "Moreia/PLANILHA - TAUÁ (DR) - 2023 - TRAB. DES. ECON. TEC. E CIENTÍFICO (AD CRATO) 02.xlsx",
+                  "sheet": "STDETE - JUN23",
+                  "row": 16
+                }
+              }
+            ],
+            "services": []
+          }
+        ]
+      }
+    ],
+    "pendencias": []
+  }
+}

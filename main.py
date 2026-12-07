@@ -189,6 +189,7 @@ TABELAS = [
     'types',
     'brands',
     'groups',
+    'contract_recipient_addresses',
     'contract_items',
     'contracts',
     'addresses',

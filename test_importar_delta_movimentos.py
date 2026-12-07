@@ -15,6 +15,7 @@ from importar_delta_movimentos import (
     normalize,
     normalize_number,
     status_equipamento_insercao,
+    reconciliar_movimentos_pendentes_delta,
 )
 
 
@@ -292,6 +293,62 @@ class WindowTests(unittest.TestCase):
         self.assertEqual(updated_only["movements"], 1)
         self.assertEqual(excluded["movements"], 1)
         self.assertEqual(audit["update"], 1)
+
+
+class DeltaMovementReconciliationTests(unittest.TestCase):
+    def setUp(self):
+        from sqlalchemy import create_engine
+        self.engine = create_engine("sqlite:///:memory:")
+        with self.engine.begin() as conn:
+            for ddl in (
+                "CREATE TABLE movements (id INTEGER PRIMARY KEY, movement_date TEXT, status_id INTEGER, deleted_at TEXT)",
+                "CREATE TABLE movement_items (id INTEGER PRIMARY KEY, movement_id INTEGER, equipment_id INTEGER, status_id INTEGER, deleted_at TEXT)",
+                "CREATE TABLE shipments (id INTEGER PRIMARY KEY, status_id INTEGER, deleted_at TEXT)",
+                "CREATE TABLE shipment_items (id INTEGER PRIMARY KEY, shipment_id INTEGER, movement_item_id INTEGER, status_id INTEGER, deleted_at TEXT)",
+                "CREATE TABLE volume_items (id INTEGER PRIMARY KEY, movement_item_id INTEGER, canceled_at TEXT)",
+            ):
+                conn.exec_driver_sql(ddl)
+            conn.exec_driver_sql("INSERT INTO movements VALUES (10,'2026-01-01',1,NULL),(20,'2026-01-02',2,NULL),(30,'2025-12-31',2,NULL)")
+            conn.exec_driver_sql("INSERT INTO movement_items VALUES (100,10,7,1,NULL),(200,20,7,3,NULL),(300,30,8,3,NULL)")
+            conn.exec_driver_sql("INSERT INTO shipments VALUES (1,2,NULL)")
+            conn.exec_driver_sql("INSERT INTO shipment_items VALUES (1,1,200,2,NULL),(2,1,300,2,NULL)")
+            conn.exec_driver_sql("INSERT INTO volume_items VALUES (1,100,NULL)")
+
+    def tearDown(self):
+        self.engine.dispose()
+
+    def test_later_delivered_retires_candidate_and_cancels_exact_volume(self):
+        with self.engine.begin() as conn:
+            retired = reconciliar_movimentos_pendentes_delta(conn, [10])
+            self.assertEqual(retired, [(10, 100, 7)])
+            self.assertIsNotNone(conn.exec_driver_sql("SELECT deleted_at FROM movement_items WHERE id=100").scalar())
+            self.assertIsNotNone(conn.exec_driver_sql("SELECT canceled_at FROM volume_items WHERE id=1").scalar())
+            self.assertEqual(conn.exec_driver_sql("SELECT status_id FROM movements WHERE id=10").scalar(), 4)
+
+    def test_non_later_delivery_does_not_retire(self):
+        with self.engine.begin() as conn:
+            conn.exec_driver_sql("UPDATE movements SET movement_date='2025-12-31' WHERE id=20")
+            reconciliar_movimentos_pendentes_delta(conn, [10])
+            self.assertIsNone(conn.exec_driver_sql("SELECT deleted_at FROM movement_items WHERE id=300").scalar())
+            self.assertIsNone(conn.exec_driver_sql("SELECT deleted_at FROM movement_items WHERE id=100").scalar())
+
+    def test_active_shipment_item_preserves_candidate(self):
+        with self.engine.begin() as conn:
+            conn.exec_driver_sql("INSERT INTO shipment_items VALUES (3,1,100,1,NULL)")
+            self.assertEqual(reconciliar_movimentos_pendentes_delta(conn, [10]), [])
+            self.assertIsNone(conn.exec_driver_sql("SELECT deleted_at FROM movement_items WHERE id=100").scalar())
+
+    def test_other_active_item_keeps_movement_status(self):
+        with self.engine.begin() as conn:
+            conn.exec_driver_sql("INSERT INTO movement_items VALUES (101,10,99,1,NULL)")
+            reconciliar_movimentos_pendentes_delta(conn, [10])
+            self.assertEqual(conn.exec_driver_sql("SELECT status_id FROM movements WHERE id=10").scalar(), 1)
+            self.assertIsNone(conn.exec_driver_sql("SELECT deleted_at FROM movement_items WHERE id=101").scalar())
+
+    def test_rerun_is_noop(self):
+        with self.engine.begin() as conn:
+            self.assertEqual(len(reconciliar_movimentos_pendentes_delta(conn, [10])), 1)
+            self.assertEqual(reconciliar_movimentos_pendentes_delta(conn, [10]), [])
 
 
 if __name__ == "__main__":
