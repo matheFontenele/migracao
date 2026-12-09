@@ -130,6 +130,9 @@ trap 'echo "❌ FALHA em $(date "+%F %T") (linha $LINENO)"' ERR
     echo "###### 8b/9 BACKFILL last_movement_item_customer_id (pos-requisicoes) ######"
     timeout 1800 "$VENV" ajustes_pos_migracao/backfill_last_movement_item.py \
       --destino local --apply --confirmar "CONFIRMO LOCAL-REFATORADO"
+    echo "###### 8c/9 BACKFILL exchange_approval_status (pos-requisicoes) ######"
+    timeout 900 "$VENV" ajustes_pos_migracao/backfill_exchange_approval.py \
+      --destino local --apply --confirmar "CONFIRMO LOCAL-REFATORADO"
   fi
 
   if etapa 9; then

@@ -37,6 +37,7 @@ from pathlib import Path
 import pandas as pd
 
 from cadastros.contratos import contratos_json as cj
+from utils.nomes_clientes import mesmo_cadastro
 from utils.sanetizador import limpar_valor_inteiro, limpar_valor_numerico, ultra_normalizar
 
 RAIZ_REPO = Path(__file__).resolve().parents[2]
@@ -233,7 +234,19 @@ def _aliases_validos(raiz: Path):
     if not caminho.is_file():
         return None
     with caminho.open(encoding='utf-8') as arquivo:
-        return {cj.chave_alias(linha['alias']) for linha in csv.DictReader(arquivo)}
+        return {
+            cj.chave_alias(linha['alias']): linha['alias']
+            for linha in csv.DictReader(arquivo)
+        }
+
+
+def _alias_existe(aliases_validos, alias):
+    """Alias exato ou equivalente a um customer consolidado pelo merge."""
+    if cj.chave_alias(alias) in aliases_validos:
+        return True
+    return any(
+        mesmo_cadastro(alias, nome) for nome in aliases_validos.values()
+    )
 
 
 # --- montagem --------------------------------------------------------------
@@ -467,7 +480,7 @@ def montar_documento(contrato, eventos_contrato, infos, itens, jobs,
         ultra_normalizar(contrato.get('STATUS_CONTRATO')), 'EM_ANDAMENTO'
     )
 
-    if aliases_validos is not None and cj.chave_alias(cliente_alias) not in aliases_validos:
+    if aliases_validos is not None and not _alias_existe(aliases_validos, cliente_alias):
         pendencias.append(
             f'cliente {cliente_alias!r} não existe em customers '
             '(criar customer ou definir de/para)'

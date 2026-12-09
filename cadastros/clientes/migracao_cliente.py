@@ -15,6 +15,7 @@ from config.config import (
     DEPARA_RESERVAS_BASE, RESERVAS_DESTINO_PREFEITURA,
     MESCLAGENS_CLIENTE,
 )
+from utils.nomes_clientes import mesmo_cadastro, tokens_entidade
 from utils.sanetizador import normalizar_para_match, executar_truncate_tabelas
 from utils.mapeador import descobrir_id_organizacao
 from cadastros.clientes.endereco_uf import normalizar_uf
@@ -129,35 +130,57 @@ DEPARA_EXCECOES = {
         # 11421:
 
 }
+# Clientes de São Luís com prefeitura/secretaria explícitas.
+# Valor: (id_prefeitura_alvo, id_secretaria_alvo, nome_secretaria_alvo).
 MAPA_SAO_LUIS = {
-        # === IPAM (Secretaria 1194) ===
-        11791: (1194, "INSTITUTO DE PREVIDÊNCIA E ASSISTÊNCIA DO MUNICÍPIO - IPAM"),
-        4467:  (1194, "INSTITUTO DE PREVIDÊNCIA E ASSISTÊNCIA DO MUNICÍPIO - IPAM"),
-        4465:  (1194, "INSTITUTO DE PREVIDÊNCIA E ASSISTÊNCIA DO MUNICÍPIO - IPAM"),
-        11932: (1194, "INSTITUTO DE PREVIDÊNCIA E ASSISTÊNCIA DO MUNICÍPIO - IPAM"),
-        11933: (1194, "INSTITUTO DE PREVIDÊNCIA E ASSISTÊNCIA DO MUNICÍPIO - IPAM"),
-        
+        # === IPAM ===
+        # Base: prefeituras 287 (ALUCOM) e 290 (MOREIA/AS) fundidas em 287.
+        4465:  (287, 1194, "INSTITUTO DE PREVIDÊNCIA E ASSISTÊNCIA DO MUNICÍPIO - IPAM"),
+        4467:  (287, 1194, "INSTITUTO DE PREVIDÊNCIA E ASSISTÊNCIA DO MUNICÍPIO - IPAM"),
+        11791: (287, 1194, "INSTITUTO DE PREVIDÊNCIA E ASSISTÊNCIA DO MUNICÍPIO - IPAM"),
+        # Recadastro 2026: prefeituras 411 (ALUCOM) e 409 (MOREIA) fundidas em 411.
+        11932: (411, 1580, "INSTITUTO DE PREVIDÊNCIA E ASSISTÊNCIA DO MUNICÍPIO - IPAM"),
+        11933: (411, 1580, "INSTITUTO DE PREVIDÊNCIA E ASSISTÊNCIA DO MUNICÍPIO - IPAM"),
+        # 12070 (IPAM - CONTRATO Nº 003/2026) fica fora de propósito: mantém a
+        # secretaria própria 1659 sob a prefeitura 411, sem juntar com o IPAM.
+
         # === SEMUSC (Secretaria 1197) ===
-        4464:  (1197, "SECRETARIA MUNICIPAL DE SEGURANÇA COM CIDADANIA - SEMUSC"),
-        4466:  (1197, "SECRETARIA MUNICIPAL DE SEGURANÇA COM CIDADANIA - SEMUSC"),
-        10502: (1197, "SECRETARIA MUNICIPAL DE SEGURANÇA COM CIDADANIA - SEMUSC"),
-        10513: (1197, "SECRETARIA MUNICIPAL DE SEGURANÇA COM CIDADANIA - SEMUSC"),
-        11924: (1197, "SECRETARIA MUNICIPAL DE SEGURANÇA COM CIDADANIA - SEMUSC"),
-        
+        4464:  (287, 1197, "SECRETARIA MUNICIPAL DE SEGURANÇA COM CIDADANIA - SEMUSC"),
+        4466:  (287, 1197, "SECRETARIA MUNICIPAL DE SEGURANÇA COM CIDADANIA - SEMUSC"),
+        10502: (287, 1197, "SECRETARIA MUNICIPAL DE SEGURANÇA COM CIDADANIA - SEMUSC"),
+        10513: (287, 1197, "SECRETARIA MUNICIPAL DE SEGURANÇA COM CIDADANIA - SEMUSC"),
+        11924: (287, 1197, "SECRETARIA MUNICIPAL DE SEGURANÇA COM CIDADANIA - SEMUSC"),
+
         # === SMTT (Secretaria 1303) ===
-        10714: (1303, "SECRETARIA DE TRÂNSITO E TRANSPORTES - SMTT"),
-        10591: (1303, "SECRETARIA DE TRÂNSITO E TRANSPORTES - SMTT"),
-        11928: (1303, "SECRETARIA DE TRÂNSITO E TRANSPORTES - SMTT"),
-        
+        10714: (287, 1303, "SECRETARIA DE TRÂNSITO E TRANSPORTES - SMTT"),
+        10591: (287, 1303, "SECRETARIA DE TRÂNSITO E TRANSPORTES - SMTT"),
+        11928: (287, 1303, "SECRETARIA DE TRÂNSITO E TRANSPORTES - SMTT"),
+
         # === SEMFAZ / PM SÃO LUIS (Secretaria 1220) ===
-        10400: (1220, "SECRETARIA DA FAZENDA - SEMFAZ"),
-        10401: (1220, "SECRETARIA DA FAZENDA - SEMFAZ"),
-        11919: (1220, "SECRETARIA DA FAZENDA - SEMFAZ"),
-        11920: (1220, "SECRETARIA DA FAZENDA - SEMFAZ"),
+        10400: (287, 1220, "SECRETARIA DA FAZENDA - SEMFAZ"),
+        10401: (287, 1220, "SECRETARIA DA FAZENDA - SEMFAZ"),
+        11919: (287, 1220, "SECRETARIA DA FAZENDA - SEMFAZ"),
+        11920: (287, 1220, "SECRETARIA DA FAZENDA - SEMFAZ"),
     }
 SAO_LUIS_CONFIG = {
+    # São Luís tem duas raízes por decisão de negócio: o cadastro base e o
+    # recadastro 2026. As prefeituras duplicadas do legado são fundidas em cada
+    # raiz por `_unificar_sao_luis` (287+290 na base; 409+411+412 em 2026).
     "ID_PREF_ALVO": 287,
-    "NOME_PREF_ALVO": "PREFEITURA MUNICIPAL DE SÃO LUÍS"
+    "NOME_PREF_ALVO": "PREFEITURA MUNICIPAL DE SÃO LUÍS",
+    "ID_PREF_ALVO_2026": 411,
+    "NOME_PREF_ALVO_2026": "PREFEITURA MUNICIPAL DE SÃO LUÍS 2026",
+}
+
+# Departamentos do legado que representam a mesma prefeitura de São Luís.
+MAPA_PREFEITURAS_SAO_LUIS = {
+    287: 287,
+    290: 287,
+    409: 411,
+    411: 411,
+    # O 412 só aparece no legado ligado à secretaria 2026 (SEMISP), por isso
+    # pertence à raiz 2026.
+    412: 411,
 }
 # Prefeituras que aparecem repetidas no legado e devem virar um único cliente
 # no refatorado. A mesclagem absorve as raízes, as secretarias e os clientes
@@ -368,13 +391,24 @@ MESCLAGENS_PREFEITURA = {
         "organizacao_alvo": 1115,
         "preservar_hierarquia": True,
     },
-    # São Luís já é unificada por _unificar_sao_luis (287/290/409/411/412).
-    # A raiz 346/PM SÃO LUÍS (IP) ficava de fora; incluir só ela aqui a absorve
-    # sem tocar na organização das secretarias 2026 (divisão intencional).
+    # São Luís já é unificada por _unificar_sao_luis (287/290 na raiz base e
+    # 409/411/412 na raiz 2026). A raiz 346/PM SÃO LUÍS (IP) ficava de fora;
+    # incluir só ela aqui a absorve sem tocar na organização das secretarias
+    # 2026 (divisão intencional).
     "SAO_LUIS": {
         "ids": (346,),
         "id_alvo": 287,
         "nome_alvo": "PREFEITURA MUNICIPAL DE SÃO LUÍS",
+        "organizacao_alvo": 1122,
+        "preservar_hierarquia": True,
+    },
+    # Segunda raiz de São Luís: o recadastro 2026 (prefeituras 409 e 411 são
+    # fundidas em 411 por _unificar_sao_luis). Fixa a organização da raiz, que
+    # sem isso varia conforme a última linha lida do legado.
+    "SAO_LUIS_2026": {
+        "ids": (411,),
+        "id_alvo": 411,
+        "nome_alvo": "PREFEITURA MUNICIPAL DE SÃO LUÍS 2026",
         "organizacao_alvo": 1122,
         "preservar_hierarquia": True,
     },
@@ -506,7 +540,10 @@ class MigracaoClientes:
         self.engine_new = engine_new
         self.engine_legado = engine_legado
         self.now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        self.stats = {"pais": 0, "filhos": 0, "enderecos": 0, "mesclados": 0}
+        self.stats = {
+            "pais": 0, "filhos": 0, "enderecos": 0, "mesclados": 0,
+            "duplicados_mesclados": 0,
+        }
         self.clientes_descartados = []
         self.arquivo_log_descartados = 'ajustes/clientes_descartados_migracao.csv'
         self.arquivo_duplicados = 'ajustes/clientes_duplicados_similaridade.csv'
@@ -1286,42 +1323,60 @@ class MigracaoClientes:
 
     def _unificar_sao_luis(self, df: pd.DataFrame) -> pd.DataFrame:
         df_modificado = df.copy()
-        
+
+        nomes_prefeitura = {
+            SAO_LUIS_CONFIG['ID_PREF_ALVO']: SAO_LUIS_CONFIG['NOME_PREF_ALVO'],
+            SAO_LUIS_CONFIG['ID_PREF_ALVO_2026']: SAO_LUIS_CONFIG['NOME_PREF_ALVO_2026'],
+        }
+
+        # 1) Funde as prefeituras duplicadas de São Luís em duas raízes: a base
+        #    (287 + 290) e o recadastro 2026 (409 + 411 + 412).
+        ids_prefeitura = pd.to_numeric(
+            df_modificado['ID_PREFEITURA'], errors='coerce'
+        )
+        for id_origem, id_destino in MAPA_PREFEITURAS_SAO_LUIS.items():
+            mask_pref = ids_prefeitura == id_origem
+            if not mask_pref.any():
+                continue
+            df_modificado.loc[mask_pref, 'ID_PREFEITURA'] = id_destino
+            df_modificado.loc[mask_pref, 'PREFEITURA'] = nomes_prefeitura[id_destino]
+
+        # 2) Fixa prefeitura/secretaria dos clientes conhecidos. O IPAM 2026
+        #    (11932/11933) compartilha a secretaria 1580; o IPAM do contrato
+        #    003/2026 (12070) fica fora do mapa para manter a secretaria 1659.
         mask_sl = df_modificado['id_clean'].isin(MAPA_SAO_LUIS.keys())
-        
+
         for idx, row in df_modificado[mask_sl].iterrows():
             id_cliente = int(row['id_clean'])
-            id_sec_alvo, nome_sec_alvo = MAPA_SAO_LUIS[id_cliente]
-            
+            id_pref_alvo, id_sec_alvo, nome_sec_alvo = MAPA_SAO_LUIS[id_cliente]
+
             # Remove o sufixo "2026" do nome do cliente final (Neto) e limpa espaços
             nome_cliente = str(row['CLIENTE'])
             nome_cliente_limpo = re.sub(r'\b2026\b', '', nome_cliente).strip()
-            
+
             # Aplica a unificação na linha
-            df_modificado.at[idx, 'ID_PREFEITURA'] = SAO_LUIS_CONFIG['ID_PREF_ALVO']
-            df_modificado.at[idx, 'PREFEITURA'] = SAO_LUIS_CONFIG['NOME_PREF_ALVO']
+            df_modificado.at[idx, 'ID_PREFEITURA'] = id_pref_alvo
+            df_modificado.at[idx, 'PREFEITURA'] = nomes_prefeitura[id_pref_alvo]
             df_modificado.at[idx, 'ID_SECRETARIA'] = id_sec_alvo
             df_modificado.at[idx, 'SECRETARIA'] = nome_sec_alvo
             df_modificado.at[idx, 'CLIENTE'] = nome_cliente_limpo
 
-        # Unifica tambem as linhas de prefeitura/secretaria que nao estao
-        # vinculadas aos IDs de cliente mapeados acima (variacoes de nome,
-        # acento e sufixo 2026).
+        # Variantes de SEMUSC que não estejam mapeadas por id continuam
+        # convergindo para a secretaria 1197 da raiz base.
         def normalizar_texto(valor):
             texto = unicodedata.normalize('NFKD', str(valor or ''))
             return texto.encode('ascii', 'ignore').decode('utf-8').upper()
-
-        mask_pref_sl = df_modificado['PREFEITURA'].apply(normalizar_texto).str.contains(
-            'PREFEITURA MUNICIPAL DE SAO LUIS', regex=False
-        )
-        if mask_pref_sl.any():
-            df_modificado.loc[mask_pref_sl, 'ID_PREFEITURA'] = SAO_LUIS_CONFIG['ID_PREF_ALVO']
-            df_modificado.loc[mask_pref_sl, 'PREFEITURA'] = SAO_LUIS_CONFIG['NOME_PREF_ALVO']
 
         mask_sec_semusc = df_modificado['SECRETARIA'].apply(normalizar_texto).str.contains(
             'SEGURANCA COM CIDADANIA|SEMUSC', regex=True
         )
         if mask_sec_semusc.any():
+            df_modificado.loc[mask_sec_semusc, 'ID_PREFEITURA'] = (
+                SAO_LUIS_CONFIG['ID_PREF_ALVO']
+            )
+            df_modificado.loc[mask_sec_semusc, 'PREFEITURA'] = (
+                SAO_LUIS_CONFIG['NOME_PREF_ALVO']
+            )
             df_modificado.loc[mask_sec_semusc, 'ID_SECRETARIA'] = 1197
             df_modificado.loc[mask_sec_semusc, 'SECRETARIA'] = (
                 "SECRETARIA MUNICIPAL DE SEGURANÇA COM CIDADANIA - SEMUSC"
@@ -1662,6 +1717,72 @@ class MigracaoClientes:
     # ==============================================================================
     # 3. CARGA (Bulk Inserts)
     # ==============================================================================
+    # Comparação de nomes compartilhada com a importação de contratos
+    # (utils.nomes_clientes): evita divergência entre o merge daqui e a
+    # resolução de aliases dos JSONs.
+    _tokens_entidade = staticmethod(tokens_entidade)
+    _mesmo_cadastro = staticmethod(mesmo_cadastro)
+
+    def _canonicalizar_entidades(self, entidades, chave_org, chave_pai=None):
+        """Agrupa prefeituras/secretarias que representam o mesmo cliente.
+
+        O legado guarda um cadastro por organização (ALUCOM, MOREIA, IP...), o
+        que gera customers distintos com o mesmo nome e o mesmo pai no
+        refatorado — e nenhum deles herda o histórico do outro.
+
+        O agrupamento usa ``(organização, pai)`` como escopo: só entram no
+        mesmo grupo entidades que já caem no mesmo lugar da árvore. Dentro do
+        escopo, nomes equivalentes são tratados como o mesmo cadastro e todas
+        as ocorrências apontam para o menor ``id_legado`` do grupo (critério
+        estável de principal).
+
+        Retorna ``{id_legado: id_legado_canonico}``.
+        """
+        canonico = {}
+        grupos = {}
+        for id_legado in sorted(entidades):
+            info = entidades[id_legado]
+            escopo = (
+                chave_org(id_legado, info),
+                chave_pai(id_legado, info) if chave_pai else None,
+            )
+            grupo = grupos.setdefault(escopo, [])
+            principal = None
+            for outro_id, outro_nome in grupo:
+                if self._mesmo_cadastro(info["nome"], outro_nome):
+                    principal = outro_id
+                    break
+            if principal is None:
+                grupo.append((id_legado, info["nome"]))
+                canonico[id_legado] = id_legado
+            else:
+                canonico[id_legado] = canonico[principal]
+        return canonico
+
+    @staticmethod
+    def _consolidar_info(entidades, canonico, id_legado):
+        """Complementa CNPJ/data do principal com dados das cópias do grupo."""
+        principal = dict(entidades[id_legado])
+        copias = [
+            info for outro_id, info in sorted(entidades.items())
+            if canonico.get(outro_id) == id_legado and outro_id != id_legado
+        ]
+        if not principal.get("row", {}).get("CNPJ"):
+            for copia in copias:
+                if copia.get("row", {}).get("CNPJ"):
+                    principal["row"] = dict(principal["row"])
+                    principal["row"]["CNPJ"] = copia["row"]["CNPJ"]
+                    break
+        datas = [
+            info["row"].get("created_at") for info in [principal, *copias]
+            if info.get("row") is not None
+        ]
+        datas = [data for data in datas if data is not None and not pd.isna(data)]
+        if datas and principal.get("row") is not None:
+            principal["row"] = dict(principal["row"])
+            principal["row"]["created_at"] = min(datas)
+        return principal
+
     def _carregar(self, df_enderecos_finais, df_bruto):
         print("🔄 Estruturando Dicionários de Pais e Filhos...")
         prefeituras, secretarias, destinos = {}, {}, {}
@@ -1681,6 +1802,26 @@ class MigracaoClientes:
                     "id_pref": row['ID_PREFEITURA'], "legacy_id": int(row['ID_CLIENTE']),
                     "res_id": int(row['reserved_customer_id']) if pd.notna(row['reserved_customer_id']) else None, "row": row
                 }
+
+        # O legado mantém um cadastro por organização: a mesma prefeitura ou
+        # secretaria aparece várias vezes (mesmo nome e mesmo pai no destino) e
+        # virava um customer por ocorrência, sem herdar histórico dos demais.
+        # Canonicaliza por (organização, pai) antes da carga.
+        canon_pref = self._canonicalizar_entidades(
+            prefeituras,
+            chave_org=lambda _id, info: descobrir_id_organizacao(
+                info["row"]['ORGANIZACAO']
+            ),
+        )
+        canon_sec = self._canonicalizar_entidades(
+            secretarias,
+            chave_org=lambda _id, info: descobrir_id_organizacao(
+                info["row"]['ORGANIZACAO']
+            ),
+            chave_pai=lambda _id, info: canon_pref.get(
+                info["id_pai"], info["id_pai"]
+            ),
+        )
 
         # ==============================================================================
         # 🏢 CRIAÇÃO DE ENDEREÇOS DE BOX/ESTOQUES PARA CADA ORGANIZAÇÃO
@@ -1723,7 +1864,13 @@ class MigracaoClientes:
             
             # Pais (Prefeituras)
             dict_traducao_pais = {}
-            for id_legado, info in tqdm(prefeituras.items(), desc="Inserindo Prefeituras"):
+            for id_legado in tqdm(sorted(prefeituras), desc="Inserindo Prefeituras"):
+                principal = canon_pref.get(id_legado, id_legado)
+                if principal != id_legado:
+                    dict_traducao_pais[id_legado] = dict_traducao_pais[principal]
+                    self.stats["duplicados_mesclados"] += 1
+                    continue
+                info = self._consolidar_info(prefeituras, canon_pref, id_legado)
                 c_at = info["row"]['created_at'] if pd.notna(info["row"].get('created_at')) else self.now
                 u_at = info["row"]['updated_at'] if pd.notna(info["row"].get('updated_at')) else self.now
                 
@@ -1738,8 +1885,16 @@ class MigracaoClientes:
 
             # Filhos (Secretarias)
             dict_traducao_filhos = {}
-            for id_legado, info in tqdm(secretarias.items(), desc="Inserindo Secretarias"):
-                id_pai = dict_traducao_pais.get(info["id_pai"])
+            for id_legado in tqdm(sorted(secretarias), desc="Inserindo Secretarias"):
+                principal = canon_sec.get(id_legado, id_legado)
+                if principal != id_legado:
+                    dict_traducao_filhos[id_legado] = dict_traducao_filhos[principal]
+                    self.stats["duplicados_mesclados"] += 1
+                    continue
+                info = self._consolidar_info(secretarias, canon_sec, id_legado)
+                id_pai = dict_traducao_pais.get(
+                    canon_pref.get(info["id_pai"], info["id_pai"])
+                )
                 if info["id_pai"] and not id_pai:
                     self._registrar_clientes_descartados(
                         pd.DataFrame([info['row']]), 'SECRETARIA_SEM_PREFEITURA_MIGRADA'
@@ -1893,6 +2048,7 @@ class MigracaoClientes:
         print(f"✅ Prefeituras (Customers): {self.stats['pais']}")
         print(f"✅ Secretarias (Customers): {self.stats['filhos']}")
         print(f"💥 Reservas Mescladas:      {self.stats['mesclados']}")
+        print(f"🔁 Duplicados mesclados:    {self.stats['duplicados_mesclados']}")
         print(f"📈 Total Em Addresses:      {len(enderecos_batch)}")
         print("="*50)
 

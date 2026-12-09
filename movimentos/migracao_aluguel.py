@@ -7,7 +7,8 @@ from tqdm import tqdm
 
 from movimentos.migracao_movimentos import carregar_dados_compartilhados, resetar_saldo_contract_items, descobrir_id_organizacao_destino
 from movimentos.classificacao_flags import (
-    AVULSO, FLAGS, REJEITAR, classe_por_flags, flag_booleana, serie_booleana,
+    AVULSO, FLAGS, KIT, KIT_SEM_PAI, REJEITAR, classe_por_flags, flag_booleana,
+    resolver_kit, serie_booleana,
 )
 from utils.sanetizador import executar_truncate_tabelas, normalizar_para_match
 from movimentos.migracao_movimentos import BaseMigracaoMovimento, selecionar_equipamento_por_tombo
@@ -83,6 +84,10 @@ class MigracaoAluguel(BaseMigracaoMovimento):
     def __init__(self, engine_new, engine_legado, dados_compartilhados, start_counter=1, limpar_ambiente=True):
         super().__init__(engine_new, engine_legado, dados_compartilhados, start_counter, limpar_ambiente)
         self.saldos_modificados = set()
+        # Relatório de exceções de kit (Fase B): uma linha por motivo.
+        self.relatorio_kits = []
+        # Definido no carregamento do Parquet; default conservador (arquivo antigo).
+        self.novo_formato_kits = False
 
     def limpar_tabelas_movimento(self):
         if self.limpar_ambiente:
@@ -132,6 +137,36 @@ class MigracaoAluguel(BaseMigracaoMovimento):
             f"📄 Relatório de clientes/movimentos sem contrato salvo em "
             f"'{caminho}' ({len(df_relatorio)} registros agrupados)."
         )
+
+    def _salvar_relatorio_kits(self):
+        """Relatório de exceções de kit (Fase B): contagem por motivo + tombos.
+
+        Motivos: SEM_CONTRATO, KIT_SEM_PAI, ITEM_FORA_DO_CONTRATO, TIPO_NAO_KIT.
+        Essas linhas não viraram kit e seguem como avulso.
+        """
+        colunas = [
+            'MOTIVO', 'TOMBO', 'EQUIPAMENTO_ID', 'CONTRACT_ID',
+            'CONTRACT_ITEM_ID', 'KIT_PARENT_CONTRACT_ITEM_ID', 'KIT_TYPE_ID',
+        ]
+        pasta_ajustes = os.path.join(os.path.dirname(BASE_DIR), 'ajustes')
+        os.makedirs(pasta_ajustes, exist_ok=True)
+        caminho = os.path.join(pasta_ajustes, 'relatorio_kits.csv')
+        df_relatorio = pd.DataFrame(self.relatorio_kits, columns=colunas)
+        df_relatorio.to_csv(caminho, index=False, encoding='utf-8-sig')
+
+        total = len(df_relatorio)
+        if total:
+            print(f"🧩 Relatório de exceções de kit: {total} linha(s) não atribuída(s).")
+            contagem = df_relatorio['MOTIVO'].value_counts().to_dict()
+            for motivo, qtd in sorted(contagem.items()):
+                print(f"    - {motivo}: {qtd}")
+            tombos = sorted({str(t) for t in df_relatorio['TOMBO'].dropna()})
+            print(f"    tombos afetados: {len(tombos)}"
+                  + (f" ({', '.join(tombos[:20])}{'...' if len(tombos) > 20 else ''})"
+                     if tombos else ""))
+        else:
+            print("🧩 Relatório de exceções de kit: nenhuma linha não atribuída.")
+        print(f"   📄 Relatório salvo em '{caminho}'")
 
     def _resolver_item_parquet(self, item_id_csv, alias_item, description_item, legacy_client_id, contract_id):
         """Valida o ID do Parquet e, se necessário, resolve o item pelo alias."""
@@ -493,6 +528,15 @@ class MigracaoAluguel(BaseMigracaoMovimento):
                 df_csv[coluna_flag] = serie_booleana(df_csv[coluna_flag])
             else:
                 df_csv[coluna_flag] = pd.Series(pd.NA, index=df_csv.index, dtype="boolean")
+
+        # Fase B: as colunas novas de kit só existem nos Parquets gerados pelo
+        # painel atualizado. Arquivo antigo (sem elas) cai na heurística legada.
+        self.novo_formato_kits = (
+            "KIT_STATUS" in df_csv.columns
+            or "KIT_PARENT_CONTRACT_ITEM_ID" in df_csv.columns
+        )
+        if self.novo_formato_kits:
+            print("   🧩 Parquet com colunas de kit (Fase B) detectado.")
         
         # 🔓 Exceções ao Parquet: tombos priorizados no legado não geram aluguel
         # a partir do Parquet (o legado é quem manda para esses equipamentos).
@@ -604,16 +648,52 @@ class MigracaoAluguel(BaseMigracaoMovimento):
             csv_item_id = int(float(raw_item_id)) if pd.notna(raw_item_id) and str(raw_item_id).strip() not in ['None', 'nan', ''] else None
             item_id_original = csv_item_id
 
+            # Fase B: atribuição de kit do painel (colunas novas).
+            kit_parent_id = _cliente_int(row_csv.get('KIT_PARENT_CONTRACT_ITEM_ID'))
+            kit_type_id = _cliente_int(row_csv.get('KIT_TYPE_ID'))
+
             decisao = classe_por_flags(
                 row_csv.get('IS_EXTRA_KIT'),
                 row_csv.get('IS_AVULSO'),
                 csv_contract_id,
                 csv_item_id,
+                kit_parent_item_id=kit_parent_id,
+                novo_formato=self.novo_formato_kits,
             )
             classe_forcada = decisao[0] if decisao else None
             origem_classificacao = decisao[2] if decisao else None
             flag_kit_log = flag_booleana(row_csv.get('IS_EXTRA_KIT'))
             flag_avulso_log = flag_booleana(row_csv.get('IS_AVULSO'))
+
+            # Resolve/valida o kit: o hospedeiro tem de pertencer ao contrato e o
+            # tipo do kit tem de ser is_kit=1. Falha → avulso + relatório.
+            kit_host = None
+            kit_tipo = None
+            materializar_kit = False
+            if self.novo_formato_kits and classe_forcada in (KIT, KIT_SEM_PAI):
+                kit_host, kit_tipo, exc_kit = resolver_kit(
+                    classe_forcada,
+                    csv_contract_id,
+                    csv_item_id,
+                    kit_parent_id,
+                    kit_type_id,
+                    item_contrato_por_id=self.dados.get("dict_item_por_id"),
+                    tipo_e_kit=lambda t: self.dict_is_kit.get(t, 0) == 1,
+                )
+                if exc_kit is not None:
+                    self.relatorio_kits.append({
+                        "MOTIVO": exc_kit,
+                        "TOMBO": tombo,
+                        "EQUIPAMENTO_ID": row_csv.get('EQUIPAMENTO_ID'),
+                        "CONTRACT_ID": csv_contract_id,
+                        "CONTRACT_ITEM_ID": csv_item_id,
+                        "KIT_PARENT_CONTRACT_ITEM_ID": kit_parent_id,
+                        "KIT_TYPE_ID": kit_type_id,
+                    })
+                    # Kit não atribuível vira avulso (nunca barra o arquivo).
+                    classe_forcada = KIT_SEM_PAI
+                else:
+                    materializar_kit = True
 
             if classe_forcada == REJEITAR:
                 # Só existem dois conflitos sem interpretação defensável; o
@@ -666,7 +746,9 @@ class MigracaoAluguel(BaseMigracaoMovimento):
                 )
 
             (contrato_id_res, item_id_res, is_avulso, is_kit, is_excedente, teve_match_perfeito, motivo_divergencia) = self.regras_item_contratos(
-                csv_contract_id, csv_item_id, equipment_id_ref, recipient_id, self.dict_is_kit,
+                csv_contract_id,
+                kit_host if materializar_kit else csv_item_id,
+                equipment_id_ref, recipient_id, self.dict_is_kit,
                 abater_saldo=True, classe_forcada=classe_forcada,
             )
             if decisao is not None and decisao[2] in ("FLAG_AVULSO", "FLAG_KIT"):
@@ -714,7 +796,18 @@ class MigracaoAluguel(BaseMigracaoMovimento):
             usr_id = int(row_mov['usuario_id']) if pd.notna(row_mov['usuario_id']) and row_mov['usuario_id'] != 0 else 1
             dt_mov = row_mov['data_movimento'] if pd.notna(row_mov['data_movimento']) else self.now
 
-            detalhes_item = "Movimento Avulso (Cliente sem contrato ativo)" if is_avulso else "Equipamento Kit (Imune a saldo, atrelado ao primeiro item do contrato)" if is_kit else "Equipamento Excedente (Contrato sem saldo)" if is_excedente else "Item Extra Oficial (Fallback de Contrato/Item)" if not teve_match_perfeito else None
+            if is_avulso:
+                detalhes_item = "Movimento Avulso (Cliente sem contrato ativo)"
+            elif is_kit and materializar_kit:
+                detalhes_item = f"Equipamento Kit (item portador: {item_id_res})"
+            elif is_kit:
+                detalhes_item = "Equipamento Kit (Imune a saldo, atrelado ao primeiro item do contrato)"
+            elif is_excedente:
+                detalhes_item = "Equipamento Excedente (Contrato sem saldo)"
+            elif not teve_match_perfeito:
+                detalhes_item = "Item Extra Oficial (Fallback de Contrato/Item)"
+            else:
+                detalhes_item = None
 
             # A organização do próprio movimento prevalece; demais cadastros são fallback.
             org_id_resolvida = (
@@ -744,6 +837,8 @@ class MigracaoAluguel(BaseMigracaoMovimento):
                 history_reason='SHIPPING_CONFIRMED_SEPARATE' if is_avulso else 'SHIPPING_CONFIRMED_RENT',
                 forcar_extra=False,
                 is_exchange=is_excedente,
+                is_kit_override=True if materializar_kit else None,
+                type_id_override=kit_tipo if materializar_kit else None,
                 alias_item=str(row_csv.get('ITEM_DO_CONTRATO')).strip() if pd.notna(row_csv.get('ITEM_DO_CONTRATO')) else None,
                 alias_movimento=row_csv.get('EQUIPAMENTO_NOME'),
                 details_capa=f"Gerado por migração: registro legado {id_legado_origem}",
@@ -765,6 +860,9 @@ class MigracaoAluguel(BaseMigracaoMovimento):
             )
 
         self._salvar_relatorio_clientes_sem_contrato(clientes_sem_contrato)
+
+        if self.novo_formato_kits:
+            self._salvar_relatorio_kits()
             
         print(f"   ⏭️ Ignorados por substituição (último movimento): "
               f"{len(getattr(self, 'tombos_ignorados_substituicao', ()))}")

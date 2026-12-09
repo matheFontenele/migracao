@@ -18,15 +18,35 @@ class TestRegrasItemContratosComFlags(unittest.TestCase):
         }
         self.obj.saldos_modificados = set()
 
-    def test_kit_flag_usa_primeiro_item_e_nao_abate(self):
+    def test_kit_flag_usa_item_hospedeiro_do_parquet_e_nao_abate(self):
         contrato, item, avulso, kit, excedente, match, motivo = self.obj.regras_item_contratos(
             10, 999, 5, 7, {}, classe_forcada="KIT"
         )
-        self.assertEqual((contrato, item), (10, 111))
+        self.assertEqual((contrato, item), (10, 999))
         self.assertTrue(kit)
         self.assertFalse(avulso or excedente or match)
+        # O item hospedeiro (999) não é abatido; o "primeiro item" (111) fica intacto.
         self.assertEqual(self.obj.dados["saldos_por_id"][111], 5)
-        self.assertIn("IS_EXTRA_KIT", motivo)
+        self.assertIn("hospedeiro", motivo)
+
+    def test_kit_flag_sem_item_usa_primeiro_item_compat(self):
+        _, item, _, kit, excedente, _, motivo = self.obj.regras_item_contratos(
+            10, None, 5, 7, {}, classe_forcada="KIT"
+        )
+        self.assertEqual(item, 111)
+        self.assertTrue(kit)
+        self.assertFalse(excedente)
+        self.assertIn("compatibilidade", motivo)
+
+    def test_kit_sem_pai_vira_avulso(self):
+        contrato, item, avulso, kit, excedente, _, motivo = self.obj.regras_item_contratos(
+            10, None, 5, 7, {}, classe_forcada="KIT_SEM_PAI"
+        )
+        self.assertIsNone(contrato)
+        self.assertIsNone(item)
+        self.assertTrue(avulso)
+        self.assertFalse(kit or excedente)
+        self.assertIn("KIT_SEM_PAI", motivo)
 
     def test_kit_flag_sem_item_no_contrato_vira_excedente(self):
         self.obj.dados["dict_primeiro_item_por_contrato"] = {}

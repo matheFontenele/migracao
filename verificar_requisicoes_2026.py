@@ -101,14 +101,68 @@ MARCADOR = "Migração REQUISIÇÃO 2026.csv"
 # (21 transformadores do INSTITUTO ICÓ em status 11, 1 status 10, 3 status 2 e
 # 1 status 3). O resultado estabilizou em 92/220/39/306; os status 28/18/46
 # somam as 92.
-ESPERADO = {"requisicoes": 92, "itens": 220, "movimentos": 39, "itens_movimento": 306}
+#
+# Em 2026-12-07 a planilha foi atualizada (3.076 linhas, +59) e a esteira rodou
+# com um parquet novo (MIGRACAO_20261207_1835, 62.757 linhas). O export trouxe
+# +111 linhas «ENVIADO» (fora da migração) e perdeu 35 «Parcial» e 28 em branco.
+#
+# Ainda em 2026-12-07 passaram a ser ignoradas as linhas com `Etiquetas` = ADI
+# (estoque interno da ALUCOM, 349 linhas depois do filtro de cliente) e o
+# cliente ROTA - CRATO (15 linhas, todas dentro das ADI). Sem esse filtro o
+# pareamento por similaridade abria requisição no cliente errado — a 34816
+# saiu em ELEIÇÕES 2024 com equipamento da SECRETARIA DE SAÚDE DE BARBALHA.
+# As ADI eram 302 linhas Separado/Parcial, mas 234 delas já eram do cliente
+# ignorado SECRETARIA DE SAUDE DE SÃO LUIS; sobraram 68 elegíveis a menos
+# (973 -> 905). O parquet novo também bloqueou 37 linhas Parciais por
+# "equipamento indisponível para locação" (eram 26 em 04/12). Resultado:
+# 85/158/28/257, status 28/13/44.
+#
+# Em 2026-12-08 a esteira rodou do zero (reset + cadastros) e com um export
+# mais novo da planilha (3.091 linhas, +15) e um parquet novo
+# (MIGRACAO_20261208_1121, 62.788 linhas, +31): os filtros de cliente/ADI/rota
+# seguiram iguais (234 São Luís, 349 ADI, 15 ROTA - CRATO), o Req fora subiu
+# para 1.610 (ENVIADO 1.401) e os elegíveis ficaram em 898 (eram 905). A fonte
+# legada é viva (novos equipamentos criados até 07/12 16:57), então os
+# cadastros também cresceram: 2.839 clientes, 94.222 equipamentos, 5.010 lotes.
+# Resultado: 88/171/30/258, status 27/15/46; 12 linhas de substituição válida.
+#
+# Ainda em 2026-12-08 a migração de clientes passou a consolidar na origem os
+# cadastros repetidos do mesmo órgão (o legado mantinha um por organização:
+# ALUCOM, MOREIA, IP...). Foram 37 duplicados mesclados e o banco ficou com
+# 2.802 clientes (eram 2.839). As requisições 2026 NÃO mudaram: os clientes
+# consolidados não têm linha elegível na planilha, então o resultado seguiu
+# 88/171/30/258, status 27/15/46. Os 58 aliases de contrato que citavam o nome
+# consolidado passaram a resolver por equivalência de nome (origem
+# `equivalencia`/`equivalencia_de_para`, com aviso no relatório) — nenhum caiu
+# em cliente diferente do esperado (conferido em `ajustes/contratos_de_para_clientes.csv`).
+#
+# Ainda em 2026-12-08 as 95 linhas com `Req` vazio (coluna em branco na
+# planilha) passaram a entrar SÓ como requisição, sem movimento (decisão do
+# usuário: registrar a demanda sem acionar estoque). Elas formam 39
+# requisições novas (todas status 1) e 73 itens; nenhum movimento novo. Duas
+# linhas caem em cabeçalhos que já existiam (mesmo cliente/usuário/
+# organização/transporte/data): SECRETARIA MUNICIPAL DE EDUCACAO DO MUNICIPIO
+# DE ICÓ 15/10 (+22 tablets, 3 -> 2) e PREFEITURA MUNICIPAL DE AQUIRAZ 07/12
+# (+2 toners, segue 2). Resultado: 127/244/30/258, status 66/16/45.
+#
+# Ainda em 2026-12-08 o usuário EMANUEL passou a existir no destino (user
+# 9689, emanuel@alucom.com). As 31 linhas elegíveis dele (25 Separado + 6
+# Parcial) deixaram de cair no usuário administrativo: são 10 requisições
+# próprias, antes gravadas com `user_id = 1`. Nada mais mudou — 127/244/30/258,
+# status 66/16/45.
+#
+# No mesmo dia `Solicitado Por` = SILVIA (10 linhas elegíveis, 2 clientes)
+# passou a usar o usuário SILVIAHAS (9479) em vez do admin: 2 requisições
+# próprias. Totais seguem 127/244/30/258, status 66/16/45; só 3 cabeçalhos
+# continuam no admin (linhas sem solicitante).
+ESPERADO = {"requisicoes": 127, "itens": 244, "movimentos": 30, "itens_movimento": 258}
 # Status pelo atendimento real: 1 = NÃO ATENDIDA (nada entregue),
 # 2 = PARCIALMENTE ATENDIDA (algum item sem a quantidade pedida) e
 # 3 = TOTALMENTE ATENDIDA (todo item com a quantidade entregue). Equipamento
 # conta pelo movimento criado; insumo, pela `Qtd Entregue` da planilha
 # (insumo não abre movimento), gravada como saldo pendente em
 # `fulfilled_quantity`/`fulfilled_quantity_product`.
-ESPERADO_STATUS = {1: 28, 2: 18, 3: 46}
+ESPERADO_STATUS = {1: 66, 2: 16, 3: 45}
 
 
 def verificar(url: str, contagem_fixa: bool = True) -> int:
@@ -247,6 +301,15 @@ def verificar(url: str, contagem_fixa: bool = True) -> int:
               AND EXISTS (SELECT 1 FROM movement_items mi
                           WHERE mi.service_order_item_id = soi.id)
         """), {"m": f"%{MARCADOR}%"}).scalar_one()
+        # Linhas com `Solicitado Por` = EMANUEL (31 elegíveis) e SILVIA (10)
+        # agora apontam para os usuários do destino, não para o admin. Se o
+        # usuário sumir (reset sem recriar), tudo volta ao admin.
+        por_usuario = dict(c.execute(text("""
+            SELECT u.username, COUNT(*) FROM service_orders so
+            JOIN users u ON u.id = so.user_id
+            WHERE so.details LIKE :m AND u.username IN ('emanuel', 'SILVIAHAS')
+            GROUP BY u.username
+        """), {"m": f"%{MARCADOR}%"}).fetchall())
 
     print("requisicoes:", {k: f"{v:,}" for k, v in total.items()})
     print("cabecalhos duplicados:", duplicados, "| itens orfaos:", orfaos,
@@ -269,6 +332,8 @@ def verificar(url: str, contagem_fixa: bool = True) -> int:
           "| item 2 sem movimento:", item2_sem_movimento,
           "| itens 3 incompletos:", item3_incompleto)
     print("itens de insumo com movimento (deve ser 0):", insumo_com_movimento)
+    print("requisicoes por solicitante mapeado:", por_usuario,
+          "(esperado emanuel 10, SILVIAHAS 2)")
 
     divergentes = []
     if contagem_fixa:
@@ -294,6 +359,8 @@ def verificar(url: str, contagem_fixa: bool = True) -> int:
         problemas.append("sequencia atrasada")
     if itens_sem_departamento:
         problemas.append("itens sem departamento")
+    if contagem_fixa and por_usuario != {"emanuel": 10, "SILVIAHAS": 2}:
+        problemas.append("requisicoes por solicitante mapeado")
 
     if problemas:
         print("DIVERGENCIA em:", ", ".join(problemas))

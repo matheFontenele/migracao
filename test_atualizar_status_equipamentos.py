@@ -107,6 +107,33 @@ class TestAtualizarStatusEquipamentos(unittest.TestCase):
         self.assertEqual(updates, [])
         self.assertIn("excluido", pendencias[0]["motivo"])
 
+    def test_planeja_preserva_status_com_movimento_posterior(self):
+        updates, pendencias = planejar(
+            [equipamento(1, "100", 6)],
+            [{"id": 1, "number": "100", "serial_number": "S1", "status_id": 2}],
+            {2, 6},
+            protegidos={1},
+        )
+        self.assertEqual(updates, [])
+        self.assertIn("posterior", pendencias[0]["motivo"])
+
+    def test_executar_nao_sobrescreve_com_movimento_posterior(self):
+        engine, caminho = self._banco_sqlite(
+            status_local=2, data_movimento="2026-11-18 16:50:57")
+        resultado = executar(engine, caminho_json=caminho,
+                             saida=self.root / "relatorio.csv", apply=True)
+        self.assertEqual(resultado["atualizados"], 0)
+        self.assertEqual(resultado["pendentes"], 1)
+        self.assertEqual(self._status(engine), 2)
+
+    def test_executar_atualiza_movimento_dentro_da_janela(self):
+        engine, caminho = self._banco_sqlite(
+            status_local=2, data_movimento="2026-11-12 23:00:00")
+        resultado = executar(engine, caminho_json=caminho,
+                             saida=self.root / "relatorio.csv", apply=True)
+        self.assertEqual(resultado["atualizados"], 1)
+        self.assertEqual(self._status(engine), 6)
+
     def test_executar_dry_run_nao_grava(self):
         engine, caminho = self._banco_sqlite()
         resultado = executar(engine, caminho_json=caminho,
@@ -127,7 +154,7 @@ class TestAtualizarStatusEquipamentos(unittest.TestCase):
             return conn.execute(text(
                 "SELECT status_id FROM equipments WHERE id = 1")).scalar()
 
-    def _banco_sqlite(self):
+    def _banco_sqlite(self, status_local=1, data_movimento=None):
         engine = create_engine("sqlite://")
         with engine.begin() as conn:
             conn.execute(text(
@@ -135,8 +162,19 @@ class TestAtualizarStatusEquipamentos(unittest.TestCase):
                 "serial_number TEXT, status_id INTEGER, deleted_at TEXT)"))
             conn.execute(text("CREATE TABLE status (id INTEGER PRIMARY KEY)"))
             conn.execute(text(
-                "INSERT INTO equipments VALUES (1, '100', 'S1', 1, NULL)"))
+                "CREATE TABLE movements (id INTEGER PRIMARY KEY, movement_date TEXT)"))
+            conn.execute(text(
+                "CREATE TABLE movement_items (id INTEGER PRIMARY KEY, "
+                "equipment_id INTEGER, movement_id INTEGER)"))
+            conn.execute(text(
+                "INSERT INTO equipments VALUES (1, '100', 'S1', :s, NULL)"),
+                {"s": status_local})
             conn.execute(text("INSERT INTO status VALUES (1), (6)"))
+            if data_movimento:
+                conn.execute(text(
+                    "INSERT INTO movements VALUES (1, :d)"), {"d": data_movimento})
+                conn.execute(text(
+                    "INSERT INTO movement_items VALUES (1, 1, 1)"))
         caminho = self.gravar_json([equipamento(1, "100", 6)])
         return engine, caminho
 

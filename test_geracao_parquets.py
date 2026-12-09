@@ -15,10 +15,14 @@ def quadro(equipamento=1, contrato=10, item=None, incluir_item=True):
     return pd.DataFrame(dados)
 
 
-def com_flags(df, kit=None, avulso=None):
+def com_flags(df, kit=None, avulso=None, kit_parent=None, kit_status=None):
     df = df.copy()
     df["IS_EXTRA_KIT"] = pd.array([kit], dtype="boolean")
     df["IS_AVULSO"] = pd.array([avulso], dtype="boolean")
+    if kit_parent is not None:
+        df["KIT_PARENT_CONTRACT_ITEM_ID"] = [kit_parent]
+    if kit_status is not None:
+        df["KIT_STATUS"] = [kit_status]
     return df
 
 
@@ -76,15 +80,35 @@ class TestGeracaoParquets(unittest.TestCase):
         self.gravar("a.parquet", com_flags(quadro(item=100), kit=True, avulso=False))
         self.assertEqual(_validar_arquivos(self.origem, {10}, {100})["linhas"], 1)
 
+    def test_kit_com_parent_aceito(self):
+        self.gravar("a.parquet", com_flags(
+            quadro(item=None), kit=True, avulso=False,
+            kit_parent=100, kit_status="ATRIBUIDO"))
+        self.assertEqual(_validar_arquivos(self.origem, {10}, {100})["linhas"], 1)
+
     def test_kit_com_avulso_rejeita_arquivo(self):
         self.gravar("a.parquet", com_flags(quadro(item=None), kit=True, avulso=True))
         with self.assertRaisesRegex(ValueError, r"CONFLITO KIT\+AVULSO"):
             _validar_arquivos(self.origem, {10}, set())
 
-    def test_kit_sem_contrato_rejeita_arquivo(self):
-        self.gravar("a.parquet", com_flags(quadro(contrato=None, item=None), kit=True, avulso=False))
-        with self.assertRaisesRegex(ValueError, "CONFLITO KIT SEM CONTRATO"):
-            _validar_arquivos(self.origem, set(), set())
+    def test_kit_atribuido_sem_hospedeiro_rejeita_arquivo(self):
+        self.gravar("a.parquet", com_flags(
+            quadro(item=None), kit=True, avulso=False, kit_status="ATRIBUIDO"))
+        with self.assertRaisesRegex(ValueError, "CONFLITO KIT SEM ITEM HOSPEDEIRO"):
+            _validar_arquivos(self.origem, {10}, set())
+
+    def test_kit_sem_pai_explicito_aceito(self):
+        # Kit sem pai com exceção explícita não barra o arquivo (vira avulso).
+        self.gravar("a.parquet", com_flags(
+            quadro(contrato=None, item=None), kit=True, avulso=False,
+            kit_status="SEM_PAI"))
+        self.assertEqual(_validar_arquivos(self.origem, set(), set())["linhas"], 1)
+
+    def test_arquivo_antigo_kit_sem_item_nao_rejeita(self):
+        # Parquet antigo (sem KIT_STATUS) com kit e sem item: compatibilidade.
+        self.gravar("a.parquet", com_flags(
+            quadro(contrato=None, item=None), kit=True, avulso=False))
+        self.assertEqual(_validar_arquivos(self.origem, set(), set())["linhas"], 1)
 
     def test_publica_e_preserva_snapshot_anterior(self):
         self.gravar("novo.parquet", quadro())

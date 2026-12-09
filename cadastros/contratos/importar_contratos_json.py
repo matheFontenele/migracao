@@ -22,6 +22,7 @@ from pathlib import Path
 from sqlalchemy import text
 
 from cadastros.contratos import contratos_json as cj
+from utils.nomes_clientes import mesmo_cadastro
 
 TABELAS_CONTRATOS = [
     'contracts',
@@ -472,6 +473,46 @@ def _resolver_alias_alvo(por_chave, alias_alvo, org_alvo):
     return None, None
 
 
+def _resolver_por_equivalencia(por_chave, alias, org_id):
+    """Acha o customer cujo nome é equivalente ao alias do JSON.
+
+    A migração de clientes consolida cadastros repetidos no mesmo órgão (o
+    legado tinha um por organização), então um alias citado pelo contrato pode
+    não existir mais com o nome exato. A equivalência usa a mesma regra do
+    merge (``utils.nomes_clientes.mesmo_cadastro``) e devolve um aviso para o
+    relatório, nunca uma escolha silenciosa.
+    """
+    unicos = {}
+    for linhas in por_chave.values():
+        for linha in linhas:
+            unicos.setdefault(linha['id'], linha)
+
+    achados = [
+        linha for linha in unicos.values()
+        if mesmo_cadastro(alias, linha['alias'])
+    ]
+    if not achados:
+        return None, None
+
+    mesma_org = [linha for linha in achados if linha['organization_id'] == org_id]
+    if len(mesma_org) == 1:
+        escolhido = mesma_org[0]
+    elif mesma_org:
+        escolhido = min(mesma_org, key=lambda linha: linha['id'])
+    elif len(achados) == 1:
+        escolhido = achados[0]
+    else:
+        escolhido = min(achados, key=lambda linha: linha['id'])
+    aviso = (
+        f'alias {alias!r} resolvido por equivalência para '
+        f'{escolhido["alias"]!r} (customer {escolhido["id"]}, '
+        f'organização {escolhido["organization_id"]})'
+    )
+    if mesma_org and len(mesma_org) > 1:
+        aviso += f' — {len(mesma_org)} equivalentes, usando o menor id'
+    return escolhido, aviso
+
+
 def _selecionar_cliente(por_chave, alias, org_id, campo, erros, avisos,
                         contratante=None):
     """Resolve um alias para a linha de customer e a origem da decisão.
@@ -501,17 +542,30 @@ def _selecionar_cliente(por_chave, alias, org_id, campo, erros, avisos,
         alias_alvo, org_alvo = alvo
         linha, aviso = _resolver_alias_alvo(por_chave, alias_alvo, org_alvo)
         if linha is None:
-            erros.append(
-                f'{campo}: de/para de {alias!r} aponta para o customer '
-                f'{alias_alvo!r}, inexistente ou excluído'
+            equivalente, aviso_equivalencia = _resolver_por_equivalencia(
+                por_chave, alias_alvo, org_alvo
             )
-            return None, origem
+            if equivalente is None:
+                erros.append(
+                    f'{campo}: de/para de {alias!r} aponta para o customer '
+                    f'{alias_alvo!r}, inexistente ou excluído'
+                )
+                return None, origem
+            avisos.append(f'{campo}: {aviso_equivalencia}')
+            return equivalente, 'equivalencia_de_para'
+
         if aviso:
             avisos.append(f'{campo}: {aviso}')
         return linha, origem
 
     candidatos = por_chave.get(chave) or []
     if not candidatos:
+        equivalente, aviso_equivalencia = _resolver_por_equivalencia(
+            por_chave, alias, org_id
+        )
+        if equivalente is not None:
+            avisos.append(f'{campo}: {aviso_equivalencia}')
+            return equivalente, 'equivalencia'
         erros.append(
             f'{campo}: cliente {alias!r} não existe em customers e não há '
             'de/para para ele'

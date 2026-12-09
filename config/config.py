@@ -22,6 +22,10 @@ CLIENTES_BLOQUEADOS = {
     # 10453 e 10454). Não devem existir no refatorado.
     10453,
     10454,
+    # 4149 = "P M DE ACARAPE - SECRETARIA DE SAUDE" sem prefeitura/secretaria
+    # (raiz solta, sem CNPJ), duplicata da secretaria de saúde de Acarape
+    # (cliente 3660). Decisão de negócio: não migrar este cadastro avulso.
+    4149,
 }
 # Clientes cujo nome contém "RESERVA" mas são centros de preparação de
 # oficiais da reserva (não são cópias de titular/reserva).
@@ -203,6 +207,9 @@ DEPARA_REQUISICOES_CLIENTES = {
     "UFC - CAMPUS PORANGABUSSU": {"legado": 10735},
     "PM CAUCAIA - ASSISTÊNCIA SOCIAL": {"legado": 1498},
     "PM CAUCAIA - SEC. PATRIMÔNIO": {"legado": 1575},
+    # CONTROLADORIA x PROCURADORIA têm string quase idêntica (0,98) e a
+    # similaridade levava a requisição para a Procuradoria de Icó.
+    "P M DE ICÓ - CONTROLADORIA GERAL DO MUNICIPIO": {"legado": 10438},
     "PM CAUCAIA - SEC. PATRIMÔNIO E TRANSPORTE": {"legado": 1394},
     "P M DE CAUCAIA - PATRIMONIO E TRANSPORTE": {"legado": 1575},
     "PM CAUCAIA - ADMINISTRAÇÃO E RECURSOS HUMANOS": {"legado": 514},

@@ -8,7 +8,7 @@ DATA = datetime(2026, 11, 27)
 
 
 def _linha(alias, req="SEPARADO", tipo="EQUIPAMENTO", pat_id=None,
-           separado_em=DATA, separador_id=1):
+           separado_em=DATA, separador_id=1, somente_requisicao=False):
     motivo = ""
     if separado_em is None:
         motivo = "Data Separação ausente"
@@ -19,7 +19,7 @@ def _linha(alias, req="SEPARADO", tipo="EQUIPAMENTO", pat_id=None,
     return SimpleNamespace(
         req=req, alias=alias, classificacao=SimpleNamespace(tipo=tipo),
         pat_id=pat_id, separado_em=separado_em, separador_id=separador_id,
-        motivo_movimento=motivo)
+        motivo_movimento=motivo, somente_requisicao=somente_requisicao)
 
 
 def _item(alias, quantidade, tipo="EQUIPAMENTO", entregue=0):
@@ -97,6 +97,14 @@ class StatusCabecalhoTests(unittest.TestCase):
             [_linha("MULTIFUNCIONAL", req="CANCELADA", pat_id=10)],
             [_item("MULTIFUNCIONAL", 1)])
         self.assertEqual(cab, (4, "cancelled"))
+
+    def test_req_vazio_nao_conta_movimento_mesmo_com_pat_e_data(self):
+        """Linha sem Req entra só como requisição: não pode parecer atendida."""
+        cab = status_do_cabecalho(
+            [_linha("MULTIFUNCIONAL", req="", pat_id=10,
+                    somente_requisicao=True)],
+            [_item("MULTIFUNCIONAL", 1)])
+        self.assertEqual(cab, (1, "approved"))
 
 
 if __name__ == "__main__":

@@ -5,9 +5,12 @@ Gera `service_orders` + `service_order_items` e, para as linhas separadas,
 
 Regras de entrada (pedido de 27/11/2026):
 
-- Só entram linhas com `Req` = **Separado** ou **Parcial**; ATENDIDA, Cancelada,
-  ENVIADO, Solicitado Envio, Sem estoque e vazio ficam de fora e vão para o
+- Entram linhas com `Req` = **Separado**, **Parcial** ou **vazio**; ATENDIDA,
+  Cancelada, ENVIADO, Solicitado Envio e Sem estoque ficam de fora e vão para o
   relatório de não migradas.
+- Linha com `Req` **vazio** entra **apenas como requisição**: registra o pedido
+  e os itens, mas não gera movimento, mesmo que tenha PAT e data de separação
+  (decisão de 08/12/2026). Ela é auditada como `OK`, não como bloqueada.
 - O movimento nasce apenas de linhas **Separado** cujo `PAT` aponta para um
   equipamento existente (o PAT é o equipamento que atende a requisição).
 - Em linhas **Parcial**, só entram itens com `PAT` preenchido cujo equipamento
@@ -20,6 +23,11 @@ Regras de entrada (pedido de 27/11/2026):
   família do catálogo (OG/ORIGINAL, COM/COMPATÍVEL, REM); sem a variante, o
   match atual é mantido e a divergência vai para a auditoria.
 - Linha cujo `Cliente` não é identificado no banco é ignorada.
+- Linhas com `Etiquetas` = **ADI** ficam de fora (estoque interno da ALUCOM:
+  não são requisição de cliente e o pareamento por similaridade caía em
+  clientes errados).
+- Linhas cujo `Cliente` é a rota **ROTA - CRATO** ficam de fora: a rota foi
+  digitada no lugar do cliente e não corresponde a um cadastro real.
 
 Este módulo é o ÚLTIMO passo da migração: depende de clientes, usuários,
 organizações, equipamentos, tipos e produtos já migrados.
@@ -63,9 +71,13 @@ USUARIOS = {
     "SANTIAGO": "SANTIAGO",
     "IMNA": "imna",
     "ATILA": "atilacosta",
+    "EMANUEL": "emanuel",
+    "SILVIA": "SILVIAHAS",
 }
-# `EMANUEL` não existe como usuário no destino; as 46 linhas dele (e as 29 sem
-# solicitante) usam o usuário administrativo e ficam registradas na auditoria.
+# As linhas sem solicitante não têm usuário no destino: usam o usuário
+# administrativo e ficam registradas na auditoria. `EMANUEL` (user 9689, criado
+# em 08/12/2026) e `SILVIA` (user 9479, SILVIAHAS, já existente) deixaram de
+# cair no admin.
 USUARIO_PADRAO = "admin"
 
 ORGANIZACOES = {
@@ -95,6 +107,9 @@ TIPOS_MOVIMENTO = {"AVULSO": 7, "SUBSTITUICAO": 2}
 
 # Só estas linhas geram requisição/movimento nesta migração.
 REQS_MIGRADAS = frozenset({"SEPARADO", "PARCIAL"})
+# `Req` vazio (coluna em branco na planilha): a linha entra só como requisição,
+# sem movimento, para não acionar estoque sem separação registrada.
+REQS_SOMENTE_REQUISICAO = frozenset({""})
 # `equipments.status_id` de "DISPONÍVEL PARA LOCAÇÃO" (tabela `status`).
 STATUS_DISPONIVEL_LOCACAO = 1
 
@@ -153,6 +168,32 @@ def normalizar(valor: object) -> str:
 CLIENTES_IGNORADOS_REQUISICOES_2026 = frozenset({
     "SECRETARIA DE SAUDE DE SÃO LUIS",
 })
+
+# Linhas que não entram mesmo com `Req` Separado/Parcial (pedido de 07/12/2026):
+# - `Etiquetas` ADI: o envio é transferência do estoque interno da ALUCOM, não
+#   uma requisição de cliente. O pareamento por similaridade ainda abria a
+#   requisição no cliente errado (a 34816 saiu em ELEIÇÕES 2024).
+# - `Cliente` ROTA - CRATO: a rota foi digitada no lugar do cliente; o
+#   equipamento era de SECRETARIA DE SAÚDE DO MUNICÍPIO DE BARBALHA e a
+#   requisição saía no cliente que a similaridade achasse primeiro.
+# A comparação é feita sobre `normalizar` e ignora espaços/hífens do texto.
+ORGANIZACOES_IGNORADAS_REQUISICOES_2026 = frozenset({"ADI"})
+CLIENTES_IGNORADOS_POR_TRECHO = frozenset({"ROTACRATO"})
+
+
+def _compacto(valor: object) -> str:
+    return re.sub(r"[^A-Z0-9]", "", normalizar(valor))
+
+
+def etiqueta_ignorada(valor: object) -> bool:
+    """True quando alguma palavra da `Etiquetas` está na lista de ignoradas."""
+    tokens = re.split(r"[^A-Z0-9]+", normalizar(valor))
+    return any(t in ORGANIZACOES_IGNORADAS_REQUISICOES_2026 for t in tokens)
+
+
+def cliente_ignorado_por_trecho(valor: object) -> bool:
+    compacto = _compacto(valor)
+    return any(trecho in compacto for trecho in CLIENTES_IGNORADOS_POR_TRECHO)
 
 
 def tokens_relevantes(texto: str, minimo: int = 3) -> set[str]:
@@ -781,15 +822,53 @@ def filtrar_clientes_ignorados(
     return restantes
 
 
-def filtrar_req(df: pd.DataFrame, auditoria: list[dict]) -> pd.DataFrame:
-    """Mantém apenas as linhas de `Req` Separado e Parcial.
+def filtrar_ignorados_operacao(
+        df: pd.DataFrame, auditoria: list[dict]) -> pd.DataFrame:
+    """Remove linhas da organização ADI e do cliente ROTA - CRATO.
 
-    As demais situações (ATENDIDA, Cancelada, ENVIADO, Solicitado Envio,
-    Sem estoque e vazio) não geram requisição/movimento nesta migração e viram
-    registro IGNORADA na auditoria, com o valor original.
+    Roda antes de `filtrar_req` para que o motivo registrado na auditoria seja
+    o de negócio (organização/rota), não o de Req. O índice original é
+    preservado para a numeração `linha` continuar batendo com o CSV.
+    """
+    alvo_org = df["Etiquetas"].map(etiqueta_ignorada)
+    alvo_rota = df["Cliente"].map(cliente_ignorado_por_trecho)
+    alvo = alvo_org | alvo_rota
+    total = int(alvo.sum())
+    if not total:
+        return df
+
+    for indice, row in df[alvo].iterrows():
+        motivo = ("Organização ADI fora da migração" if alvo_org.loc[indice]
+                  else "Cliente ROTA - CRATO fora da migração")
+        auditoria.append({
+            "linha": indice + 2,
+            "resultado": "IGNORADA",
+            "motivo": motivo,
+            "cliente": row["Cliente"],
+            "item": row["Equipamento | Insumos"],
+            "pat": row.get("PAT", ""),
+            "req": row["Req"],
+            "requisicao": str(row.get("Coluna 2", "") or "").strip(),
+        })
+
+    restantes = df[~alvo].copy()
+    print(f"   Linhas ignoradas por organização ADI: {int(alvo_org.sum()):,} "
+          f"| cliente ROTA - CRATO: {int(alvo_rota.sum()):,} "
+          f"(restam {len(restantes):,})")
+    return restantes
+
+
+def filtrar_req(df: pd.DataFrame, auditoria: list[dict]) -> pd.DataFrame:
+    """Mantém as linhas de `Req` Separado, Parcial e vazio.
+
+    Separação e parcial geram requisição e movimento; vazio gera apenas a
+    requisição (ver `REQS_SOMENTE_REQUISICAO`). As demais situações (ATENDIDA,
+    Cancelada, ENVIADO, Solicitado Envio e Sem estoque) não geram
+    requisição/movimento nesta migração e viram registro IGNORADA na auditoria,
+    com o valor original.
     """
     reqs = df["Req"].map(normalizar)
-    manter = reqs.isin(REQS_MIGRADAS)
+    manter = reqs.isin(REQS_MIGRADAS | REQS_SOMENTE_REQUISICAO)
     for indice, row in df[~manter].iterrows():
         valor = str(row["Req"]).strip() or "vazio"
         auditoria.append({
@@ -879,6 +958,7 @@ class Linha:
     separador_id: int | None
     separador: str
     motivo_movimento: str = ""
+    somente_requisicao: bool = False
 
 
 @dataclass
@@ -889,7 +969,11 @@ class Item:
     linhas: list[Linha]
     quantidade: int
     entregue: int
-    is_exchange: bool
+    # Item de troca (coluna "Substituição ou Novo"). É o sinal usado para
+    # marcar o `movement_type_id` como SUBSTITUIÇÃO. NÃO vira
+    # ``service_order_items.is_exchange``: nas requisições 2026 o item de troca
+    # não é excedente de contrato (decisão de 08/12/2026) — a coluna fica 0.
+    substituicao: bool
     antigos: tuple[int, ...]
     equipment_id: int | None
     address_id: int | None
@@ -923,7 +1007,8 @@ def entregas_por_item(linhas: list[Linha]) -> dict[str, int]:
     for linha in linhas:
         if (linha.classificacao.tipo == "EQUIPAMENTO"
                 and linha.separado_em and linha.separador_id
-                and linha.pat_id and not linha.motivo_movimento):
+                and linha.pat_id and not linha.motivo_movimento
+                and not linha.somente_requisicao):
             grupos[(linha.separado_em, linha.separador_id)].add(
                 (normalizar(linha.alias), getattr(linha, "origem", ""),
                  linha.pat_id))
@@ -983,8 +1068,8 @@ def detalhes_cabecalho(linhas: list[Linha]) -> str:
                     if linha.numero or linha.req})
     if pares:
         partes.append("Req " + " / ".join(
-            f"{numero}: {status.title()}".strip(": ") if numero
-            else status.title()
+            f"{numero}: {status.title() or 'sem status'}".strip(": ") if numero
+            else (status.title() or "sem status")
             for numero, status in pares))
     oficios = sorted({linha.oficio for linha in linhas if linha.oficio})
     if oficios:
@@ -1030,7 +1115,7 @@ def agrupar(linhas: list[Linha]) -> list[Cabecalho]:
                 linhas=linhas_item,
                 quantidade=quantidade,
                 entregue=entregue,
-                is_exchange=bool(antigos),
+                substituicao=bool(antigos),
                 antigos=antigos,
                 equipment_id=equipment_id,
                 address_id=next(
@@ -1039,7 +1124,7 @@ def agrupar(linhas: list[Linha]) -> list[Cabecalho]:
 
         status_id, situation = status_do_cabecalho(membros, itens)
         movement_type_id = (TIPOS_MOVIMENTO["SUBSTITUICAO"]
-                            if all(item.is_exchange for item in itens)
+                            if all(item.substituicao for item in itens)
                             else TIPOS_MOVIMENTO["AVULSO"])
         cabecalhos.append(Cabecalho(
             cliente_id=cliente_id, usuario_id=usuario_id, organizacao=organizacao,
@@ -1180,6 +1265,9 @@ def montar_linha(row, indice: int, refs: Referencias,
             avisos.append(f"PAT {pat_numero} não encontrado em equipments")
 
     req_normalizada = normalizar(row["Req"])
+    somente_requisicao = req_normalizada in REQS_SOMENTE_REQUISICAO
+    if somente_requisicao:
+        avisos.append("Req vazio: entra apenas como requisição, sem movimento")
     if req_normalizada == "PARCIAL" and classificacao.tipo == "EQUIPAMENTO":
         # Parcial só entra com o equipamento do PAT disponível para locação.
         # Insumo não tem equipamento a entregar: a linha abre apenas o item da
@@ -1198,7 +1286,12 @@ def montar_linha(row, indice: int, refs: Referencias,
 
     separado_em = data_planilha(row["Data Separação"])
     motivo_movimento = ""
-    if classificacao.tipo != "EQUIPAMENTO":
+    if somente_requisicao:
+        # Decisão de 08/12/2026: linha sem `Req` registra só o pedido. Não é
+        # bloqueio, então a auditoria fica OK e não entra no relatório de
+        # não migradas.
+        pass
+    elif classificacao.tipo != "EQUIPAMENTO":
         # Insumo (ou item sem classificação de equipamento) entra apenas como
         # requisição: o PAT dessas linhas é código do produto, não tombo.
         avisos.append("insumo/sem patrimônio: apenas requisição, sem movimento")
@@ -1267,6 +1360,7 @@ def montar_linha(row, indice: int, refs: Referencias,
         pat_numero=pat_numero, pat_id=pat_id,
         separado_em=separado_em, separador_id=separador_id,
         separador=separador_nome, motivo_movimento=motivo_movimento,
+        somente_requisicao=somente_requisicao,
     )
 
 
@@ -1280,6 +1374,7 @@ def preparar(engine, arquivo: Path = ARQUIVO_FONTE,
     print(f"   Linhas carregadas: {len(df):,}")
     auditoria: list[dict] = []
     df = filtrar_clientes_ignorados(df, auditoria)
+    df = filtrar_ignorados_operacao(df, auditoria)
     df = filtrar_req(df, auditoria)
 
     numeros_necessarios: set[int] = set()
@@ -1508,7 +1603,7 @@ def criar(engine, cabecalhos: list[Cabecalho]) -> tuple[dict, Path]:
                     # Tipo por item: substituição só quando o tombo da coluna
                     # "Substituição ou Novo" existe em equipments.number.
                     "movement_type": (TIPOS_MOVIMENTO["SUBSTITUICAO"]
-                                      if item.is_exchange
+                                      if item.substituicao
                                       and classificacao.tipo == "EQUIPAMENTO"
                                       else TIPOS_MOVIMENTO["AVULSO"]),
                     "address_id": item.address_id,
@@ -1518,7 +1613,9 @@ def criar(engine, cabecalhos: list[Cabecalho]) -> tuple[dict, Path]:
                                      else None),
                     "type_id": classificacao.type_id,
                     "product_id": classificacao.product_id,
-                    "is_exchange": int(item.is_exchange),
+                    # Requisição 2026 nunca marca excedente: a troca é
+                    # representada só pelo movement_type_id=SUBSTITUIÇÃO.
+                    "is_exchange": 0,
                     "qtd_produto": item.quantidade if insumo else None,
                     "entregue_produto": pendente_item if insumo else 0,
                     "quantity": item.quantidade,
@@ -1536,7 +1633,7 @@ def criar(engine, cabecalhos: list[Cabecalho]) -> tuple[dict, Path]:
             for linha in cabecalho.linhas:
                 if (linha.classificacao.tipo == "EQUIPAMENTO"
                         and linha.separado_em and linha.separador_id
-                        and linha.pat_id):
+                        and linha.pat_id and not linha.somente_requisicao):
                     movimentos[(linha.separado_em, linha.separador_id)].append(linha)
 
             for (data_movimento, separador_id), linhas_mov in movimentos.items():
@@ -1688,7 +1785,8 @@ def imprimir_resumo(cabecalhos: list[Cabecalho], auditoria: list[dict]) -> None:
         for linha in cab.linhas:
             if (linha.classificacao.tipo == "EQUIPAMENTO"
                     and linha.separado_em and linha.separador_id
-                    and linha.pat_id and not linha.motivo_movimento):
+                    and linha.pat_id and not linha.motivo_movimento
+                    and not linha.somente_requisicao):
                 grupos[(linha.separado_em, linha.separador_id)].add(
                     (normalizar(linha.alias), linha.origem, linha.pat_id))
         movimentos += len(grupos)
@@ -1826,6 +1924,19 @@ def remover_execucao_anterior(engine) -> dict[str, int]:
                 {"ids": ids}).rowcount
 
         removidos = {
+            # `equipments.last_movement_item_customer_id` guarda movement_items.id;
+            # apagar o item sem zerar a coluna deixa o equipamento apontando para
+            # um id inexistente (o backfill só preenche quando está NULL).
+            "equipamentos_desvinculados": (
+                conn.execute(
+                    text("UPDATE equipments SET "
+                         "last_movement_item_customer_id = NULL, "
+                         "updated_at = CURRENT_TIMESTAMP "
+                         "WHERE last_movement_item_customer_id IS NOT NULL "
+                         "AND last_movement_item_customer_id IN :ids")
+                    .bindparams(bindparam("ids", expanding=True)),
+                    {"ids": itens_mov}).rowcount
+                if itens_mov else 0),
             "itens_movimento": apagar(
                 "DELETE FROM movement_items WHERE movement_id IN :ids", movimentos),
             "movimentos": apagar(

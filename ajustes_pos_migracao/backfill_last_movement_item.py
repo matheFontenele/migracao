@@ -300,6 +300,10 @@ def _parse(argv):
                         help='considera DEVOLUÇÃO apenas para status 10')
     parser.add_argument('--lote', type=int, default=LOTE_PADRAO,
                         help=f'linhas por transação (padrão: {LOTE_PADRAO})')
+    parser.add_argument('--limpar-orfaos', action='store_true',
+                        help='zera last_movement_item_customer_id que aponta '
+                             'para movement_items inexistente/trocado antes de '
+                             'preencher (necessário após --replace)')
     parser.add_argument('--json', default='',
                         help='grava o relatório JSON no caminho informado')
     parser.add_argument('--somente-status', type=int, default=None,
@@ -359,6 +363,21 @@ def executar(args):
                 raise ValueError(
                     f'Confirmação inválida para {args.destino}. '
                     f'Use --confirmar "{FASES[args.destino]}".')
+
+        if args.limpar_orfaos:
+            with engine.begin() as conn:
+                limpos = conn.execute(text("""
+                    UPDATE equipments e
+                    LEFT JOIN movement_items mi
+                           ON mi.id = e.last_movement_item_customer_id
+                    SET e.last_movement_item_customer_id = NULL,
+                        e.updated_at = CURRENT_TIMESTAMP
+                    WHERE e.last_movement_item_customer_id IS NOT NULL
+                      AND (mi.id IS NULL OR mi.equipment_id <> e.id)
+                """)).rowcount or 0
+            print(f'\n🧹 Órfãos limpos: {limpos} equipamento(s) com '
+                  f'last_movement_item_customer_id inválido.')
+            relatorio['orfaos_limpos'] = limpos
 
         total = 0
         aplicados = 0

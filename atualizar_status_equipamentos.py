@@ -12,6 +12,9 @@ Regras:
   cai DENTRO dela.
 - Casamento com o registro local: mesmo `id` + mesmo numero; se o id nao
   existir, numero unico (com serie para desempatar).
+- Equipamento com movimento local posterior ao fim da janela tem o status
+  preservado: o modulo nao sobrescreve um estado reconstruido a partir de
+  evento mais novo (ex.: aluguel de 18/11 vindo do parquet consolidado).
 - Nada e escrito sem `--apply`. Relatorio CSV sempre gerado.
 
 Uso:
@@ -94,10 +97,16 @@ def casar_local(origem, por_id, por_numero):
     return None, "equipamento nao encontrado localmente"
 
 
-def planejar(alteracoes, locais, status_validos):
-    """Monta a lista de updates sem tocar no banco."""
+def planejar(alteracoes, locais, status_validos, protegidos=None):
+    """Monta a lista de updates sem tocar no banco.
+
+    ``protegidos`` contem ids locais com movimento posterior a janela do
+    delta: nesses casos o status local ja reflete um evento mais novo e nao
+    pode ser sobrescrito pelo snapshot de producao.
+    """
     por_id = {local["id"]: local for local in locais}
     por_numero = _indice_por_numero(locais)
+    protegidos = {int(i) for i in (protegidos or ())}
     updates, pendencias = [], []
 
     for origem in alteracoes:
@@ -136,6 +145,12 @@ def planejar(alteracoes, locais, status_validos):
         atual = local.get("status_id")
         if atual == novo:
             continue
+        if int(local["id"]) in protegidos:
+            pendencias.append({"origem_id": origem.get("id"),
+                               "numero": origem.get("number"),
+                               "status_origem": novo,
+                               "motivo": "movimento posterior a janela; status local preservado"})
+            continue
         updates.append({
             "origem_id": origem.get("id"),
             "local_id": local["id"],
@@ -156,6 +171,18 @@ def _carregar_locais(conn):
 
 def _carregar_status(conn):
     return {int(row[0]) for row in conn.execute(text("SELECT `id` FROM `status`"))}
+
+
+def _carregar_com_movimento_posterior(conn, fim):
+    """Ids locais com movimento registrado depois do fim da janela do delta."""
+    rows = conn.execute(text("""
+        SELECT DISTINCT mi.equipment_id
+          FROM movement_items mi
+          INNER JOIN movements m ON m.id = mi.movement_id
+         WHERE m.movement_date IS NOT NULL
+           AND DATE(m.movement_date) > :fim
+    """), {"fim": fim.isoformat()})
+    return {int(row[0]) for row in rows if row[0] is not None}
 
 
 def _escrever_relatorio(caminho, updates, pendencias):
@@ -198,8 +225,10 @@ def executar(engine, caminho_json=JSON_PADRAO, inicio=INICIO_PADRAO, fim=FIM_PAD
     with engine.connect() as conn:
         locais = _carregar_locais(conn)
         status_validos = _carregar_status(conn)
+        protegidos = _carregar_com_movimento_posterior(conn, lim)
 
-    updates, pendencias = planejar(alteracoes, locais, status_validos)
+    updates, pendencias = planejar(
+        alteracoes, locais, status_validos, protegidos=protegidos)
     print(f"  a atualizar: {len(updates)}   pendentes: {len(pendencias)}")
     for motivo, quantidade in Counter(p["motivo"] for p in pendencias).most_common():
         print(f"    pendente: {motivo} ({quantidade})")

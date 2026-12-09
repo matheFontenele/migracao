@@ -2,8 +2,10 @@
 
 Além das colunas obrigatórias e das FKs de contrato/item, valida as flags
 ``IS_EXTRA_KIT``/``IS_AVULSO``: combinações sem interpretação defensável
-(KIT+AVULSO e KIT sem contrato) bloqueiam o arquivo inteiro, para o Parquet
-não ser publicado e arquivado sem segunda chance.
+(KIT+AVULSO e KIT atribuído sem item hospedeiro) bloqueiam o arquivo inteiro,
+para o Parquet não ser publicado e arquivado sem segunda chance. Kit sem
+hospedeiro marcado como exceção explícita (``KIT_STATUS`` = ``SEM_PAI``/
+``SEM_CONTRATO``) segue como avulso e é contabilizado no relatório do loader.
 """
 import json
 import os
@@ -34,8 +36,16 @@ def _coluna_flag(df, nome):
     return serie_booleana(df[nome])
 
 
+def _ausente_serie(serie):
+    """True onde o valor é nulo/vazio/"nan"/"none" (coluna pode não existir)."""
+    texto = serie.astype(str).str.strip().str.lower()
+    return serie.isna() | texto.isin(["", "none", "nan", "null", "<na>"])
+
+
 def _linhas_conflito(df, mascara, limite=20):
-    colunas = [c for c in ("EQUIPAMENTO_ID", "TOMBO", "CONTRACT_ID", "CONTRACT_ITEM_ID") if c in df.columns]
+    colunas = [c for c in ("EQUIPAMENTO_ID", "TOMBO", "CONTRACT_ID",
+                           "CONTRACT_ITEM_ID", "KIT_PARENT_CONTRACT_ITEM_ID",
+                           "KIT_STATUS") if c in df.columns]
     return df.loc[mascara, colunas].head(limite).to_dict("records")
 
 
@@ -45,26 +55,46 @@ def _validar_flags(df, arquivo):
     A publicação é tudo-ou-nada: se uma linha for rejeitada, o equipamento
     ficaria sem movimento e o Parquet iria para ``_anterior`` sem segunda
     chance. Por isso o conflito bloqueia o arquivo inteiro.
+
+    Kit (Fase B): a linha de kit precisa de um item hospedeiro
+    (``KIT_PARENT_CONTRACT_ITEM_ID``; na ausência, ``CONTRACT_ITEM_ID``). Kit
+    sem hospedeiro **não** barra o arquivo — vira exceção explícita
+    (``KIT_STATUS='SEM_PAI'``/``'SEM_CONTRATO'``) e o loader o publica como
+    avulso, contabilizado no relatório. Só rejeita quando o próprio gerador
+    declarou a linha como kit atribuído (``KIT_STATUS='ATRIBUIDO'``) e não
+    informou o hospedeiro (incoerência). Arquivo antigo (sem ``KIT_STATUS``)
+    mantém a compatibilidade e não é rejeitado por isso.
     """
     kit = _coluna_flag(df, "IS_EXTRA_KIT").fillna(False).astype(bool)
     avulso = _coluna_flag(df, "IS_AVULSO").fillna(False).astype(bool)
-    contract_id = df["CONTRACT_ID"]
-    contrato_ausente = contract_id.isna() | contract_id.astype(str).str.strip().str.lower().isin(
-        ["", "none", "nan", "null", "<na>"]
-    )
+
+    if "KIT_PARENT_CONTRACT_ITEM_ID" in df.columns:
+        host = df["KIT_PARENT_CONTRACT_ITEM_ID"]
+        if "CONTRACT_ITEM_ID" in df.columns:
+            host = host.where(~_ausente_serie(host), df["CONTRACT_ITEM_ID"])
+    else:
+        host = df["CONTRACT_ITEM_ID"] if "CONTRACT_ITEM_ID" in df.columns \
+            else pd.Series(pd.NA, index=df.index)
+    host_ausente = _ausente_serie(host)
+
+    if "KIT_STATUS" in df.columns:
+        status = df["KIT_STATUS"].astype(str).str.strip().str.upper()
+        publicado_como_kit = kit & status.eq("ATRIBUIDO")
+    else:
+        publicado_como_kit = pd.Series(False, index=df.index)
 
     conflito_kit_avulso = kit & avulso
-    kit_sem_contrato = kit & contrato_ausente
+    kit_sem_host = publicado_como_kit & host_ausente
 
     if conflito_kit_avulso.any():
         raise ValueError(
             f"{arquivo.name}: CONFLITO KIT+AVULSO nas linhas "
             f"{_linhas_conflito(df, conflito_kit_avulso)}"
         )
-    if kit_sem_contrato.any():
+    if kit_sem_host.any():
         raise ValueError(
-            f"{arquivo.name}: CONFLITO KIT SEM CONTRATO nas linhas "
-            f"{_linhas_conflito(df, kit_sem_contrato)}"
+            f"{arquivo.name}: CONFLITO KIT SEM ITEM HOSPEDEIRO nas linhas "
+            f"{_linhas_conflito(df, kit_sem_host)}"
         )
 
 

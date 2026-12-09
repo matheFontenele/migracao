@@ -618,6 +618,10 @@ class BaseMigracaoMovimento:
         self.movimentos_mestre = []
         self.movimento_itens_mestre = []
         self.itens_extras_mestre = []
+        # Chaves (service_order_item_id, type_id) já materializadas nesta
+        # execução — trava de idempotência da pivô de kits (o banco não tem
+        # índice único).
+        self._kits_emitidos = set()
         
         self.pedidos_pai_inseridos = set()
         self.equipamentos_alterados = []
@@ -776,29 +780,53 @@ class BaseMigracaoMovimento:
             eh_tipo_kit = dict_is_kit.get(type_id_atual, 0) == 1
 
             # 2. REGRA DO KIT (flag explícita > heurística do types.csv)
-            if classe_forcada == "KIT" or (classe_forcada is None and eh_tipo_kit and csv_item_id is None):
+            if classe_forcada == "KIT_SEM_PAI":
+                # Fase B: kit sem item hospedeiro é publicado como AVULSO e
+                # contabilizado no relatório de exceções (nunca rejeita o
+                # arquivo inteiro por uma linha ambígua).
+                return (
+                    None, None, True, False, False, False,
+                    "KIT sem item hospedeiro (KIT_SEM_PAI): tratado como AVULSO.",
+                )
+
+            if classe_forcada == "KIT":
+                # Fase B: o item hospedeiro vem do Parquet (o chamador o entrega
+                # em ``csv_item_id``). Não usa "primeiro item do contrato" nem a
+                # cascata de fallback, e não abate o saldo do item hospedeiro.
+                item_id_res = csv_item_id
+                if item_id_res is not None:
+                    is_kit = True
+                    motivo_divergencia = (
+                        "Equipamento marcado como KIT (flag IS_EXTRA_KIT) atrelado ao "
+                        "item hospedeiro informado no Parquet (imune a saldo)."
+                    )
+                    return contrato_id_res, item_id_res, is_avulso, is_kit, is_excedente, teve_match_perfeito, motivo_divergencia
+                # Compatibilidade com arquivo antigo: sem item hospedeiro no
+                # Parquet, mantém o atrelamento ao primeiro item do contrato.
                 item_id_res = self.dados.get("dict_primeiro_item_por_contrato", {}).get(contrato_id_res)
                 if item_id_res is not None:
                     is_kit = True
-                    if classe_forcada == "KIT":
-                        motivo_divergencia = (
-                            "Equipamento marcado como KIT (flag IS_EXTRA_KIT) e atrelado "
-                            "ao primeiro item do contrato (imune a saldo)."
-                        )
-                        if csv_item_id is not None:
-                            motivo_divergencia += " Item do Parquet ignorado."
-                    else:
-                        motivo_divergencia = (
-                            "Equipamento é KIT e não foi atrelado a um item no Parquet. "
-                            "Regra de KIT aplicada (imune a saldo, atrelado ao primeiro item do contrato)."
-                        )
-                    return contrato_id_res, item_id_res, is_avulso, is_kit, is_excedente, teve_match_perfeito, motivo_divergencia
-                if classe_forcada == "KIT":
-                    # Flag de kit sem nenhum item vinculável: excedente forçado.
                     return (
-                        contrato_id_res, None, False, False, True, False,
-                        "Contrato sem itens vinculáveis; KIT forçado para EXCEDENTE.",
+                        contrato_id_res, item_id_res, is_avulso, is_kit, is_excedente,
+                        teve_match_perfeito,
+                        "Equipamento KIT sem item hospedeiro no Parquet; atrelado ao "
+                        "primeiro item do contrato (compatibilidade de arquivo antigo).",
                     )
+                # Flag de kit sem nenhum item vinculável: excedente forçado.
+                return (
+                    contrato_id_res, None, False, False, True, False,
+                    "Contrato sem itens vinculáveis; KIT forçado para EXCEDENTE.",
+                )
+
+            if classe_forcada is None and eh_tipo_kit and csv_item_id is None:
+                item_id_res = self.dados.get("dict_primeiro_item_por_contrato", {}).get(contrato_id_res)
+                if item_id_res is not None:
+                    is_kit = True
+                    motivo_divergencia = (
+                        "Equipamento é KIT e não foi atrelado a um item no Parquet. "
+                        "Regra de KIT aplicada (imune a saldo, atrelado ao primeiro item do contrato)."
+                    )
+                    return contrato_id_res, item_id_res, is_avulso, is_kit, is_excedente, teve_match_perfeito, motivo_divergencia
                 # Heurística do types.csv sem primeiro item: mantém o kit sem
                 # item, como no comportamento anterior (não cai no fallback).
                 return (
@@ -984,7 +1012,20 @@ class BaseMigracaoMovimento:
         item_servico_id_atual = self.so_item_id_counter
         self.so_item_id_counter += 1
         
-        if tipo_movimento_id == 7 or not consumir_saldo:
+        if is_kit_override:
+            # Fase B: o item de OS do próprio kit é o PORTADOR. Recebe o item
+            # hospedeiro como contract_item_id, is_extra=1 e (logo abaixo) a
+            # linha da pivô `service_order_item_extra_equipments`. Não passa por
+            # `calcular_saldo` e não abate saldo do item hospedeiro.
+            is_extra_flag = True
+            is_exchange = False
+            extra_id_atual = None  # preenchido após validar o item hospedeiro
+            contrato_item_id_resolvido = (
+                int(contrato_item_id)
+                if contrato_item_id is not None and pd.notna(contrato_item_id)
+                else None
+            )
+        elif tipo_movimento_id == 7 or not consumir_saldo:
             is_extra_flag = False
             extra_id_atual = None
             contrato_item_id_resolvido = (
@@ -1044,9 +1085,39 @@ class BaseMigracaoMovimento:
         type_id_resolvido = type_id_ref if type_id_ref is not None else refs_equip.get('type_id')
         product_id_resolvido = product_id_ref if product_id_ref is not None else refs_equip.get('product_id')
 
+        # Fase B: materializa a pivô do kit só depois de o item hospedeiro ter
+        # passado pela validação acima (evita pivô com contract_item_id inválido,
+        # que violaria a FK). Chave natural (service_order_item_id, type_id):
+        # como o item de OS é novo a cada chamada, a linha não se repete.
+        if is_kit_override and contrato_item_id_resolvido is not None:
+            chave_pivo = (item_servico_id_atual, int(type_id_override))
+            if chave_pivo not in self._kits_emitidos:
+                self._kits_emitidos.add(chave_pivo)
+                extra_id_atual = self.extra_id_counter
+                self.extra_id_counter += 1
+                self.itens_extras_mestre.append({
+                    "id": extra_id_atual,
+                    "service_order_item_id": item_servico_id_atual,
+                    "contract_item_id": contrato_item_id_resolvido,
+                    "type_id": int(type_id_override),
+                    "quantity": 1,
+                    "fulfilled_quantity": 0,
+                    "removed_quantity": 0,
+                    "created_at": mov_date,
+                    "updated_at": mov_date,
+                    "deleted_at": None,
+                })
+        elif is_kit_override:
+            # Sem item hospedeiro válido não há pivô: não marca is_extra, para
+            # não deixar `is_extra=1` sem pivô (check de integridade).
+            is_extra_flag = False
+
 
         # 3️⃣ SERVICE ORDER ITEM
         txt_detalhe_final = details_item if details_item else ("Item Extra (Saldo do Item de Contrato Esgotado)" if is_extra_flag else None)
+        if is_kit_override and contrato_item_id_resolvido is not None:
+            txt_detalhe_final = (
+                f"Equipamento Kit (item portador: {contrato_item_id_resolvido})")
 
         # ROTEAMENTO DE MODELO VS. FÍSICO (Service Order Item)
         if operation_type == 'ALUGUEL':

@@ -105,6 +105,7 @@ class UnificarClientesRepetidosTests(unittest.TestCase):
 
         self.assertIn(10453, CLIENTES_BLOQUEADOS)
         self.assertIn(10454, CLIENTES_BLOQUEADOS)
+        self.assertIn(4149, CLIENTES_BLOQUEADOS)
         self.assertNotIn(10453, depara_mesclagens_cliente())
         self.assertNotIn(10454, depara_mesclagens_cliente())
 

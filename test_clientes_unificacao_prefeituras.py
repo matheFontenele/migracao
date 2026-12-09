@@ -277,6 +277,15 @@ class UnificarPrefeiturasTests(unittest.TestCase):
         self.assertEqual(resultado['ID_SECRETARIA'].tolist(), [1200, 1600])
         self.assertEqual(resultado['ORGANIZACAO'].tolist(), [1122, 1122])
 
+    def test_configuracao_sao_luis_2026(self):
+        config = MESCLAGENS_PREFEITURA['SAO_LUIS_2026']
+        self.assertEqual(config['ids'], (411,))
+        self.assertEqual(config['id_alvo'], 411)
+        self.assertEqual(config['nome_alvo'],
+                         'PREFEITURA MUNICIPAL DE SÃO LUÍS 2026')
+        self.assertEqual(config['organizacao_alvo'], 1122)
+        self.assertTrue(config['preservar_hierarquia'])
+
     def test_configuracao_organizacao_explicita(self):
         for rotulo in ('CAUCAIA', 'BARROQUINHA', 'TAUA', 'AQUIRAZ'):
             with self.subTest(rotulo=rotulo):
