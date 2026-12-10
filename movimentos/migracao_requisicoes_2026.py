@@ -1,4 +1,4 @@
-"""Importa as requisições de docs/requisicao2026.csv para o banco refatorado.
+"""Importa as requisições de docs/requisicoes2026.csv para o banco refatorado.
 
 Gera `service_orders` + `service_order_items` e, para as linhas separadas,
 `movements` + `movement_items`.
@@ -54,7 +54,7 @@ from utils.clientes_requisicoes import IndiceClientes
 
 
 BASE_DIR = Path(__file__).resolve().parents[1]
-ARQUIVO_FONTE = BASE_DIR / "docs" / "requisicao2026.csv"
+ARQUIVO_FONTE = BASE_DIR / "docs" / "requisicoes2026.csv"
 ARQUIVO_AUDITORIA = BASE_DIR / "ajustes" / "auditoria_requisicoes_2026.csv"
 ARQUIVO_NAO_MIGRADAS = BASE_DIR / "ajustes" / "requisicoes_2026_nao_migradas.csv"
 ARQUIVO_MAPA_INSUMOS = BASE_DIR / "ajustes" / "insumos_para_produtos.csv"
@@ -1083,6 +1083,26 @@ def detalhes_cabecalho(linhas: list[Linha]) -> str:
     return " | ".join(partes)[:4000]
 
 
+def numeros_do_details(details: str) -> set[str]:
+    """Números de requisição (Coluna 2) gravados em `details`.
+
+    O marcador vira `Req 461: Separado / 462: Parcial`; cada nº só repete o
+    prefixo na primeira ocorrência, por isso extraímos todos os `N:` do trecho.
+    """
+    trecho = re.search(r"Req (.+?)(?: \| |$)", details or "")
+    return set(re.findall(r"(\d+)\s*:", trecho.group(1))) if trecho else set()
+
+
+def numeros_requisicoes_existentes(conn) -> set[str]:
+    """Números de requisição já importados (marcador em service_orders)."""
+    numeros: set[str] = set()
+    for (details,) in conn.execute(text(
+            "SELECT details FROM service_orders WHERE details LIKE :m"),
+            {"m": f"%{MARCADOR}%"}):
+        numeros.update(numeros_do_details(details))
+    return numeros
+
+
 def agrupar(linhas: list[Linha]) -> list[Cabecalho]:
     grupos: dict[tuple, list[Linha]] = defaultdict(list)
     for linha in linhas:
@@ -1365,7 +1385,9 @@ def montar_linha(row, indice: int, refs: Referencias,
 
 
 def preparar(engine, arquivo: Path = ARQUIVO_FONTE,
-             engine_legado=None) -> tuple[list[Cabecalho], list[dict]]:
+             engine_legado=None,
+             ignorar_requisicoes: set[str] | None = None
+             ) -> tuple[list[Cabecalho], list[dict]]:
     print("\n" + "=" * 72)
     print("📦 MÓDULO: MIGRAÇÃO DE REQUISIÇÕES 2026")
     print("=" * 72)
@@ -1407,6 +1429,15 @@ def preparar(engine, arquivo: Path = ARQUIVO_FONTE,
 
     print(f"\n   ✅ Linhas elegíveis: {len(linhas):,}")
     print(f"   ⚠️ Linhas ignoradas/bloqueadas: {sum(1 for a in auditoria if a['resultado'] != 'OK'):,}")
+
+    if ignorar_requisicoes:
+        puladas = {l.planilha for l in linhas
+                   if l.numero in ignorar_requisicoes}
+        if puladas:
+            linhas = [l for l in linhas if l.numero not in ignorar_requisicoes]
+            auditoria = [a for a in auditoria if a.get("linha") not in puladas]
+            print(f"\n   ⏭️  Linhas de requisições já existentes puladas: "
+                  f"{len(puladas):,}")
 
     cabecalhos = agrupar(linhas)
     # A auditoria nasce por linha, antes do agrupamento; o status final é do
@@ -1958,7 +1989,7 @@ def main(argv=None, engine_new=None, engine_legado=None):
     parser.add_argument("--arquivo", type=Path, default=ARQUIVO_FONTE)
     parser.add_argument("--auditoria", type=Path, default=ARQUIVO_AUDITORIA)
     parser.add_argument("--force", action="store_true",
-                        help="Permite gravar mesmo já existindo execução anterior.")
+                        help="Cria mesmo as requisições já existentes.")
     parser.add_argument("--replace", action="store_true",
                         help="Com --execute, apaga a importação anterior (mesmo "
                              "marcador) antes de gravar de novo.")
@@ -1972,9 +2003,17 @@ def main(argv=None, engine_new=None, engine_legado=None):
         from config.database import obter_engines
         engine_new, engine_legado = obter_engines()
 
-    cabecalhos, auditoria = preparar(engine_new, args.arquivo, engine_legado)
+    ignorar: set[str] = set()
+    if not (args.force or args.replace):
+        with engine_new.connect() as conn:
+            ignorar = numeros_requisicoes_existentes(conn)
+
+    cabecalhos, auditoria = preparar(engine_new, args.arquivo, engine_legado,
+                                     ignorar_requisicoes=ignorar)
     destino = salvar_auditoria(auditoria, args.auditoria)
     print(f"\n📄 Auditoria: {destino}")
+    if ignorar:
+        print(f"⏭️  Requisições já existentes no banco: {len(ignorar):,}")
     imprimir_resumo(cabecalhos, auditoria)
     salvar_relatorio_nao_migradas(auditoria)
 
@@ -1982,19 +2021,14 @@ def main(argv=None, engine_new=None, engine_legado=None):
         print("\n🔒 Dry-run: nada foi gravado. Use --execute para gravar.")
         return
 
+    if not cabecalhos:
+        print("\n✅ Nenhuma requisição nova para gravar.")
+        return
+
     if args.replace:
         removidos = remover_execucao_anterior(engine_new)
         print("\n🧹 Execução anterior removida: " + " | ".join(
             f"{k} {v:,}" for k, v in removidos.items()))
-
-    with engine_new.connect() as conn:
-        existentes = conn.execute(text(
-            "SELECT COUNT(*) FROM service_orders WHERE details LIKE :marcador"
-        ), {"marcador": f"%{MARCADOR}%"}).scalar_one()
-    if existentes and not args.force:
-        print(f"\n⛔ Já existem {existentes:,} requisições desta migração. "
-              "Nada foi gravado; use --force para duplicar mesmo assim.")
-        return
 
     stats, log = criar(engine_new, cabecalhos)
     print("\n🏁 MIGRAÇÃO CONCLUÍDA")
