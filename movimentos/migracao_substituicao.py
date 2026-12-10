@@ -670,6 +670,19 @@ class MigracaoSubstituicao(BaseMigracaoMovimento):
             print("⚠️ Nenhuma Substituição válida encontrada no legado.")
             return
 
+        if self.somente_ids:
+            ids = {int(i) for i in self.somente_ids}
+            toca = (
+                pd.to_numeric(df_subst.get('MOV_DEV_ID'), errors='coerce').isin(ids)
+                | pd.to_numeric(df_subst.get('MOV_NOVO_ID'), errors='coerce').isin(ids)
+            )
+            df_subst = df_subst[
+                df_subst['substituicao_id'].isin(df_subst.loc[toca, 'substituicao_id'])
+            ]
+            if df_subst.empty:
+                print("⚠️ Atualização diária: nenhuma substituição nos ids informados.")
+                return
+
         # Cada substituição vira UM movimento no refatorado. O número da capa
         # é o id da devolução no legado (primeiro evento do ciclo); o id do
         # envio continua no detalhe. O mapa é montado antes do loop para que

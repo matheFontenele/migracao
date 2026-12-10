@@ -78,6 +78,37 @@ def obter_engine_local_refatorado():
     return create_engine(url, pool_pre_ping=True)
 
 
+def obter_engine_legado_producao():
+    """Legado de produção (read-only). Perfil isolado, sem fallback.
+
+    Lido direto do servidor de produção (via túnel SSH) para a atualização
+    diária. Exige ``PROD_LEGADO_DB_*``; o banco precisa ser ``controle_interno``.
+    Use um usuário MySQL com apenas SELECT e, de preferência, ``MAX_EXECUTION_TIME``.
+    """
+    required = ("PROD_LEGADO_DB_HOST", "PROD_LEGADO_DB_PORT",
+                "PROD_LEGADO_DB_USER", "PROD_LEGADO_DB_PASS")
+    missing = [name for name in required if not os.getenv(name)]
+    if missing:
+        raise RuntimeError(
+            "Perfil legado-produção incompleto; configure: " + ", ".join(missing)
+        )
+
+    database = os.getenv("PROD_LEGADO_DB_NAME", "controle_interno")
+    if database != "controle_interno":
+        raise ValueError(
+            "PROD_LEGADO_DB_NAME deve ser 'controle_interno' (legado)."
+        )
+
+    user = quote_plus(os.environ["PROD_LEGADO_DB_USER"])
+    password = quote_plus(os.environ["PROD_LEGADO_DB_PASS"])
+    host = os.environ["PROD_LEGADO_DB_HOST"]
+    port = os.environ["PROD_LEGADO_DB_PORT"]
+    url = (f"mysql+pymysql://{user}:{password}@{host}:{port}/{database}"
+           "?charset=utf8mb4")
+    return create_engine(url, pool_pre_ping=True, pool_size=1,
+                         max_overflow=0)
+
+
 # Sanity check rápido: python -m modules.database
 if __name__ == "__main__":
     from sqlalchemy import text

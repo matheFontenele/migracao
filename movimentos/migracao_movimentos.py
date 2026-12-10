@@ -578,6 +578,11 @@ class BaseMigracaoMovimento:
         self.dados = dados_compartilhados
         self.now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         self.limpar_ambiente = limpar_ambiente
+        # Atualização diária: quando definido, o módulo processa apenas os
+        # movimentos legados informados (ids de ``aluguel_movimento``) em vez
+        # de todo o histórico. O orquestrador da diária seta este atributo
+        # após construir a instância, sem alterar as assinaturas dos filhos.
+        self.somente_ids = None
 
         with self.engine_new.connect() as conn:
             max_so = conn.execute(text("SELECT COALESCE(MAX(id), 0) FROM service_orders")).scalar()

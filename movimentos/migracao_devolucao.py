@@ -187,6 +187,14 @@ class MigracaoDevolucao(BaseMigracaoMovimento):
             print("⚠️ Nenhuma Devolução válida com status 14 encontrada.")
             return
 
+        if self.somente_ids:
+            ids = {int(i) for i in self.somente_ids}
+            toca = pd.to_numeric(df_devolucoes.get('DEV_MOV_ID'), errors='coerce').isin(ids)
+            df_devolucoes = df_devolucoes[toca]
+            if df_devolucoes.empty:
+                print("⚠️ Atualização diária: nenhuma devolução nos ids informados.")
+                return
+
         # 2. Busca os IDs do banco novo baseados nos tombos extraídos
         tombos = df_devolucoes['TOMBO'].dropna().unique().tolist()
         dict_equip_novo = self.buscar_equipamentos_novo_por_tombo(tombos)

@@ -1,0 +1,29 @@
+{
+  "gerado_em": "2026-12-09T16:07:15",
+  "clientes": {
+    "novos": 0,
+    "alterados": 0,
+    "excluidos": 0
+  },
+  "equipamentos": {
+    "novos": 0,
+    "alterados": 0,
+    "excluidos": 0,
+    "status_divergentes": 1368,
+    "status_recentes": 0,
+    "status_cliente_estoque": 999,
+    "status_protegidos": 225
+  },
+  "manutencoes": {
+    "novos": 0,
+    "alterados": 0,
+    "excluidos": 0
+  },
+  "movimentos": {
+    "novos": 0,
+    "alterados": 0,
+    "excluidos": 0,
+    "substituicoes_novas": 0,
+    "novos_por_tipo": {}
+  }
+}

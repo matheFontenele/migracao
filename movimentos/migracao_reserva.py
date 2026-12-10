@@ -152,6 +152,15 @@ class MigracaoReserva(BaseMigracaoMovimento):
             & ~ids_cliente_frente2.isin(ids_reserva)
         ].copy()
 
+        if self.somente_ids:
+            ids = {int(i) for i in self.somente_ids}
+            df_frente1 = df_frente1[
+                pd.to_numeric(df_frente1['MOVIMENTO_ID'], errors='coerce').isin(ids)
+            ]
+            df_frente2 = df_frente2[
+                pd.to_numeric(df_frente2['MOVIMENTO_ID'], errors='coerce').isin(ids)
+            ]
+
         if df_frente1.empty and df_frente2.empty:
             print("⚠️ Nenhum movimento de reserva encontrado nas duas frentes.")
             return

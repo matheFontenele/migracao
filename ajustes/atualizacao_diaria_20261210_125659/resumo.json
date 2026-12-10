@@ -1,0 +1,35 @@
+{
+  "gerado_em": "2026-12-10T12:56:59",
+  "dia": "2026-12-10",
+  "clientes": {
+    "novos": 0,
+    "alterados": 0,
+    "excluidos": 0
+  },
+  "equipamentos": {
+    "novos": 0,
+    "alterados": 12,
+    "excluidos": 23,
+    "status_divergentes": 1436,
+    "status_recentes": 73,
+    "status_historicos": 1363,
+    "status_cliente_estoque": 999,
+    "status_protegidos": 224
+  },
+  "manutencoes": {
+    "novos": 7,
+    "alterados": 12,
+    "excluidos": 0
+  },
+  "movimentos": {
+    "novos": 10,
+    "alterados": 0,
+    "excluidos": 0,
+    "substituicoes_novas": 0,
+    "novos_por_tipo": {
+      "Substituição (devolução)": 4,
+      "Substituição (aluguel)": 4,
+      "Aluguel": 2
+    }
+  }
+}

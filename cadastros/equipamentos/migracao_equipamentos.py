@@ -363,8 +363,13 @@ class MigracaoEquipamentos:
     # ==============================================================================
     # ETL: EXTRAÇÃO E TRANSFORMAÇÃO (PANDAS + NOVA CTE)
     # ==============================================================================
-    def _extrair_e_transformar(self):
+    def _extrair_e_transformar(self, somente_ids=None):
         print("\n📖 Carregando dados da planilha e do banco legado (via CTE Otimizada)...")
+        if somente_ids:
+            ids_sql = ",".join(str(int(i)) for i in somente_ids)
+            filtro_ids = f" AND alq.id IN ({ids_sql})"
+        else:
+            filtro_ids = ""
         df_planilha = pd.read_csv(self.ARQUIVO_IMPORTACAO, sep=",", encoding="utf-8", on_bad_lines="skip", low_memory=False)
 
         df_planilha['ID_LEGADO'] = pd.to_numeric(df_planilha['ID_LEGADO'], errors='coerce')
@@ -373,7 +378,7 @@ class MigracaoEquipamentos:
             for _, row in df_planilha.dropna(subset=['ID_LEGADO']).iterrows()
         }
 
-        query_legado = """
+        query_legado = f"""
             SELECT 
                 alq.id AS id_legado,
                 alq.numero AS tombo_legado,
@@ -406,16 +411,18 @@ class MigracaoEquipamentos:
                 WHERE mi.deleted_at IS NULL
             ) ult_movi ON alq.id = ult_movi.equipamento_id
             LEFT JOIN ORGAOS org ON ult_movi.novo_orgao_id = org.ORG_ID
-            WHERE alq.deleted_at IS NULL
-               OR (
-                    -- Baixados excluídos no legado (situação 10 + deleted_at)
-                    -- também entram, como status 9 + deleted_at, para preservar
-                    -- o histórico do tombo. Os que foram retombados recebem
-                    -- também a anotação "Retombado para o tombo X" em
-                    -- `details`.
-                    alq.situacao_id = 10
-                    AND alq.deleted_at IS NOT NULL
-               );
+            WHERE (
+                    alq.deleted_at IS NULL
+                    OR (
+                        -- Baixados excluídos no legado (situação 10 + deleted_at)
+                        -- também entram, como status 9 + deleted_at, para preservar
+                        -- o histórico do tombo. Os que foram retombados recebem
+                        -- também a anotação "Retombado para o tombo X" em
+                        -- `details`.
+                        alq.situacao_id = 10
+                        AND alq.deleted_at IS NOT NULL
+                    )
+               ){filtro_ids};
         """
         
         with self.engine_legado.connect() as conn:
@@ -855,7 +862,13 @@ class MigracaoEquipamentos:
 
         lista_equipamentos_global = []
         lista_historico_global = []
-        contador_codigo_unico = 1000000
+        # Na diária a tabela não é truncada: o código do bloco de estoque deve
+        # continuar a partir do maior já usado (a base usa 1000000+).
+        with self.engine_new.connect() as _c:
+            _max_code = _c.execute(text(
+                "SELECT COALESCE(MAX(CAST(code AS UNSIGNED)), 0) "
+                "FROM product_items WHERE code REGEXP '^[0-9]+$'")).scalar()
+        contador_codigo_unico = max(int(_max_code or 0) + 1, 1000000)
         product_items_existentes = {}
 
         with self.engine_new.begin() as conn:

@@ -169,6 +169,11 @@ def iniciar_ajustes_movimentos(eng_novo, eng_legado, argumentos_cli=None):
     from ajustes.ajustes_movimentos import executar as executar_ajustes
     executar_ajustes(eng_novo, eng_legado, argumentos_cli)
 
+def iniciar_atualizacao_diaria(eng_novo, eng_legado, argumentos_cli=None):
+    from atualizacao.cli import main as executar_atualizacao
+    return executar_atualizacao(argv=argumentos_cli, engine_new=eng_novo,
+                                engine_legado=eng_legado)
+
 # ==============================================================================
 # 2. MAPEAMENTO DE TAREFAS E GRUPOS
 # ==============================================================================
@@ -217,7 +222,11 @@ TABELAS = [
     'maintenance_documents',
     'destination_orders',
     'groups_subgroups',
-    'type_groups'
+    'type_groups',
+    # Estado da atualização diária: um reset completo invalida os watermarks e
+    # o mapa de movimentos da carga anterior.
+    'legacy_sync_state',
+    'legacy_movement_map'
 ]
 
 TABELAS_MOVIMENTOS = [
@@ -235,7 +244,9 @@ TABELAS_MOVIMENTOS = [
     'billing_items',
     'billings',
     'volumes',
-    'volume_items'
+    'volume_items',
+    # Sem os movimentos, o mapa legado -> novo deixa de valer.
+    'legacy_movement_map'
 ]
 
 TAREFAS = {
@@ -260,6 +271,7 @@ TAREFAS = {
     "requisicoes": iniciar_requisicoes_2026,
     "atualizacoes_producao": iniciar_analise_delta_producao,
     "ajustes_movimentos": iniciar_ajustes_movimentos,
+    "atualizacao_diaria": iniciar_atualizacao_diaria,
 }
 
 GRUPOS = {
@@ -274,7 +286,7 @@ def despachar_tarefa(nome_tarefa, eng_novo, eng_legado, argumentos_cli=None):
     try:
         if nome_tarefa in {"backfill_delivery_date", "requisicoes",
                            "atualizacoes_producao", "ajustes_movimentos",
-                           "contratos"}:
+                           "contratos", "atualizacao_diaria"}:
             funcao_alvo(eng_novo, eng_legado, argumentos_cli)
         else:
             funcao_alvo(eng_novo, eng_legado)
@@ -307,10 +319,11 @@ def main():
     alvo = args.alvo.lower().strip()
     if args.argumentos_extra and alvo not in {"backfill_delivery_date", "requisicoes",
                                              "atualizacoes_producao", "ajustes_movimentos",
-                                             "contratos", "todos", "cadastros"}:
+                                             "contratos", "atualizacao_diaria",
+                                             "todos", "cadastros"}:
         parser.error("argumentos extras só são aceitos com backfill_delivery_date, "
                      "requisicoes, atualizacoes_producao, ajustes_movimentos, "
-                     "contratos, cadastros ou todos")
+                     "contratos, atualizacao_diaria, cadastros ou todos")
 
     adquirir_lock_execucao()
 

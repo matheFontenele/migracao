@@ -1,0 +1,13 @@
+﻿id,manutencao_situacao_id,equipamento_id,cliente_id,tipo_id,quantidade,motivo,status,created_at,updated_at,deleted_at,maintenance_id,campos_alterados
+11802,5,52292.0,,,1,Equipamento voltando de aluguel,0,2025-09-16 16:59:51,2026-12-10 08:36:09,,10931.0,fechamento
+11803,2,52294.0,,,1,Equipamento voltando de aluguel,0,2025-09-16 16:59:51,2026-12-10 11:57:27,,10932.0,fechamento
+11804,2,54508.0,,,1,Equipamento voltando de aluguel,0,2025-09-16 16:59:51,2026-12-10 07:53:06,,10933.0,fechamento
+11808,5,57988.0,,,1,Equipamento voltando de aluguel,0,2025-09-16 16:59:51,2026-12-10 08:18:11,,10937.0,fechamento
+13277,2,33845.0,,,1,Equipamento voltando de aluguel,0,2025-10-15 12:00:55,2026-12-10 11:43:47,,12302.0,fechamento
+13479,2,17245.0,,,1,Equipamento voltando de aluguel,0,2025-10-17 12:53:17,2026-12-10 11:24:22,,12498.0,fechamento
+19267,2,40246.0,,,1,Equipamento voltando de aluguel,0,2026-02-03 09:47:54,2026-12-10 12:33:02,,17849.0,fechamento
+22576,2,142644.0,,,1,Equipamento voltando de aluguel,0,2026-04-27 17:02:56,2026-12-10 11:55:26,,20915.0,fechamento
+31403,2,153128.0,,,1,Equipamento voltando de aluguel,0,2026-10-07 16:19:55,2026-12-10 12:03:07,,28848.0,fechamento
+33640,2,153134.0,,,1,Equipamento voltando de aluguel,0,2026-11-23 09:14:01,2026-12-10 11:11:07,,30962.0,fechamento
+33646,2,153126.0,11583.0,,1,OTRS,0,2026-11-23 11:56:18,2026-12-10 12:01:56,,30967.0,fechamento
+34239,2,138529.0,,,1,Equipamento voltando de aluguel,0,2026-12-09 13:49:47,2026-12-10 09:04:32,,31555.0,fechamento

@@ -155,14 +155,37 @@ MARCADOR = "Migração REQUISIÇÃO 2026.csv"
 # passou a usar o usuário SILVIAHAS (9479) em vez do admin: 2 requisições
 # próprias. Totais seguem 127/244/30/258, status 66/16/45; só 3 cabeçalhos
 # continuam no admin (linhas sem solicitante).
-ESPERADO = {"requisicoes": 127, "itens": 244, "movimentos": 30, "itens_movimento": 258}
+#
+# Em 2026-12-09 a esteira rodou com o parquet de kits
+# (MIGRACAO_20261209_1133, 62.785 linhas, 5.761 kits ATRIBUIDOS) e perdeu
+# 1 movimento legítimo: a linha 569 de AQUIRAZ (PAT 99294 substituindo 69310,
+# 07/12) já tinha sido entregue pelo módulo SUBSTITUIÇÃO. O legado agora traz
+# `aluguel_equipamentos.data_locacao` = 08/12 08:51 para esse tombo, então a
+# substituição gera o movimento de entrega (capa 563790, cliente 2065) e o
+# equipamento fica status 2. Na etapa de requisições a regra "Parcial só entra
+# com equipamento disponível para locação" bloqueia a linha para não duplicar
+# a entrega. Resultado: 127/243/29/257, status 66/16/45.
+#
+# Em 2026-12-09 a carga base foi refeita a partir do dump de 07/12 (snapshot
+# anterior). Nesse retrato o tombo 99294 ainda está `situacao_id=7` e sem
+# `data_locacao`, então o módulo SUBSTITUIÇÃO não entrega a linha: a requisição
+# 34887 (AQUIRAZ, PAT 99294 substitui 69310) entra e cria o movimento — volta
+# ao 127/244/30/258, status 66/16/45. Os 243/29/257 acima valem para dumps em
+# que o tombo 99294 já está entregue (08/12 em diante).
+#
+# Em 2026-12-10 o `docs/requisicao2026.csv` foi atualizado junto com o dump de
+# 09/12 (3.358 linhas carregadas). O conjunto elegível cresceu e a carga passou
+# a 141/265/35/264, status 74/17/50; solicitante ficou emanuel 11 / SILVIAHAS 1.
+# As checagens de integridade (órfãos, protocolos, sequência, coerência de
+# status, insumo com movimento) continuam em zero.
+ESPERADO = {"requisicoes": 141, "itens": 265, "movimentos": 35, "itens_movimento": 264}
 # Status pelo atendimento real: 1 = NÃO ATENDIDA (nada entregue),
 # 2 = PARCIALMENTE ATENDIDA (algum item sem a quantidade pedida) e
 # 3 = TOTALMENTE ATENDIDA (todo item com a quantidade entregue). Equipamento
 # conta pelo movimento criado; insumo, pela `Qtd Entregue` da planilha
 # (insumo não abre movimento), gravada como saldo pendente em
 # `fulfilled_quantity`/`fulfilled_quantity_product`.
-ESPERADO_STATUS = {1: 66, 2: 16, 3: 45}
+ESPERADO_STATUS = {1: 74, 2: 17, 3: 50}
 
 
 def verificar(url: str, contagem_fixa: bool = True) -> int:
@@ -333,7 +356,7 @@ def verificar(url: str, contagem_fixa: bool = True) -> int:
           "| itens 3 incompletos:", item3_incompleto)
     print("itens de insumo com movimento (deve ser 0):", insumo_com_movimento)
     print("requisicoes por solicitante mapeado:", por_usuario,
-          "(esperado emanuel 10, SILVIAHAS 2)")
+          "(esperado emanuel 11, SILVIAHAS 1)")
 
     divergentes = []
     if contagem_fixa:
@@ -359,7 +382,7 @@ def verificar(url: str, contagem_fixa: bool = True) -> int:
         problemas.append("sequencia atrasada")
     if itens_sem_departamento:
         problemas.append("itens sem departamento")
-    if contagem_fixa and por_usuario != {"emanuel": 10, "SILVIAHAS": 2}:
+    if contagem_fixa and por_usuario != {"emanuel": 11, "SILVIAHAS": 1}:
         problemas.append("requisicoes por solicitante mapeado")
 
     if problemas:

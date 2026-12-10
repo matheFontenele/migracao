@@ -315,7 +315,8 @@ class MigracaoManutencao(BaseMigracaoMovimento):
                 mapa[tipo_nome] = product_item_id
         return mapa
 
-    def _persistir_mapas(self, conn, mapa_manutencoes, mapa_itens):
+    def _persistir_mapas(self, conn, mapa_manutencoes, mapa_itens,
+                         sobrescrever=True):
         conn.execute(text("""
             CREATE TABLE IF NOT EXISTS legacy_maintenance_map (
                 new_maintenance_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
@@ -333,27 +334,53 @@ class MigracaoManutencao(BaseMigracaoMovimento):
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
         """))
         if mapa_manutencoes:
-            conn.execute(text(
-                "DELETE FROM legacy_maintenance_map"
-            ))
-            conn.execute(text("""
-                INSERT INTO legacy_maintenance_map
-                    (new_maintenance_id, legacy_maintenance_id, kind)
-                VALUES (:novo, :legado, 'migracao')
-            """), [
-                {"novo": novo, "legado": legado}
-                for novo, legado in mapa_manutencoes
-            ])
+            # Migração base (sobrescrever) zera o mapa global; a diária escopada
+            # não pode apagar o mapa das ~31k linhas já migradas — usa upsert.
+            if sobrescrever:
+                conn.execute(text("DELETE FROM legacy_maintenance_map"))
+                conn.execute(text("""
+                    INSERT INTO legacy_maintenance_map
+                        (new_maintenance_id, legacy_maintenance_id, kind)
+                    VALUES (:novo, :legado, 'migracao')
+                """), [
+                    {"novo": novo, "legado": legado}
+                    for novo, legado in mapa_manutencoes
+                ])
+            else:
+                conn.execute(text("""
+                    INSERT INTO legacy_maintenance_map
+                        (new_maintenance_id, legacy_maintenance_id, kind)
+                    VALUES (:novo, :legado, 'migracao')
+                    ON DUPLICATE KEY UPDATE
+                        legacy_maintenance_id = VALUES(legacy_maintenance_id),
+                        kind = VALUES(kind)
+                """), [
+                    {"novo": novo, "legado": legado}
+                    for novo, legado in mapa_manutencoes
+                ])
         if mapa_itens:
-            conn.execute(text("DELETE FROM legacy_item_map"))
-            conn.execute(text("""
-                INSERT INTO legacy_item_map
-                    (new_item_id, legacy_item_id, matched_by)
-                VALUES (:novo, :legado, 'migracao')
-            """), [
-                {"novo": novo, "legado": legado}
-                for novo, legado in mapa_itens
-            ])
+            if sobrescrever:
+                conn.execute(text("DELETE FROM legacy_item_map"))
+                conn.execute(text("""
+                    INSERT INTO legacy_item_map
+                        (new_item_id, legacy_item_id, matched_by)
+                    VALUES (:novo, :legado, 'migracao')
+                """), [
+                    {"novo": novo, "legado": legado}
+                    for novo, legado in mapa_itens
+                ])
+            else:
+                conn.execute(text("""
+                    INSERT INTO legacy_item_map
+                        (new_item_id, legacy_item_id, matched_by)
+                    VALUES (:novo, :legado, 'migracao')
+                    ON DUPLICATE KEY UPDATE
+                        legacy_item_id = VALUES(legacy_item_id),
+                        matched_by = VALUES(matched_by)
+                """), [
+                    {"novo": novo, "legado": legado}
+                    for novo, legado in mapa_itens
+                ])
 
     def _montar_batches(self, df_capas, df_itens, equipamentos_destino,
                         insumo_product_items=None):
@@ -369,8 +396,16 @@ class MigracaoManutencao(BaseMigracaoMovimento):
         manutencoes_sem_equipamento = 0
         itens_sem_manutencao = 0
 
-        id_maintenance_counter = 1
-        id_item_counter = 1
+        # Na migração base a tabela é truncada antes, então começar em 1 está
+        # certo. Na atualização diária (escopada, sem truncate) os ids devem
+        # continuar a partir do maior id já existente, senão colidem na PK.
+        with self.engine_new.connect() as conn:
+            max_man = conn.execute(text(
+                "SELECT COALESCE(MAX(id), 0) FROM maintenances")).scalar()
+            max_item = conn.execute(text(
+                "SELECT COALESCE(MAX(id), 0) FROM maintenance_items")).scalar()
+        id_maintenance_counter = int(max_man or 0) + 1
+        id_item_counter = int(max_item or 0) + 1
         mapa_capas = {}
 
         # ------------------------------------------------------------------
@@ -451,6 +486,9 @@ class MigracaoManutencao(BaseMigracaoMovimento):
         # ------------------------------------------------------------------
         # ITENS
         # ------------------------------------------------------------------
+        # ids das capas não começam em 1 na diária (continuam de MAX+1); o
+        # lookup por índice `id-1` só valia na migração base truncada.
+        maintenances_por_id = {m['id']: m for m in maintenances_batch}
         for _, row in tqdm(df_itens.iterrows(), total=df_itens.shape[0], desc="Processando Itens"):
             legacy_mov_id = row['manutencao_id']
             maintenance_id = mapa_capas.get(legacy_mov_id)
@@ -461,7 +499,7 @@ class MigracaoManutencao(BaseMigracaoMovimento):
             tech_id = row['usuario']
             if pd.isna(tech_id) or int(tech_id) not in self.usuarios_validos:
                 # fallback: usuário do cabeçalho
-                tech_id = maintenances_batch[maintenance_id - 1]['created_by']
+                tech_id = maintenances_por_id[maintenance_id]['created_by']
             tech_id = int(tech_id)
 
             leg_situacao = row['technician_status']
@@ -474,7 +512,7 @@ class MigracaoManutencao(BaseMigracaoMovimento):
                 int(leg_servico) if pd.notna(leg_servico) else 0, 5
             )
 
-            capa = maintenances_batch[maintenance_id - 1]
+            capa = maintenances_por_id[maintenance_id]
             if capa['is_closed']:
                 # Manutenção fechada/histórica sempre concluída.
                 maint_status_id = 2
@@ -553,7 +591,8 @@ class MigracaoManutencao(BaseMigracaoMovimento):
                 ids_sql = "(" + ", ".join(map(str, sorted(equipamentos_para_atualizar))) + ")"
                 conn.execute(text(f"UPDATE equipments SET status_id = 6 WHERE id IN {ids_sql}"))
 
-            self._persistir_mapas(conn, mapa_manutencoes, mapa_itens)
+            self._persistir_mapas(conn, mapa_manutencoes, mapa_itens,
+                                  sobrescrever=(self.somente_ids is None))
 
     # ==============================================================================
     # ORQUESTRAÇÃO
@@ -566,9 +605,30 @@ class MigracaoManutencao(BaseMigracaoMovimento):
         self._importar_usuarios_legado()
 
         print("\n🧹 Limpando tabelas de manutenção no destino...")
-        executar_truncate_tabelas(self.engine_new, TABELAS_MANUTENCAO)
+        if self.somente_ids is None:
+            executar_truncate_tabelas(self.engine_new, TABELAS_MANUTENCAO)
         
         df_capas, df_itens, equipamentos_destino = self._extrair()
+        if self.somente_ids:
+            # Idempotência: não reprocessa manutenções já migradas no mapa
+            # legado->novo (um re-run não pode duplicar ids).
+            try:
+                with self.engine_new.connect() as c:
+                    ja = {int(r[0]) for r in c.execute(text(
+                        "SELECT legacy_maintenance_id FROM legacy_maintenance_map"
+                    )).all()}
+            except Exception:
+                ja = set()
+            ids = {int(i) for i in self.somente_ids} - ja
+        else:
+            ids = None
+        if ids is not None:
+            df_capas = df_capas[
+                pd.to_numeric(df_capas['manutencao_id'], errors='coerce').isin(ids)
+            ]
+            df_itens = df_itens[
+                pd.to_numeric(df_itens['manutencao_id'], errors='coerce').isin(ids)
+            ]
         if df_capas.empty:
             print("\n⚠️ Nenhum registro de manutenção encontrado na origem.")
             return
