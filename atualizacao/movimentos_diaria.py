@@ -104,7 +104,7 @@ def _precarregar_capas(engine_new) -> dict:
 
 
 def _aplicar_aluguel(engine_new, engine_legado, dados, ids: set[int]) -> int:
-    """Cria o movimento de Aluguel (tipo 1) do dia direto do legado, AVULSO.
+    """Cria o movimento de Aluguel avulso (tipo 7) do dia direto do legado.
 
     A diária não usa Parquet/Equipamentos-para-Contratos: o aluguel entra sem
     vínculo de item de contrato (``contrato_item_id=None``). Gera a mesma
@@ -166,11 +166,11 @@ def _aplicar_aluguel(engine_new, engine_legado, dados, ids: set[int]) -> int:
                 organization_id=org,
                 contrato_item_id=None,
                 equipment_id_ref=int(novo_eq),
-                tipo_movimento_id=1,
+                tipo_movimento_id=7,
                 status_shipment=2,
-                operation_type="ALUGUEL",
+                operation_type="AVULSO",
                 status_equipment_id=2,
-                history_reason="SHIPPING_CONFIRMED_RENT",
+                history_reason="SHIPPING_CONFIRMED_SEPARATE",
                 is_exchange=False,
                 details_capa="Migração diária: Aluguel (legado)",
                 details_item="Alugado (diária, avulso)",
