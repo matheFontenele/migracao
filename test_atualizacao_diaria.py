@@ -3,6 +3,7 @@ import unittest
 
 from atualizacao.diff import KINDS_MOVIMENTO
 from atualizacao.estado import extrair_vinculos
+from atualizacao.equipamentos_diaria import _remap_id_legado
 
 
 class TestVinculos(unittest.TestCase):
@@ -37,6 +38,27 @@ class TestVinculos(unittest.TestCase):
         self.assertNotIn("substituicao", KINDS_MOVIMENTO)
         self.assertNotIn("substituicao_envio", KINDS_MOVIMENTO)
         self.assertIn("substituicao_env", KINDS_MOVIMENTO)
+
+
+class TestRemapIdLegado(unittest.TestCase):
+    """Diária: id do refatorado por equipamento do legado (vínculo = tombo)."""
+
+    def test_id_legado_livre_e_mantido(self):
+        self.assertEqual(
+            _remap_id_legado([10, 11, 12], existentes={1, 2, 3}),
+            {10: 10, 11: 11, 12: 12})
+
+    def test_colisao_usa_proximo_id_livre(self):
+        # 10 e 12 já ocupados por equipamentos do app (ex.: monitores)
+        remap = _remap_id_legado([10, 11, 12], existentes={10, 12})
+        self.assertEqual(remap[11], 11)          # livre -> mantém
+        self.assertNotIn(remap[10], (10, 12))    # colisão -> novo
+        self.assertNotIn(remap[12], (10, 12))
+        self.assertEqual(sorted(remap.values()), sorted({11, 13, 14}))
+
+    def test_sem_existentes_mantem_tudo(self):
+        self.assertEqual(
+            _remap_id_legado([5, 6], existentes=set()), {5: 5, 6: 6})
 
 
 if __name__ == "__main__":

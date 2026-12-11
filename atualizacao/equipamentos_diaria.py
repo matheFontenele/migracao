@@ -12,9 +12,10 @@ from __future__ import annotations
 import os
 
 import pandas as pd
-from sqlalchemy import text
+from sqlalchemy import bindparam, text
 
 from cadastros.equipamentos.migracao_equipamentos import MigracaoEquipamentos
+from movimentos.migracao_movimentos import limpar_codigo
 
 ARQUIVO_TYPES = "docs/types.csv"
 
@@ -132,16 +133,58 @@ def _carregar_fornecedores(mig, df_master):
     return df_master
 
 
+def _remap_id_legado(olds, existentes) -> dict:
+    """Id do refatorado por equipamento do legado: mantém o id do legado quando
+    livre; em colisão (id já usado por equipamento do app) usa o próximo livre.
+    ``existentes`` = ids já ocupados no refatorado. Devolve {id_legado: id_novo}.
+    """
+    proximo = (max(existentes) + 1) if existentes else 1
+    usados = set(existentes)
+    remap: dict[int, int] = {}
+    for old in olds:
+        if old not in usados:
+            remap[old] = old
+            usados.add(old)
+        else:
+            remap[old] = proximo
+            usados.add(proximo)
+            proximo += 1
+    return remap
+
+
 def aplicar(engine_new, engine_legado, ids) -> int:
-    """Cria os equipamentos do dia. Devolve a quantidade inserida."""
+    """Cria os equipamentos do dia, casando pelo TOMBO (``number``).
+
+    O id do refatorado NÃO é reaproveitado do legado cegamente: ids do legado
+    podem colidir com equipamentos criados pelo próprio app (ex.: entrada para
+    cadastro de tombos). Mantém o id do legado quando livre e, em colisão, usa
+    o próximo id livre. O vínculo com o legado passa a ser o tombo. Devolve a
+    quantidade inserida.
+    """
     ids = sorted({int(i) for i in ids})
     if not ids:
         return 0
 
     mig = MigracaoEquipamentos(engine_new, engine_legado)
+    with engine_legado.connect() as c:
+        tombo_legado = {
+            int(r[0]): limpar_codigo(r[1])
+            for r in c.execute(
+                text("SELECT id, numero FROM aluguel_equipamentos "
+                     "WHERE id IN :ids").bindparams(bindparam("ids", expanding=True)),
+                {"ids": ids}).all()
+        }
     with engine_new.connect() as c:
-        existentes = {int(r[0]) for r in c.execute(text("SELECT id FROM equipments")).all()}
-    ids = [i for i in ids if i not in existentes]
+        ids_existentes = {int(r[0]) for r in c.execute(
+            text("SELECT id FROM equipments")).all()}
+        tombos_existentes = {
+            limpar_codigo(r[0])
+            for r in c.execute(text(
+                "SELECT number FROM equipments WHERE number IS NOT NULL")).all()
+        }
+    # Só cria equipamentos cujo TOMBO ainda não existe no refatorado.
+    ids = [i for i in ids if tombo_legado.get(i)
+           and tombo_legado[i] not in tombos_existentes]
     if not ids:
         return 0
 
@@ -149,6 +192,12 @@ def aplicar(engine_new, engine_legado, ids) -> int:
     df_master = mig._extrair_e_transformar(somente_ids=ids)
     if df_master.empty:
         return 0
+
+    # Id do refatorado: id do legado se livre; senão, próximo livre (colisão
+    # com equipamento do app). O vínculo legado->refatorado é o tombo.
+    id_legado_ints = df_master["id_legado"].astype(int)
+    df_master["id_legado"] = id_legado_ints.map(
+        _remap_id_legado(id_legado_ints.tolist(), ids_existentes))
 
     df_master = _carregar_dimensoes(mig, df_master, mig.now)
     mig._carregar_enderecos_e_locations()

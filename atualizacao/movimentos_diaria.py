@@ -18,6 +18,7 @@ from movimentos.migracao_movimentos import (
     BaseMigracaoMovimento,
     carregar_dados_compartilhados,
     descobrir_id_organizacao_destino,
+    limpar_codigo,
 )
 from movimentos import migracao_substituicao as _subst_mod
 from movimentos.migracao_substituicao import MigracaoSubstituicao
@@ -115,9 +116,6 @@ def _aplicar_aluguel(engine_new, engine_legado, dados, ids: set[int]) -> int:
     if not ids:
         return 0
     with engine_new.connect() as c:
-        mapa_eq = {int(leg): int(novo) for leg, novo in c.execute(text(
-            "SELECT legacy_equipment_id, new_equipment_id FROM legacy_equipment_map"
-        )).all()}
         validos = {int(r[0]) for r in c.execute(text(
             "SELECT id FROM equipments WHERE deleted_at IS NULL")).all()}
     with engine_legado.connect() as c:
@@ -128,16 +126,22 @@ def _aplicar_aluguel(engine_new, engine_legado, dados, ids: set[int]) -> int:
         """).bindparams(bindparam("ids", expanding=True)),
             {"ids": list(ids)}).mappings().all()
         itens_rows = c.execute(text("""
-            SELECT movimento_id, equipamento_id
-            FROM aluguel_movimento_itens
-            WHERE movimento_id IN :ids AND deleted_at IS NULL
+            SELECT mi.movimento_id, e.numero AS tombo
+            FROM aluguel_movimento_itens mi
+            JOIN aluguel_equipamentos e ON e.id = mi.equipamento_id
+            WHERE mi.movimento_id IN :ids AND mi.deleted_at IS NULL
         """).bindparams(bindparam("ids", expanding=True)),
             {"ids": list(ids)}).all()
 
-    itens: dict[int, list[int]] = {}
-    for mov_id, eq in itens_rows:
-        if eq is not None:
-            itens.setdefault(int(mov_id), []).append(int(eq))
+    # O equipamento do refatorado é resolvido pelo TOMBO (``number``), nunca
+    # pelo id: os ids do legado podem colidir com equipamentos criados pelo
+    # próprio app (ex.: entrada para cadastro de tombos). Mesma convenção já
+    # usada por manutenção/reserva (``dict_equip_ref_por_number``).
+    mapa_tombo = dados["dict_equip_ref_por_number"]
+    itens: dict[int, list[str]] = {}
+    for mov_id, tombo in itens_rows:
+        if tombo is not None:
+            itens.setdefault(int(mov_id), []).append(limpar_codigo(tombo))
 
     base = BaseMigracaoMovimento(engine_new, engine_legado, dados, start_counter=1)
     criados = 0
@@ -151,8 +155,8 @@ def _aplicar_aluguel(engine_new, engine_legado, dados, ids: set[int]) -> int:
         if not recipient or not endereco:
             continue
         org = descobrir_id_organizacao_destino(mov["orgao_id"])
-        for eq_leg in itens.get(int(mov["id"]), []):
-            novo_eq = mapa_eq.get(eq_leg, eq_leg)
+        for tombo in itens.get(int(mov["id"]), []):
+            novo_eq = mapa_tombo.get(tombo)
             if novo_eq is None or novo_eq not in validos:
                 continue
             base.registrar_movimento(
