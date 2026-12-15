@@ -4,6 +4,9 @@ Uso:
     .venv/bin/python -m atualizacao.cli --inicializar
     .venv/bin/python -m atualizacao.cli --reconstruir-mapa
     .venv/bin/python -m atualizacao.cli            # relatório (dry-run)
+    .venv/bin/python -m atualizacao.cli --clientes # sincroniza clientes
+    .venv/bin/python -m atualizacao.cli --movimentos --aplicar
+    .venv/bin/python -m atualizacao.cli --reprocessar-movimentos 563916
 
 A fase atual é somente leitura no banco migrado (relatórios); a aplicação das
 diferenças entra na etapa seguinte.
@@ -17,8 +20,10 @@ from pathlib import Path
 from config.database import obter_engine_legado_producao, obter_engines
 
 from .aplicar import aplicar_status
-from .diff import comparar, salvar_relatorios
+from .clientes_diaria import aplicar as aplicar_clientes
+from .diff import _dia_do_dump, comparar, salvar_relatorios
 from .movimentos_diaria import aplicar as aplicar_movimentos
+from .movimentos_diaria import aplicar_ids as aplicar_movimentos_ids
 from .estado import (
     carregar_estado,
     garantir_tabelas,
@@ -48,6 +53,12 @@ def _parser():
     p.add_argument("--movimentos", action="store_true",
                    help="aplica os movimentos/manutenções do dia (OS, movement "
                         "e carregamentos), reusando os módulos base escopados")
+    p.add_argument("--clientes", action="store_true",
+                   help="sincroniza os clientes-folha do legado em addresses "
+                        "(cria customers só quando necessário)")
+    p.add_argument("--reprocessar-movimentos", default=None, metavar="IDS",
+                   help="reaplica movimentos por id legado (separados por "
+                        "vírgula), sem avançar watermarks; roda --clientes antes")
     return p
 
 
@@ -82,7 +93,25 @@ def main(argv=None, engine_new=None, engine_legado=None) -> int:
               "(marca o dump atual como já processado).")
         return 2
 
+    if args.clientes:
+        dia = date.fromisoformat(args.dia) if args.dia else _dia_do_dump(engine_legado)
+        resumo_clientes = aplicar_clientes(engine_new, engine_legado, dia)
+        print(f"📇 clientes: {resumo_clientes}")
+        return 0
+
+    if args.reprocessar_movimentos:
+        ids = {int(x) for x in args.reprocessar_movimentos.split(",") if x.strip()}
+        dia = date.fromisoformat(args.dia) if args.dia else _dia_do_dump(engine_legado)
+        # Garante o vínculo de endereço antes de reaplicar o movimento.
+        aplicar_clientes(engine_new, engine_legado, dia)
+        resumo = aplicar_movimentos_ids(engine_new, engine_legado, ids)
+        print(f"📊 reprocessar movimentos: {resumo}")
+        return 0
+
     if args.movimentos:
+        dia = date.fromisoformat(args.dia) if args.dia else _dia_do_dump(engine_legado)
+        resumo_clientes = aplicar_clientes(engine_new, engine_legado, dia)
+        print(f"📇 clientes: {resumo_clientes}")
         resumo = aplicar_movimentos(engine_new, engine_legado)
         print("📊 Movimentos da diária (OS + movement + carregamentos):")
         print(f"  equipamentos novos: {len(resumo['equipamentos'])} -> "

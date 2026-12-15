@@ -75,7 +75,25 @@ def carregar_estado(engine_new) -> dict[str, dict]:
 
 def gravar_estado(engine_new, fonte: str, ultimo_id: int,
                   ultimo_updated_at: datetime | None) -> None:
+    valores = {
+        "fonte": fonte,
+        "ultimo_id": int(ultimo_id or 0),
+        "ultimo_updated_at": ultimo_updated_at,
+        "agora": datetime.now(),
+    }
     with engine_new.begin() as conn:
+        # SQLite (testes) não conhece ``ON DUPLICATE KEY UPDATE``.
+        if conn.dialect.name == "sqlite":
+            conn.execute(text("""
+                INSERT INTO legacy_sync_state
+                    (fonte, ultimo_id, ultimo_updated_at, atualizado_em)
+                VALUES (:fonte, :ultimo_id, :ultimo_updated_at, :agora)
+                ON CONFLICT(fonte) DO UPDATE SET
+                    ultimo_id = excluded.ultimo_id,
+                    ultimo_updated_at = excluded.ultimo_updated_at,
+                    atualizado_em = excluded.atualizado_em
+            """), valores)
+            return
         conn.execute(text("""
             INSERT INTO legacy_sync_state
                 (fonte, ultimo_id, ultimo_updated_at, atualizado_em)
@@ -84,12 +102,7 @@ def gravar_estado(engine_new, fonte: str, ultimo_id: int,
                 ultimo_id = VALUES(ultimo_id),
                 ultimo_updated_at = VALUES(ultimo_updated_at),
                 atualizado_em = VALUES(atualizado_em)
-        """), {
-            "fonte": fonte,
-            "ultimo_id": int(ultimo_id or 0),
-            "ultimo_updated_at": ultimo_updated_at,
-            "agora": datetime.now(),
-        })
+        """), valores)
 
 
 def inicializar_estado(engine_new, engine_legado, forcar: bool = False) -> dict:

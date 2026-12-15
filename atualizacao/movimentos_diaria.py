@@ -195,8 +195,35 @@ def aplicar(engine_new, engine_legado) -> dict:
     estado = carregar_estado(engine_new)
     por_tipo = movimentos_novos(engine_legado, estado)
     ids_manut = manutencoes_novas(engine_legado, estado)
-
     eq_ids = equipamentos_novos(engine_legado, estado)
+    return _executar(engine_new, engine_legado, por_tipo, ids_manut, eq_ids,
+                     avancar_watermark=True)
+
+def aplicar_ids(engine_new, engine_legado, ids: set[int]) -> dict:
+    """Reaplica movimentos por id explícito, sem mexer nos watermarks.
+
+    Reprocessa movimentos que a diária pulou (ex.: cliente sem endereço) depois
+    de ``clientes_diaria`` criar o vínculo. Não toca manutenções/equipamentos.
+    """
+    ids = {int(i) for i in ids}
+    por_tipo: dict[int, set[int]] = {}
+    if ids:
+        with engine_legado.connect() as c:
+            linhas = c.execute(text(
+                "SELECT id, tipo_id FROM aluguel_movimento "
+                "WHERE id IN :ids AND deleted_at IS NULL "
+                f"AND tipo_id IN {TIPOS_MOVIMENTO}"
+            ).bindparams(bindparam("ids", expanding=True)),
+                {"ids": list(ids)}).all()
+        for mov_id, tipo in linhas:
+            por_tipo.setdefault(int(tipo), set()).add(int(mov_id))
+    return _executar(engine_new, engine_legado, por_tipo, set(), set(),
+                     avancar_watermark=False)
+
+def _executar(engine_new, engine_legado, por_tipo: dict[int, set[int]],
+              ids_manut: set[int], eq_ids: set[int],
+              avancar_watermark: bool) -> dict:
+    """Aplica movimentos/manutenções já selecionados. Preserva a ordem atual."""
     resumo = {
         "movimentos_por_tipo": {t: sorted(v) for t, v in sorted(por_tipo.items())},
         "manutencoes": sorted(ids_manut),
@@ -209,7 +236,8 @@ def aplicar(engine_new, engine_legado) -> dict:
         resumo["modulos"].append(("equipamentos", sorted(eq_ids)))
         resumo["equipamentos_criados"] = criados
         # Avança o watermark só após a fase concluir (exceção propaga antes).
-        gravar_estado(engine_new, "aluguel_equipamentos", max(eq_ids), None)
+        if avancar_watermark:
+            gravar_estado(engine_new, "aluguel_equipamentos", max(eq_ids), None)
 
     precisa_dados = any(por_tipo.get(t) for t in (1, 2, 3, 5, 7)) or ids_manut
     if not precisa_dados:
@@ -258,7 +286,7 @@ def aplicar(engine_new, engine_legado) -> dict:
 
         # Watermark só avança com todas as fases de movimento concluídas.
         todos_ids = {i for ids in por_tipo.values() for i in ids}
-        if todos_ids:
+        if todos_ids and avancar_watermark:
             gravar_estado(engine_new, "aluguel_movimento", max(todos_ids), None)
 
         if ids_manut:
@@ -266,8 +294,9 @@ def aplicar(engine_new, engine_legado) -> dict:
             modulo.somente_ids = ids_manut
             modulo.executar()
             resumo["modulos"].append(("manutencao", sorted(ids_manut)))
-            gravar_estado(engine_new, "aluguel_manutencao_movimento",
-                          max(ids_manut), None)
+            if avancar_watermark:
+                gravar_estado(engine_new, "aluguel_manutencao_movimento",
+                              max(ids_manut), None)
     finally:
         _subst_mod.PASTA_PARQUETS = _parquet_original
 
