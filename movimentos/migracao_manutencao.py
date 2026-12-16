@@ -275,11 +275,18 @@ class MigracaoManutencao(BaseMigracaoMovimento):
                         VALUES (:nome, 0, :agora, :agora)
                     """), {"nome": tipo_nome, "agora": agora}).lastrowid)
 
-                produto_nome = f"INSUMO - {tipo_nome}"
+                produto_nome = str(tipo_nome).strip()
+                # A cláusula OR (:nome_legado) cobre as linhas pré-normalização
+                # ainda no formato "INSUMO - X", evitando recriar um produto
+                # prefixado se o código rodar antes do UPDATE de dados. Após a
+                # normalização, apenas o nome limpo (:nome) casa.
                 row = conn.execute(text("""
                     SELECT id FROM products
-                    WHERE type_id = :tipo_id AND name = :nome LIMIT 1
-                """), {"tipo_id": tipo_id, "nome": produto_nome}).fetchone()
+                    WHERE type_id = :tipo_id
+                      AND (name = :nome OR name = :nome_legado)
+                    LIMIT 1
+                """), {"tipo_id": tipo_id, "nome": produto_nome,
+                       "nome_legado": f"INSUMO - {produto_nome}"}).fetchone()
                 if row:
                     produto_id = int(row[0])
                 else:

@@ -45,6 +45,9 @@ ajustes/logs_requisicoes_2026/
 ajustes/relatorio_*/
 docs/log_status_corrigidos.csv
 
+# Requisicoes 2026: planilha de entrada (nao versionar)
+docs/requisicoes2026.csv
+
 # Docker and compose local overrides
 docker-compose.override.yml
 
